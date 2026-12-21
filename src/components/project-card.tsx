@@ -53,7 +53,7 @@ export function ProjectCard({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className="text-ink-soft hover:text-ink hover:underline"
             >
-              Visit site ↗
+              {project.url.includes("github.com") ? "View code" : "Visit site"} ↗
             </a>
           ) : null}
         </div>

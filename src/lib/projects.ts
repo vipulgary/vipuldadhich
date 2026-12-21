@@ -133,6 +133,7 @@ export const projects: Project[] = [
     summary:
       "Terraform package with zero-downtime autoscaling, designed to cost about 78% less than the full-size configuration, plus a dev / QA / UAT / production split.",
     stack: ["Terraform", "Autoscaling", "Dev / QA / UAT / Prod"],
+    url: "https://github.com/vipulgary/terraform-zero-downtime-autoscaling",
     caseStudy: "zero-downtime-terraform-delivery",
   },
   {

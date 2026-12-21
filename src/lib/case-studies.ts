@@ -20,6 +20,8 @@ export type CaseStudy = {
   outcomes: string[];
   technologies: string[];
   flow?: string[];
+  codeUrl?: string;
+  codeLabel?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -202,6 +204,8 @@ export const caseStudies: CaseStudy[] = [
       "Playwright journey tests",
     ],
     technologies: ["Terraform", "Autoscaling", "CI/CD", "Playwright", "Dev / QA / UAT / Prod"],
+    codeUrl: "https://github.com/vipulgary/terraform-zero-downtime-autoscaling",
+    codeLabel: "Generic Terraform module (sanitised, MIT) on GitHub",
   },
   {
     slug: "hp-parts-store",

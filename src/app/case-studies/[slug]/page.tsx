@@ -208,6 +208,23 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           </section>
 
+          {study.codeUrl ? (
+            <section className="mt-10 rounded-3xl border border-line bg-card p-6">
+              <h2 className="font-serif text-2xl text-ink">Open-source template</h2>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                A sanitised, generic version of this pattern, with no client or environment details.
+              </p>
+              <a
+                href={study.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block text-cyan hover:underline"
+              >
+                {study.codeLabel ?? "View on GitHub"} ↗
+              </a>
+            </section>
+          ) : null}
+
           {relatedProjects.some((project) => project.url) ? (
             <section className="mt-10">
               <h2 className="font-serif text-2xl text-ink">Live properties</h2>
