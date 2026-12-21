@@ -388,16 +388,82 @@ export const projects: Project[] = [
     stack: ["Catalog delivery", "Enterprise commerce"],
     caseStudy: "farfetch-catalog-delivery",
   },
+  {
+    name: "Trade Routes",
+    client: "eCommerce & dropshipping platform",
+    org: "Commerce platform",
+    categories: ["erp-edi", "shopify-headless"],
+    summary:
+      "eCommerce and dropshipping platform with supplier management: supplier onboarding, catalog sync from supplier feeds, order routing to the right supplier, and margin control.",
+    stack: ["eCommerce", "Dropshipping", "Supplier management", "Order routing"],
+  },
+  {
+    name: "Pick Pack Ship",
+    client: "Order fulfillment",
+    org: "Fulfillment & logistics",
+    categories: ["erp-edi"],
+    summary:
+      "Warehouse fulfillment workflow covering pick lists, pack verification, and shipping labels, connected to storefront orders and carrier tracking.",
+    stack: ["Fulfillment", "Pick / pack / ship", "Shipping labels", "Commerce APIs"],
+  },
+  {
+    name: "Dolly Girl Fashion",
+    brands: ["shopify"],
+    client: "Dolly Girl Fashion · Australia",
+    org: "Shopify",
+    categories: ["shopify-headless"],
+    summary:
+      "End-to-end Shopify store delivery and support for an Australian women's casual-clothing brand that adds new styles daily.",
+    stack: ["Shopify", "Liquid", "Fashion retail"],
+    url: "https://dollygirlfashion.com/",
+  },
+  {
+    name: "Varaahi Sutra",
+    brands: ["shopify"],
+    client: "Varaahi Sutra · Jaipur",
+    org: "Shopify",
+    categories: ["shopify-headless"],
+    summary:
+      "Shopify storefront for a Jaipur label selling hand-block-printed pure-cotton clothing for women: co-ords, dresses, shirts, and kurta sets.",
+    stack: ["Shopify", "Liquid", "Apparel catalog"],
+    url: "https://varaahisutra.com/",
+  },
+  {
+    name: "My Sales Tax App",
+    client: "Sales-tax compliance",
+    org: "Commerce app",
+    categories: ["erp-edi"],
+    summary:
+      "Sales-tax app for online merchants: jurisdiction-based tax calculation on orders and reporting to support filing.",
+    stack: ["Sales tax", "Commerce APIs", "Reporting"],
+  },
+  {
+    name: "Instagram Reel Organizer",
+    brands: ["instagram"],
+    client: "Creators & marketers",
+    org: "Automation tool",
+    categories: ["trading-ai"],
+    summary:
+      "Organizes saved Instagram Reels into tagged, searchable collections so creators and marketers can find and reuse reference content.",
+    stack: ["Instagram", "Automation", "Search"],
+  },
+  {
+    name: "LinkedIn Automations",
+    client: "Growth & outreach",
+    org: "Automation tool",
+    categories: ["trading-ai", "crm-salesforce"],
+    summary:
+      "Workflow automations for LinkedIn content and outreach: scheduling, lead capture, and follow-ups connected to the CRM.",
+    stack: ["LinkedIn", "Workflow automation", "CRM"],
+  },
 ];
 
 export const additionalEngagements = [
   "Judicial Watch",
   "Stadium Goods",
-  "My Sales Tax App",
   "MWE Dealers",
   "AEC",
   "Tolexo",
-  "Dollygirlfashion",
   "eShave",
   "Beeraw",
   "Macaronscafe",

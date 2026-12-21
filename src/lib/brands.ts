@@ -50,6 +50,7 @@ export const brands = {
   square: { name: "Square" },
   razorpay: { name: "Razorpay" },
   authorizenet: { name: "Authorize.net" },
+  instagram: { name: "Instagram" },
 } satisfies Record<string, { name: string }>;
 
 export type BrandId = keyof typeof brands;
