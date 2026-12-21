@@ -1,4 +1,4 @@
-# Vipul Dadhich — Serial Entrepreneur · CEO · CTO · CIO
+# Vipul Dadhich — Serial Entrepreneur – Entire C-Suite – Experience as CEO, CTO, CIO
 
 Executive portfolio for Vipul Dadhich, Dubai-based serial entrepreneur: 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Gap analyzer, business continuity, solution-oriented thinker, low-latency delivery networks, and high-frequency execution — with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI.
 

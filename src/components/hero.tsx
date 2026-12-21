@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
-const [headlineLead, ...headlineRoles] = site.headline.split(" · ");
+const headlineParts = site.headline.split(" – ");
 
 export function Hero() {
   return (
@@ -22,8 +22,16 @@ export function Hero() {
             {site.name}
           </h1>
           <p className="mt-5 max-w-2xl font-serif text-2xl leading-snug tracking-tight text-ink sm:text-3xl">
-            <span className="whitespace-nowrap">{headlineLead} ·</span>{" "}
-            <span className="whitespace-nowrap">{headlineRoles.join(" · ")}</span>
+            {headlineParts.map((part, index) => (
+              <span key={part}>
+                <span className="whitespace-nowrap">
+                  {part}
+                  {index < headlineParts.length - 1 ? (
+                    <span className="text-amber"> –</span>
+                  ) : null}
+                </span>{" "}
+              </span>
+            ))}
           </p>
           <ul className="mt-4 flex max-w-2xl flex-wrap gap-x-3 gap-y-1 text-sm text-ink-soft sm:text-base">
             {site.scale.map((item, index) => (

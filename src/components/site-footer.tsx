@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div>
           <p className="font-medium text-ink">{site.name}</p>
           <p className="mt-2">{site.location}</p>
-          <p className="mt-2">Serial Entrepreneur · CEO · CTO · CIO</p>
+          <p className="mt-2">{site.headline}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
           {nav.map((item) => (

@@ -1,7 +1,7 @@
 export const site = {
   name: "Vipul Dadhich",
   location: "Dubai, United Arab Emirates",
-  headline: "Serial Entrepreneur · CEO · CTO · CIO",
+  headline: "Serial Entrepreneur – Entire C-Suite – Experience as CEO, CTO, CIO",
   scale: [
     "2× VC-funded ($1M each)",
     "15+ years of engineering leadership",
@@ -18,9 +18,9 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/vipul-dadhich-97142659/",
   github: "https://github.com/vipulgary",
   title:
-    "Vipul Dadhich | Serial Entrepreneur, CEO, CTO & CIO · Fintech, Crypto, Commerce & AI · Dubai",
+    "Vipul Dadhich | Serial Entrepreneur · Entire C-Suite (CEO, CTO, CIO) · Fintech, Crypto, Trading & AI · Dubai",
   description:
-    "Vipul Dadhich is a Dubai-based serial entrepreneur, CEO, CTO, and CIO — 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Gap analyzer and business-continuity leader for low-latency delivery networks and high-frequency execution, with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
+    "Vipul Dadhich is a Dubai-based serial entrepreneur with entire C-suite experience as CEO, CTO, and CIO — 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Crypto expert and quant developer across market intelligence, trading systems, algorithmic trading, auto-execution tools, and funding-arbitrage strategy. Gap analyzer and business-continuity leader for low-latency delivery networks and high-frequency execution, with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
 } as const;
 
 export const metrics = [
@@ -92,8 +92,21 @@ export const proofPoints = [
   },
 ] as const;
 
+export const specialties = [
+  "Market Intelligence",
+  "Crypto Expert",
+  "Fast-Deployed AI Architecture Implementor",
+  "Trading Systems",
+  "Quant Development",
+  "Crypto Chain Analysis",
+  "Custodial Solutions",
+  "Algorithmic Trading",
+  "Auto-Execution Tools",
+  "Funding Arbitrage Strategy Developer",
+] as const;
+
 export const bio =
-  "Serial entrepreneur and technology executive — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
+  "Serial entrepreneur and technology executive with entire C-suite experience — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A crypto expert and quant developer who builds market intelligence, trading systems, algorithmic trading and auto-execution tools, funding-arbitrage strategies, crypto chain analysis, and custodial solutions, and a fast-deployed AI architecture implementor. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
 
 export const innovation = {
   title: "Registered software patent",

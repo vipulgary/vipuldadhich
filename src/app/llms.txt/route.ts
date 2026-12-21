@@ -1,5 +1,5 @@
 import { caseStudies } from "@/lib/case-studies";
-import { bio, metrics, proofPoints, roles, site } from "@/lib/content";
+import { bio, metrics, proofPoints, roles, site, specialties } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
@@ -13,6 +13,8 @@ export function GET() {
     `> ${site.headline}. ${site.scale.join(" · ")}. ${site.location}.`,
     "",
     `Signature strengths: ${site.strengths.join(", ")}.`,
+    "",
+    `Specialties: ${specialties.join(", ")}.`,
     "",
     bio,
     "",

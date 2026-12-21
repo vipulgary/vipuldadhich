@@ -18,5 +18,5 @@ export const shareImage = {
   url: sitePath("/opengraph-image.png"),
   width: 1200,
   height: 630,
-  alt: "Vipul Dadhich — Serial Entrepreneur, CEO, CTO & CIO, Dubai",
+  alt: "Vipul Dadhich — Serial Entrepreneur, Entire C-Suite: CEO, CTO, CIO · Dubai",
 };

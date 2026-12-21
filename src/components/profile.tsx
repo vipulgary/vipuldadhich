@@ -1,4 +1,4 @@
-import { bio, innovation, metrics, proofPoints } from "@/lib/content";
+import { bio, innovation, metrics, proofPoints, specialties } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
 export function Profile() {
@@ -28,7 +28,17 @@ export function Profile() {
           <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
             <div className="rounded-3xl border border-line bg-elevated p-6 sm:p-8">
               <p className="text-[11px] uppercase tracking-[0.2em] text-muted">Executive bio</p>
-              <p className="mt-4 text-base leading-8 text-ink-soft">{bio}</p>
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Specialties">
+                {specialties.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-amber/40 bg-amber/10 px-3 py-1 text-xs font-medium text-amber sm:text-sm"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-base leading-8 text-ink-soft">{bio}</p>
             </div>
             <div className="flex flex-col justify-between rounded-3xl border border-amber/40 bg-card p-6 sm:p-8">
               <div>
