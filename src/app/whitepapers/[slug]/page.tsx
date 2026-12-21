@@ -5,19 +5,13 @@ import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { caseStudies } from "@/lib/case-studies";
+import { formatDate } from "@/lib/dates";
 import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 export function generateStaticParams() {
   return whitepapers.map((paper) => ({ slug: paper.slug }));
@@ -114,7 +108,7 @@ export default async function WhitepaperPage({ params }: Props) {
           <p className="mt-5 text-sm text-muted">
             By Vipul Dadhich · Published{" "}
             <time dateTime={paper.published}>
-              {dateFormat.format(new Date(paper.published))}
+              {formatDate(paper.published)}
             </time>
           </p>
 

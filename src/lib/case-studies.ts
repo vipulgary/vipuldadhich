@@ -6,6 +6,7 @@ export type CaseStudy = {
   title: string;
   eyebrow: string;
   period: string;
+  published: string;
   categories: Category[];
   featured?: boolean;
   brands: BrandId[];
@@ -19,6 +20,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "hp-parts-store",
+    published: "2025-06-03",
     brands: ["hp", "adobecommerce", "salesforce"],
     title: "HP Parts Store — Adobe Commerce Re-platform",
     eyebrow: "InfoGain · Hewlett Packard",
@@ -57,6 +59,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "salesforce-financial-services-cloud",
+    published: "2026-04-21",
     brands: ["salesforce"],
     title: "Salesforce Financial Services, Service & Data Cloud Architecture",
     eyebrow: "InfoGain · Thought Yard Labs",
@@ -98,6 +101,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "nejm-subscription-billing",
+    published: "2025-02-11",
     brands: ["nejm", "akamai"],
     title: "NEJM — Subscription, Billing & Medical Society Commerce",
     eyebrow: "Massachusetts Medical Society",
@@ -133,6 +137,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fedex-cross-border-commerce",
+    published: "2025-09-23",
     brands: ["fedex", "dhl"],
     title: "FedEx Cross Border & DHL — Shipping to 255 Countries",
     eyebrow: "FTS · Magento 2",
@@ -167,6 +172,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "oracle-netsuite-bridge",
+    published: "2026-01-13",
     brands: ["netsuite", "fxr", "verlo", "mwe"],
     title: "Oracle NetSuite Bridge — Commerce ↔ Cloud ERP SuiteApp",
     eyebrow: "FTS · Architect",
@@ -192,6 +198,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ansi-edi-marketplace-integration",
+    published: "2025-04-08",
     brands: ["radioshack", "walmart", "nordstrom"],
     title: "eCommerce ANSI EDI — RadioShack, Walmart & Nordstrom",
     eyebrow: "FTS · Magento",
@@ -214,6 +221,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sheamoisture-unilever-optimization",
+    published: "2026-07-28",
     brands: ["unilever", "sheamoisture", "googlecloud"],
     title: "SheaMoisture (Unilever) — Performance & 50% GCP Cost Reduction",
     eyebrow: "FTS · Magento 2",
@@ -240,6 +248,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "jb-hi-fi-shopify",
+    published: "2025-12-02",
     brands: ["jbhifi", "shopify", "applepay"],
     title: "JB Hi-Fi — Shopify Online Store 2.0 & Conversion Stack",
     eyebrow: "Thought Yard Labs · Shopify",
@@ -277,6 +286,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fxr-racing-shopify-netsuite",
+    published: "2025-08-19",
     brands: ["fxr", "shopify", "netsuite"],
     title: "FXR Racing — Shopify Storefront with NetSuite ERP",
     eyebrow: "InfoGain · Shopify",
@@ -300,6 +310,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "electronic-arts-help-portal",
+    published: "2025-01-21",
     brands: ["ea", "salesforce"],
     title: "Electronic Arts — Help Portal, SSO & Game Commerce Support",
     eyebrow: "Mindtree Ltd.",
@@ -335,6 +346,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fts-omnichannel-commerce",
+    published: "2026-09-08",
     brands: ["shopify", "bigcommerce", "sap"],
     title: "FTS — Omnichannel Retail, Uni-Platform & Mobile Commerce",
     eyebrow: "FTS · Technical Manager",
@@ -370,6 +382,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "thought-yard-exchange-crm",
+    published: "2026-11-17",
     brands: ["binance", "coinbase", "robinhood"],
     title: "Thought Yard Labs — Exchange Connectivity & Trading Integrations",
     eyebrow: "Architect & Manager",
@@ -401,6 +414,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "xwalker-deals-marketplace",
+    published: "2025-05-13",
     brands: [],
     title: "xWalker.com — Deals Marketplace from 20s to 2–4s",
     eyebrow: "Magento 1",
@@ -426,6 +440,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "reliance-bigadda-commerce-logistics",
+    published: "2026-03-17",
     brands: ["reliance", "paypal"],
     title: "Reliance BigAdda — Multi-Vendor Commerce & Logistics",
     eyebrow: "Reliance Big Entertainment",
@@ -451,6 +466,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "farfetch-catalog-delivery",
+    published: "2025-10-07",
     brands: ["farfetch"],
     title: "Farfetch Technology — 3M-Product Catalog Delivery",
     eyebrow: "Enterprise catalog program",

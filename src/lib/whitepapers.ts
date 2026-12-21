@@ -26,7 +26,7 @@ export const whitepapers: Whitepaper[] = [
       "From fragmented market data to decision-grade signals and safe automated execution",
     abstract:
       "Markets — crypto, equities, or commerce — reward the organizations that can see first and act safely. This paper sets out an architecture for automation market intelligence: normalizing fragmented venue data, turning it into screeners and signals, automating execution behind hard risk guardrails, and putting AI agents to work on research rather than on unchecked trading.",
-    published: "2026-12-22",
+    published: "2026-10-14",
     readingMinutes: 9,
     tags: ["Market intelligence", "Trading systems", "Automation", "AI agents", "OEMS"],
     featured: true,
@@ -99,7 +99,7 @@ export const whitepapers: Whitepaper[] = [
       "Architecting storefront ↔ ERP, EDI, and logistics integrations that survive scale",
     abstract:
       "Commerce growth exposes every weak seam between the storefront and the back office. Drawing on Oracle NetSuite bridges, ANSI EDI programs, SAP and MuleSoft integrations, and FedEx Cross Border delivery, this paper describes the integration patterns that keep orders, inventory, and money correct as channels multiply.",
-    published: "2026-12-22",
+    published: "2025-07-09",
     readingMinutes: 8,
     tags: ["ERP", "Oracle NetSuite", "SAP", "EDI", "MuleSoft", "Logistics"],
     featured: true,
@@ -158,7 +158,7 @@ export const whitepapers: Whitepaper[] = [
     subtitle: "Migration, indexing, and cutover lessons from HP Parts Store and NEJM",
     abstract:
       "Re-platforming a live commerce business is an exercise in risk management. This paper covers how HLD/LLD discipline, data-migration controls, search re-indexing, and go-live checklists delivered 1.2M HP parts records with 100% reliability and an NEJM commerce launch without a single bug.",
-    published: "2026-12-22",
+    published: "2026-02-24",
     readingMinutes: 7,
     tags: ["Adobe Commerce", "Data migration", "Elasticsearch", "Release management"],
     sections: [
@@ -206,7 +206,7 @@ export const whitepapers: Whitepaper[] = [
     subtitle: "Shopify Hydrogen, Online Store 2.0, PWA, and the discipline of fast pages",
     abstract:
       "Speed is a revenue feature. From xWalker.com (20+ seconds to 2–4 seconds) and the EA Help Portal (10+ seconds to 2–4 seconds) to SheaMoisture (under 2 seconds, with GCP bills halved), this paper explains how to choose between themed, Online Store 2.0, PWA, and headless Hydrogen storefronts — and how to keep them fast.",
-    published: "2026-12-22",
+    published: "2025-03-18",
     readingMinutes: 7,
     tags: ["Shopify Hydrogen", "Headless", "PWA", "Performance", "Core Web Vitals"],
     featured: true,
@@ -253,7 +253,7 @@ export const whitepapers: Whitepaper[] = [
     subtitle: "Licensing, tiered access, partial payments, and renewals at journal scale",
     abstract:
       "Publishers sell access, not boxes. This paper draws on NEJM and medical-society commerce to describe the architecture of subscription platforms — identity, entitlements, pricing, partial payments, and renewals — and the migration work required to carry millions of legacy subscribers forward.",
-    published: "2026-12-22",
+    published: "2025-11-04",
     readingMinutes: 6,
     tags: ["Subscriptions", "Recurring billing", "Identity", "Magento 2", "MuleSoft"],
     sections: [
@@ -289,7 +289,7 @@ export const whitepapers: Whitepaper[] = [
     subtitle: "Building 0→1 tech teams with SOPs, governance, and overnight builds",
     abstract:
       "A founding CTO has to build the product and the organization at the same time. This paper describes how written SOPs, cloud and SRE foundations, AI-accelerated workflows, and disciplined presales and vendor management let a small team ship like a large one — without losing control.",
-    published: "2026-12-22",
+    published: "2026-06-16",
     readingMinutes: 6,
     tags: ["CTO", "Engineering leadership", "AI workflows", "SOPs", "Governance"],
     sections: [

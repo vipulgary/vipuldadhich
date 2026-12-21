@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { BrandRow } from "@/components/brand-mark";
 import { caseStudies } from "@/lib/case-studies";
+import { formatDate, newestFirst } from "@/lib/dates";
 import { Reveal } from "@/components/reveal";
 
 export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "all" }) {
   const list =
-    variant === "featured" ? caseStudies.filter((study) => study.featured) : caseStudies;
+    variant === "featured"
+      ? caseStudies.filter((study) => study.featured)
+      : newestFirst(caseStudies);
   const Heading = variant === "all" ? "h1" : "h2";
 
   return (
@@ -41,13 +44,18 @@ export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "
                   {study.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-7 text-muted">{study.summary}</p>
-                <Link
-                  href={`/case-studies/${study.slug}/`}
-                  className="mt-5 text-sm font-medium text-cyan hover:underline"
-                  aria-label={`Read case study: ${study.title}`}
-                >
-                  Read case study →
-                </Link>
+                <div className="mt-5 flex items-center justify-between gap-3">
+                  <Link
+                    href={`/case-studies/${study.slug}/`}
+                    className="text-sm font-medium text-cyan hover:underline"
+                    aria-label={`Read case study: ${study.title}`}
+                  >
+                    Read case study →
+                  </Link>
+                  <time dateTime={study.published} className="text-xs text-muted">
+                    {formatDate(study.published, "short")}
+                  </time>
+                </div>
               </article>
             </Reveal>
           ))}

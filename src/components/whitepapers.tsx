@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
+import { formatDate } from "@/lib/dates";
 import { whitepapers, type Whitepaper } from "@/lib/whitepapers";
 
 export function WhitepaperCard({ paper, lead = false }: { paper: Whitepaper; lead?: boolean }) {
@@ -10,7 +11,9 @@ export function WhitepaperCard({ paper, lead = false }: { paper: Whitepaper; lea
       }`}
     >
       <p className="text-[11px] uppercase tracking-[0.16em] text-amber">
-        Whitepaper · {paper.readingMinutes} min read
+        Whitepaper ·{" "}
+        <time dateTime={paper.published}>{formatDate(paper.published, "short")}</time> ·{" "}
+        {paper.readingMinutes} min read
       </p>
       <h3
         className={`mt-3 font-serif leading-snug tracking-tight text-ink ${

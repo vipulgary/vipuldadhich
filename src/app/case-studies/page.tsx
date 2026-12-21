@@ -5,6 +5,7 @@ import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { caseStudies } from "@/lib/case-studies";
+import { newestFirst } from "@/lib/dates";
 import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
 
 const description =
@@ -36,7 +37,7 @@ export default function CaseStudiesPage() {
           author: { "@id": personId },
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: caseStudies.map((study, index) => ({
+            itemListElement: newestFirst(caseStudies).map((study, index) => ({
               "@type": "ListItem",
               position: index + 1,
               url: absoluteUrl(`/case-studies/${study.slug}/`),

@@ -6,6 +6,7 @@ import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { caseStudies } from "@/lib/case-studies";
+import { formatDate } from "@/lib/dates";
 import { projects } from "@/lib/projects";
 import { whitepapers } from "@/lib/whitepapers";
 import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: study.summary,
       url: absoluteUrl(path),
       authors: ["Vipul Dadhich"],
+      publishedTime: study.published,
       tags: study.technologies,
     },
     twitter: {
@@ -69,6 +71,8 @@ export default async function CaseStudyPage({ params }: Props) {
           description: study.summary,
           url: absoluteUrl(path),
           mainEntityOfPage: absoluteUrl(path),
+          datePublished: study.published,
+          dateModified: study.published,
           author: { "@id": personId, "@type": "Person", name: "Vipul Dadhich" },
           publisher: { "@id": personId },
           keywords: study.technologies.join(", "),
@@ -100,7 +104,12 @@ export default async function CaseStudyPage({ params }: Props) {
           <h1 className="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
             {study.title}
           </h1>
-          <p className="mt-4 text-sm text-muted">{study.period}</p>
+          <p className="mt-4 text-sm text-muted">
+            {study.period} · By Vipul Dadhich ·{" "}
+            <span className="whitespace-nowrap">
+              Published <time dateTime={study.published}>{formatDate(study.published)}</time>
+            </span>
+          </p>
           {study.brands.length ? (
             <div className="mt-6 rounded-2xl border border-line bg-card px-5 py-4">
               <BrandRow ids={study.brands} size="md" />

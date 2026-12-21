@@ -4,6 +4,7 @@ import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhitepaperCard } from "@/components/whitepapers";
+import { newestFirst } from "@/lib/dates";
 import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
 
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 
 export default function WhitepapersPage() {
   const [lead, ...rest] = whitepapers;
+  const others = newestFirst(rest);
 
   return (
     <>
@@ -78,7 +80,7 @@ export default function WhitepapersPage() {
             <WhitepaperCard paper={lead} lead />
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {rest.map((paper) => (
+            {others.map((paper) => (
               <WhitepaperCard key={paper.slug} paper={paper} />
             ))}
           </div>

@@ -1,5 +1,6 @@
 import { caseStudies } from "@/lib/case-studies";
 import { site } from "@/lib/content";
+import { newestFirst } from "@/lib/dates";
 import { absoluteUrl } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
 
@@ -14,23 +15,23 @@ function escape(value: string) {
 }
 
 export function GET() {
-  const published = new Date("2026-12-22").toUTCString();
-  const items = [
+  const items = newestFirst([
     ...whitepapers.map((paper) => ({
       title: `${paper.title}: ${paper.subtitle}`,
       link: absoluteUrl(`/whitepapers/${paper.slug}/`),
       description: paper.abstract,
       category: "Whitepaper",
-      date: new Date(paper.published).toUTCString(),
+      published: paper.published,
     })),
     ...caseStudies.map((study) => ({
       title: study.title,
       link: absoluteUrl(`/case-studies/${study.slug}/`),
       description: study.summary,
       category: "Case study",
-      date: published,
+      published: study.published,
     })),
-  ];
+  ]).map((item) => ({ ...item, date: new Date(item.published).toUTCString() }));
+  const published = items[0].date;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
