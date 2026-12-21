@@ -20,7 +20,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "hp-parts-store",
-    published: "2025-06-03",
+    published: "2025-05-21",
     brands: ["hp", "adobecommerce", "salesforce"],
     title: "HP Parts Store — Adobe Commerce Re-platform",
     eyebrow: "InfoGain · Hewlett Packard",
@@ -59,7 +59,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "salesforce-financial-services-cloud",
-    published: "2026-04-21",
+    published: "2025-10-20",
     brands: ["salesforce"],
     title: "Salesforce Financial Services, Service & Data Cloud Architecture",
     eyebrow: "InfoGain · Thought Yard Labs",
@@ -101,7 +101,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "nejm-subscription-billing",
-    published: "2025-02-11",
+    published: "2021-11-16",
     brands: ["nejm", "akamai"],
     title: "NEJM — Subscription, Billing & Medical Society Commerce",
     eyebrow: "Massachusetts Medical Society",
@@ -137,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fedex-cross-border-commerce",
-    published: "2025-09-23",
+    published: "2019-10-17",
     brands: ["fedex", "dhl"],
     title: "FedEx Cross Border & DHL — Shipping to 255 Countries",
     eyebrow: "FTS · Magento 2",
@@ -172,7 +172,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "oracle-netsuite-bridge",
-    published: "2026-01-13",
+    published: "2020-09-22",
     brands: ["netsuite", "fxr", "verlo", "mwe"],
     title: "Oracle NetSuite Bridge — Commerce ↔ Cloud ERP SuiteApp",
     eyebrow: "FTS · Architect",
@@ -198,7 +198,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ansi-edi-marketplace-integration",
-    published: "2025-04-08",
+    published: "2020-03-04",
     brands: ["radioshack", "walmart", "nordstrom"],
     title: "eCommerce ANSI EDI — RadioShack, Walmart & Nordstrom",
     eyebrow: "FTS · Magento",
@@ -221,7 +221,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sheamoisture-unilever-optimization",
-    published: "2026-07-28",
+    published: "2019-12-09",
     brands: ["unilever", "sheamoisture", "googlecloud"],
     title: "SheaMoisture (Unilever) — Performance & 50% GCP Cost Reduction",
     eyebrow: "FTS · Magento 2",
@@ -248,7 +248,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "jb-hi-fi-shopify",
-    published: "2025-12-02",
+    published: "2024-02-23",
     brands: ["jbhifi", "shopify", "applepay"],
     title: "JB Hi-Fi — Shopify Online Store 2.0 & Conversion Stack",
     eyebrow: "Thought Yard Labs · Shopify",
@@ -286,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fxr-racing-shopify-netsuite",
-    published: "2025-08-19",
+    published: "2026-04-10",
     brands: ["fxr", "shopify", "netsuite"],
     title: "FXR Racing — Shopify Storefront with NetSuite ERP",
     eyebrow: "InfoGain · Shopify",
@@ -310,7 +310,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "electronic-arts-help-portal",
-    published: "2025-01-21",
+    published: "2020-06-19",
     brands: ["ea", "salesforce"],
     title: "Electronic Arts — Help Portal, SSO & Game Commerce Support",
     eyebrow: "Mindtree Ltd.",
@@ -346,7 +346,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fts-omnichannel-commerce",
-    published: "2026-09-08",
+    published: "2021-08-27",
     brands: ["shopify", "bigcommerce", "sap"],
     title: "FTS — Omnichannel Retail, Uni-Platform & Mobile Commerce",
     eyebrow: "FTS · Technical Manager",
@@ -382,7 +382,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "thought-yard-exchange-crm",
-    published: "2026-11-17",
+    published: "2024-06-11",
     brands: ["binance", "coinbase", "robinhood"],
     title: "Thought Yard Labs — Exchange Connectivity & Trading Integrations",
     eyebrow: "Architect & Manager",
@@ -414,7 +414,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "xwalker-deals-marketplace",
-    published: "2025-05-13",
+    published: "2021-01-14",
     brands: [],
     title: "xWalker.com — Deals Marketplace from 20s to 2–4s",
     eyebrow: "Magento 1",
@@ -440,7 +440,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "reliance-bigadda-commerce-logistics",
-    published: "2026-03-17",
+    published: "2021-05-10",
     brands: ["reliance", "paypal"],
     title: "Reliance BigAdda — Multi-Vendor Commerce & Logistics",
     eyebrow: "Reliance Big Entertainment",
@@ -466,7 +466,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "farfetch-catalog-delivery",
-    published: "2025-10-07",
+    published: "2022-04-06",
     brands: ["farfetch"],
     title: "Farfetch Technology — 3M-Product Catalog Delivery",
     eyebrow: "Enterprise catalog program",
@@ -531,7 +531,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "website-performance-engineering",
-    published: "2026-02-03",
+    published: "2025-08-14",
     brands: ["ea", "unilever", "googlecloud", "varnish", "memcached"],
     title: "Website Performance Engineering — From 20-Second Pages to Sub-2-Second Loads",
     eyebrow: "Performance engineering · Commerce & portals",
@@ -570,7 +570,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "mysql-hot-path-optimization",
-    published: "2025-12-16",
+    published: "2026-01-27",
     brands: ["mysql", "adobecommerce", "redis"],
     title: "MySQL Hot-Path Optimization for High-Traffic Commerce",
     eyebrow: "Data engineering · Magento & LAMP platforms",
@@ -607,7 +607,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "redis-memcached-caching-tiers",
-    published: "2026-08-11",
+    published: "2026-06-24",
     brands: ["redis", "memcached", "varnish", "salesforce"],
     title: "Redis, Memcached & Varnish — Layered Caching for Low-Latency Reads",
     eyebrow: "Caching architecture · Commerce, CRM & APIs",
@@ -643,7 +643,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "kafka-low-latency-throughput",
-    published: "2026-05-19",
+    published: "2022-09-15",
     brands: ["kafka", "redis"],
     title: "Kafka Event Streaming for Low-Latency, High-Throughput Pipelines",
     eyebrow: "Streaming architecture · Trading & commerce",
@@ -680,7 +680,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "cockroachdb-business-continuity",
-    published: "2026-10-27",
+    published: "2026-09-17",
     brands: ["cockroachdb", "kafka"],
     title: "CockroachDB for Multi-Region Business Continuity",
     eyebrow: "Distributed SQL · Fintech platforms",
