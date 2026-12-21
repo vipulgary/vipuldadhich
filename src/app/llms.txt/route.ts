@@ -10,7 +10,9 @@ export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    `> ${site.headline}. ${site.location}.`,
+    `> ${site.headline}. ${site.scale.join(" · ")}. ${site.location}.`,
+    "",
+    `Signature strengths: ${site.strengths.join(", ")}.`,
     "",
     bio,
     "",

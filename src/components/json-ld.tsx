@@ -36,7 +36,7 @@ export function JsonLd() {
         url: absoluteUrl("/"),
         email: `mailto:${site.email}`,
         image: absoluteUrl("/opengraph-image.png"),
-        jobTitle: "Senior Solution Architect and Fintech & Crypto CTO",
+        jobTitle: "Serial Entrepreneur, CEO, CTO & CIO",
         description: site.description,
         worksFor: { "@type": "Organization", name: "ZentoEra Technology" },
         address: {
@@ -52,14 +52,20 @@ export function JsonLd() {
         knowsLanguage: ["English", "Hindi"],
         sameAs: [site.linkedin, site.github],
         hasOccupation: [
-          {
-            "@type": "Occupation",
-            name: "Chief Technology Officer",
-            occupationLocation: { "@type": "City", name: "Dubai" },
-          },
-          { "@type": "Occupation", name: "Senior Solution Architect" },
+          ...["Chief Executive Officer", "Chief Technology Officer", "Chief Information Officer"].map(
+            (name) => ({
+              "@type": "Occupation",
+              name,
+              occupationLocation: { "@type": "City", name: "Dubai" },
+            }),
+          ),
+          { "@type": "Occupation", name: "Serial Entrepreneur" },
         ],
         knowsAbout: [
+          "Gap analysis",
+          "Business continuity",
+          "Low-latency delivery networks",
+          "High-frequency execution",
           "Adobe Commerce",
           "Magento 2",
           "Shopify",
@@ -91,7 +97,7 @@ export function JsonLd() {
         "@type": "WebSite",
         "@id": `${absoluteUrl("/")}#website`,
         url: absoluteUrl("/"),
-        name: `${site.name} — Solution Architect & CTO`,
+        name: `${site.name} — Serial Entrepreneur, CEO, CTO & CIO`,
         description: site.description,
         inLanguage: "en",
         publisher: { "@id": personId },

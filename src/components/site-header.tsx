@@ -26,7 +26,7 @@ export function SiteHeader() {
               {site.name}
             </span>
             <span className="block text-[11px] uppercase tracking-[0.18em] text-muted">
-              Dubai · CTO
+              Dubai · CEO · CTO · CIO
             </span>
           </span>
         </Link>

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { site } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
+const [headlineLead, ...headlineRoles] = site.headline.split(" · ");
+
 export function Hero() {
   return (
     <section id="top" className="relative scroll-mt-28 overflow-hidden border-b border-line">
@@ -19,14 +21,34 @@ export function Hero() {
           <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[4.4rem]">
             {site.name}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-soft sm:text-xl">
-            {site.headline}
+          <p className="mt-5 max-w-2xl font-serif text-2xl leading-snug tracking-tight text-ink sm:text-3xl">
+            <span className="whitespace-nowrap">{headlineLead} ·</span>{" "}
+            <span className="whitespace-nowrap">{headlineRoles.join(" · ")}</span>
           </p>
+          <ul className="mt-4 flex max-w-2xl flex-wrap gap-x-3 gap-y-1 text-sm text-ink-soft sm:text-base">
+            {site.scale.map((item, index) => (
+              <li key={item} className="flex items-center gap-3 whitespace-nowrap">
+                {item}
+                {index < site.scale.length - 1 ? (
+                  <span className="text-amber" aria-hidden="true">·</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-5 flex max-w-2xl flex-wrap gap-2" aria-label="Signature strengths">
+            {site.strengths.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-1 text-xs font-medium text-cyan sm:text-sm"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted">
-            15+ years and 1,200+ projects of senior solution architecture and executive
-            technology leadership for enterprise commerce, ERP, CRM, payments, fintech,
-            crypto, and AI platforms — from HP, Electronic Arts, NEJM, and Unilever
-            programs to 0→1 organizations.
+            1,200+ projects of executive technology leadership for fintech, crypto, trading,
+            enterprise commerce, ERP, CRM, and AI platforms — from HP, Electronic Arts, NEJM,
+            and Unilever programs to 0→1 organizations.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
@@ -57,7 +79,8 @@ export function Hero() {
             </p>
             <ul className="mt-5 space-y-4">
               {[
-                ["CTO / VP Engineering", "Greenfield orgs, SOPs, hiring, continuity"],
+                ["CEO / CTO / CIO", "Greenfield orgs, gap analysis, SOPs, business continuity"],
+                ["Low-latency & high-frequency", "Delivery networks and execution systems"],
                 ["Commerce & ERP", "Adobe Commerce, Shopify, BigCommerce, SAP, Oracle NetSuite"],
                 ["Salesforce & CRM", "Financial Services, Service, and Data Cloud"],
                 ["Trading systems", "Market intelligence, screeners, multi-leg OEMS"],
