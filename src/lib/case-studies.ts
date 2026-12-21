@@ -1,8 +1,10 @@
 import type { BrandId } from "@/lib/brands";
 import type { Category } from "@/lib/content";
+import type { Size } from "@/lib/size";
 
 export type CaseStudy = {
   slug: string;
+  size: Size;
   title: string;
   eyebrow: string;
   period: string;
@@ -12,14 +14,198 @@ export type CaseStudy = {
   brands: BrandId[];
   summary: string;
   challenge: string;
+  constraints?: string[];
+  decision?: string;
   approach: string[];
   outcomes: string[];
   technologies: string[];
+  flow?: string[];
 };
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "digital-asset-compliance-engine",
+    size: "large",
+    published: "2026-11-05",
+    brands: [],
+    title: "Withdrawal & Transfer Compliance Engine for a Regulated Digital-Asset Platform",
+    eyebrow: "Compliance & regulatory engineering · Names removed",
+    period: "2026",
+    categories: ["leadership-quant", "ai-platforms"],
+    featured: true,
+    summary:
+      "A compliance engine for outgoing withdrawals and transfers that covers the Travel Rule, VASP obligations, jurisdiction-specific policy, and a complete audit trail — plus the security controls and expansion plan around it.",
+    challenge:
+      "A digital-asset platform preparing to operate across several countries needed every withdrawal and transfer to satisfy different rules depending on who was sending, who was receiving, and where. Compliance could not live in scattered if-statements, and fraud patterns such as account takeover and money-mule networks had to be stopped before funds left the platform.",
+    constraints: [
+      "Rules differ by jurisdiction and change over time, so policy had to change without code releases.",
+      "Travel Rule data had to travel with qualifying transfers to and from other VASPs.",
+      "Every decision had to be explainable to an auditor months later.",
+      "Controls could not make legitimate withdrawals slow or painful.",
+      "Licensing in new countries depended on the platform being ready first.",
+    ],
+    decision:
+      "Separate the decision from the movement of money: a policy engine evaluates each withdrawal against jurisdiction rules, Travel Rule requirements, and risk signals, and returns allow, hold for review, or block — with every input and outcome written to an append-only audit trail.",
+    approach: [
+      "Designed the withdrawal and transfer compliance engine covering Travel Rule data exchange, VASP obligations, and counterparty checks.",
+      "Built the jurisdiction policy engine as versioned, data-driven rules so compliance teams could change policy per country without a deployment.",
+      "Specified withdrawal security controls, including behavioural biometrics, new-device and velocity checks, and mule-network detection across linked accounts.",
+      "Recorded every decision, rule version, and reviewer action in an immutable audit trail.",
+      "Planned multi-country expansion in two phases: platform readiness first, then licensing and compliance in each new market.",
+    ],
+    outcomes: [
+      "A single, explainable decision point for every withdrawal and transfer.",
+      "Jurisdiction policy that compliance can change without engineering releases.",
+      "A phased expansion plan that made licensing work depend on proven platform readiness.",
+    ],
+    flow: [
+      "Withdrawal request",
+      "Identity & device signals",
+      "Jurisdiction policy engine",
+      "Travel Rule / VASP checks",
+      "Risk: biometrics & mule detection",
+      "Allow · Hold · Block",
+      "Append-only audit trail",
+    ],
+    technologies: [
+      "Travel Rule",
+      "VASP obligations",
+      "Policy engine",
+      "Behavioural biometrics",
+      "Mule-network detection",
+      "Audit trails",
+      "KYC",
+    ],
+  },
+  {
+    slug: "kafka-redis-incident-handbook",
+    size: "medium",
+    published: "2026-07-09",
+    brands: ["kafka", "redis"],
+    title: "Investigating a Compounding Kafka & Redis Production Failure",
+    eyebrow: "Reliability engineering · Names removed",
+    period: "2026",
+    categories: ["leadership-quant", "ai-platforms"],
+    featured: true,
+    summary:
+      "Leading the investigation of a production failure where Kafka and Redis problems fed each other, then turning the lessons into a production debug handbook the whole team could use.",
+    challenge:
+      "A production incident did not have one cause. Problems in the event pipeline and the cache amplified each other, so fixing the most visible symptom did not restore service and each restart risked making things worse.",
+    constraints: [
+      "Production had to recover without losing or double-processing events.",
+      "Symptoms in one system were caused by the other, which hid the real starting point.",
+      "The team needed a repeatable method, not knowledge locked in one person's head.",
+    ],
+    decision:
+      "Stop treating symptoms one by one. Rebuild the full timeline across both systems, separate the first fault from the effects that compounded it, recover in a safe order, and write down the method as a handbook.",
+    approach: [
+      "Reconstructed the incident timeline from logs, metrics, consumer lag, and cache behaviour across Kafka and Redis.",
+      "Separated the triggering fault from the feedback loops that amplified it.",
+      "Defined a safe recovery order so consumers, caches, and producers came back without replay storms or stale reads.",
+      "Wrote the production debug handbook: symptoms, first checks, decision trees, safe recovery steps, and what to capture for the post-mortem.",
+    ],
+    outcomes: [
+      "Led the incident to root cause across both systems.",
+      "Published a production debug handbook that turned one incident into a repeatable runbook.",
+    ],
+    flow: [
+      "Alert",
+      "Timeline across Kafka & Redis",
+      "First fault vs. amplifiers",
+      "Safe recovery order",
+      "Post-mortem",
+      "Debug handbook",
+    ],
+    technologies: ["Apache Kafka", "Redis", "Observability", "Incident response", "Runbooks"],
+  },
+  {
+    slug: "arbitrage-scanner-reality-check",
+    size: "medium",
+    published: "2026-05-28",
+    brands: [],
+    title: "The Arbitrage Scanner's Market Reality Check",
+    eyebrow: "Quant research · Crypto trading platform",
+    period: "2026",
+    categories: ["leadership-quant"],
+    summary:
+      "Why an opportunity scanner that looks profitable on headline spreads has to be checked against fees, funding schedules, order-book depth, and execution risk before anyone trades it.",
+    challenge:
+      "A funding-rate and spread scanner surfaced many attractive-looking opportunities across venues. The question was how many of them were real once you tried to trade them at size.",
+    constraints: [
+      "Headline spreads ignore trading fees, funding intervals, and borrowing costs.",
+      "Top-of-book prices say nothing about the size you can actually execute.",
+      "Multi-leg trades carry risk when one leg fills and another does not.",
+      "Opportunities decay quickly, so latency changes the answer.",
+    ],
+    decision:
+      "Rank opportunities by what can actually be executed: net of fees and funding, at real order-book depth, and with leg risk priced in — and record why each rejected opportunity was rejected.",
+    approach: [
+      "Recomputed every opportunity net of trading fees, funding payments, and carry costs.",
+      "Measured executable size from order-book depth snapshots instead of top-of-book prices.",
+      "Modelled leg risk for spot-perp, perp-perp, and reverse-carry structures.",
+      "Logged rejection reasons so later slippage and missed fills could be explained.",
+    ],
+    outcomes: [
+      "Reframed the scanner around executable opportunities instead of headline spreads.",
+      "Gave strategy and risk teams a shared, auditable view of why an opportunity was taken or skipped.",
+    ],
+    flow: [
+      "Venue market data",
+      "Spread & funding scan",
+      "Net of fees & funding",
+      "Depth-aware size",
+      "Leg-risk check",
+      "Ranked, explainable shortlist",
+    ],
+    technologies: ["Market data", "Order-book depth", "Funding rates", "Screeners", "OEMS"],
+  },
+  {
+    slug: "zero-downtime-terraform-delivery",
+    size: "large",
+    published: "2026-10-02",
+    brands: [],
+    title: "Zero-Downtime Infrastructure, Environments & Test Automation",
+    eyebrow: "Cloud, DevOps & reliability · Names removed",
+    period: "2026",
+    categories: ["ai-platforms", "leadership-quant"],
+    featured: true,
+    summary:
+      "A Terraform infrastructure package with zero-downtime autoscaling designed to cost about 78% less than the full-size setup, a clean dev/QA/UAT/production split, and Playwright coverage of the journeys that matter most.",
+    challenge:
+      "Infrastructure was sized for peak at all times, environments blurred into each other, deployments took around 40 minutes, and the critical customer journeys — signup, KYC, investment, and wallet — were tested by hand.",
+    constraints: [
+      "No downtime during scaling or releases.",
+      "Cost had to fall without weakening production.",
+      "Each environment had to be reproducible from code.",
+      "Regulated journeys such as KYC needed reliable regression coverage.",
+    ],
+    decision:
+      "Put all infrastructure in Terraform, scale on demand instead of running at full size, give every stage its own environment, and automate the money-and-identity journeys first.",
+    approach: [
+      "Wrote a Terraform infrastructure package with zero-downtime autoscaling, designed to cost about 78% less than the full-size configuration.",
+      "Restructured environments into dev, QA, UAT, and production, each reproducible from code.",
+      "Planned the deployment pipeline to cut release time from about 40 minutes to under 5 (in progress).",
+      "Introduced Playwright end-to-end tests covering signup, KYC, investment, and wallet journeys.",
+    ],
+    outcomes: [
+      "Infrastructure as code with autoscaling designed for roughly 78% lower cost than full size.",
+      "Four clean environments with a clear path from dev to production.",
+      "Automated regression coverage on the platform's most critical journeys.",
+      "Deployment time reduction from ~40 minutes toward under 5 minutes underway.",
+    ],
+    flow: [
+      "Terraform modules",
+      "Dev",
+      "QA",
+      "UAT",
+      "Production (autoscaling)",
+      "Playwright journey tests",
+    ],
+    technologies: ["Terraform", "Autoscaling", "CI/CD", "Playwright", "Dev / QA / UAT / Prod"],
+  },
+  {
     slug: "hp-parts-store",
+    size: "large",
     published: "2025-05-21",
     brands: ["hp", "adobecommerce", "salesforce"],
     title: "HP Parts Store — Adobe Commerce Re-platform",
@@ -59,6 +245,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "salesforce-financial-services-cloud",
+    size: "large",
     published: "2025-10-20",
     brands: ["salesforce"],
     title: "Salesforce Financial Services, Service & Data Cloud Architecture",
@@ -101,6 +288,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "nejm-subscription-billing",
+    size: "large",
     published: "2021-11-16",
     brands: ["nejm", "akamai"],
     title: "NEJM — Subscription, Billing & Medical Society Commerce",
@@ -137,6 +325,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fedex-cross-border-commerce",
+    size: "large",
     published: "2019-10-17",
     brands: ["fedex", "dhl"],
     title: "FedEx Cross Border & DHL — Shipping to 255 Countries",
@@ -172,6 +361,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "oracle-netsuite-bridge",
+    size: "medium",
     published: "2020-09-22",
     brands: ["netsuite", "fxr", "verlo", "mwe"],
     title: "Oracle NetSuite Bridge — Commerce ↔ Cloud ERP SuiteApp",
@@ -198,6 +388,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ansi-edi-marketplace-integration",
+    size: "medium",
     published: "2020-03-04",
     brands: ["radioshack", "walmart", "nordstrom"],
     title: "eCommerce ANSI EDI — RadioShack, Walmart & Nordstrom",
@@ -221,6 +412,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sheamoisture-unilever-optimization",
+    size: "medium",
     published: "2019-12-09",
     brands: ["unilever", "sheamoisture", "googlecloud"],
     title: "SheaMoisture (Unilever) — Performance & 50% GCP Cost Reduction",
@@ -248,6 +440,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "jb-hi-fi-shopify",
+    size: "large",
     published: "2024-02-23",
     brands: ["jbhifi", "shopify", "applepay"],
     title: "JB Hi-Fi — Shopify Online Store 2.0 & Conversion Stack",
@@ -286,6 +479,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fxr-racing-shopify-netsuite",
+    size: "medium",
     published: "2026-04-10",
     brands: ["fxr", "shopify", "netsuite"],
     title: "FXR Racing — Shopify Storefront with NetSuite ERP",
@@ -310,6 +504,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "electronic-arts-help-portal",
+    size: "large",
     published: "2020-06-19",
     brands: ["ea", "salesforce"],
     title: "Electronic Arts — Help Portal, SSO & Game Commerce Support",
@@ -346,6 +541,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fts-omnichannel-commerce",
+    size: "large",
     published: "2021-08-27",
     brands: ["shopify", "bigcommerce", "sap"],
     title: "FTS — Omnichannel Retail, Uni-Platform & Mobile Commerce",
@@ -382,6 +578,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "thought-yard-exchange-crm",
+    size: "large",
     published: "2024-06-11",
     brands: ["binance", "coinbase", "robinhood"],
     title: "Thought Yard Labs — Exchange Connectivity & Trading Integrations",
@@ -414,6 +611,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "xwalker-deals-marketplace",
+    size: "medium",
     published: "2021-01-14",
     brands: [],
     title: "xWalker.com — Deals Marketplace from 20s to 2–4s",
@@ -440,6 +638,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "reliance-bigadda-commerce-logistics",
+    size: "large",
     published: "2021-05-10",
     brands: ["reliance", "paypal"],
     title: "Reliance BigAdda — Multi-Vendor Commerce & Logistics",
@@ -466,6 +665,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "farfetch-catalog-delivery",
+    size: "large",
     published: "2022-04-06",
     brands: ["farfetch"],
     title: "Farfetch Technology — 3M-Product Catalog Delivery",
@@ -485,6 +685,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "payment-gateway-integrations",
+    size: "large",
     published: "2026-12-08",
     brands: ["stripe", "paypal", "applepay", "square", "razorpay", "authorizenet"],
     title: "Payment Gateway Integrations — Cards, Wallets, Subscriptions & Payouts",
@@ -503,6 +704,7 @@ export const caseStudies: CaseStudy[] = [
       "Built NEJM recurring billing, partial payments, and renewal journeys on 4M legacy customer records.",
       "Built custom Magento 2 payment modules and gateway connectors across the FTS client portfolio, and secure payment gateways for HP Parts Store on Adobe Commerce.",
       "Integrated Stripe, Square, Razorpay, Apple Pay, Shop Pay, and Google Pay across fintech and commerce builds.",
+      "Designed stablecoin-based subscription billing with prepaid credits and usage charges, and debugged failing checkout payments for eCommerce clients.",
       "Kept PCI scope small with hosted fields and tokenization, made every charge idempotent, verified webhook signatures, and retried webhooks safely.",
       "Audited every online transaction across business, technical, and third-party layers so a missed payment surfaced as an exception, not a customer complaint.",
     ],
@@ -531,6 +733,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "website-performance-engineering",
+    size: "medium",
     published: "2025-08-14",
     brands: ["ea", "unilever", "googlecloud", "varnish", "memcached"],
     title: "Website Performance Engineering — From 20-Second Pages to Sub-2-Second Loads",
@@ -570,6 +773,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "mysql-hot-path-optimization",
+    size: "medium",
     published: "2026-01-27",
     brands: ["mysql", "adobecommerce", "redis"],
     title: "MySQL Hot-Path Optimization for High-Traffic Commerce",
@@ -607,6 +811,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "redis-memcached-caching-tiers",
+    size: "medium",
     published: "2026-06-24",
     brands: ["redis", "memcached", "varnish", "salesforce"],
     title: "Redis, Memcached & Varnish — Layered Caching for Low-Latency Reads",
@@ -643,6 +848,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "kafka-low-latency-throughput",
+    size: "large",
     published: "2022-09-15",
     brands: ["kafka", "redis"],
     title: "Kafka Event Streaming for Low-Latency, High-Throughput Pipelines",
@@ -680,6 +886,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "cockroachdb-business-continuity",
+    size: "large",
     published: "2026-09-17",
     brands: ["cockroachdb", "kafka"],
     title: "CockroachDB for Multi-Region Business Continuity",

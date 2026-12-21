@@ -5,6 +5,7 @@ import { BrandRow } from "@/components/brand-mark";
 import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SizeBadge } from "@/components/size-badge";
 import { caseStudies } from "@/lib/case-studies";
 import { formatDate } from "@/lib/dates";
 import { projects } from "@/lib/projects";
@@ -98,9 +99,10 @@ export default async function CaseStudyPage({ params }: Props) {
               Case studies
             </Link>
           </nav>
-          <p className="mt-8 text-[11px] uppercase tracking-[0.2em] text-amber">
-            {study.eyebrow}
-          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <SizeBadge size={study.size} />
+            <p className="text-[11px] uppercase tracking-[0.2em] text-amber">{study.eyebrow}</p>
+          </div>
           <h1 className="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
             {study.title}
           </h1>
@@ -118,9 +120,55 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="mt-6 text-lg leading-8 text-ink-soft">{study.summary}</p>
 
           <section className="mt-12">
-            <h2 className="font-serif text-2xl text-ink">Challenge</h2>
+            <h2 className="font-serif text-2xl text-ink">Problem</h2>
             <p className="mt-4 text-base leading-8 text-muted">{study.challenge}</p>
           </section>
+
+          {study.constraints?.length ? (
+            <section className="mt-10">
+              <h2 className="font-serif text-2xl text-ink">Constraints</h2>
+              <ul className="mt-4 space-y-3">
+                {study.constraints.map((item) => (
+                  <li key={item} className="flex gap-3 text-base leading-7 text-ink-soft">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {study.decision ? (
+            <section className="mt-10 rounded-3xl border border-amber/40 bg-elevated p-6 sm:p-8">
+              <h2 className="font-serif text-2xl text-ink">Decision</h2>
+              <p className="mt-4 text-base leading-8 text-ink-soft">{study.decision}</p>
+            </section>
+          ) : null}
+
+          {study.flow?.length ? (
+            <section className="mt-10">
+              <h2 className="font-serif text-2xl text-ink">Architecture sketch</h2>
+              <p className="mt-2 text-sm text-muted">Simplified, with names removed.</p>
+              <ol className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                {study.flow.map((step, i) => (
+                  <li key={step} className="flex items-center gap-2">
+                    <span className="flex items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-sm text-ink">
+                      <span className="font-mono text-xs text-cyan">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {step}
+                    </span>
+                    {i < study.flow!.length - 1 ? (
+                      <span className="text-amber" aria-hidden="true">
+                        <span className="sm:hidden">↓</span>
+                        <span className="hidden sm:inline">→</span>
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
 
           <section className="mt-10">
             <h2 className="font-serif text-2xl text-ink">Approach</h2>
@@ -135,7 +183,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </section>
 
           <section className="mt-10 rounded-3xl border border-line bg-card p-6 sm:p-8">
-            <h2 className="font-serif text-2xl text-ink">Outcomes</h2>
+            <h2 className="font-serif text-2xl text-ink">Result</h2>
             <ul className="mt-4 space-y-3">
               {study.outcomes.map((item) => (
                 <li key={item} className="flex gap-3 text-base leading-7 text-ink">

@@ -1,4 +1,5 @@
 import type { BrandId } from "@/lib/brands";
+import type { Size } from "@/lib/size";
 
 export type ProjectCategory =
   | "commerce"
@@ -7,21 +8,26 @@ export type ProjectCategory =
   | "crm-salesforce"
   | "trading-ai"
   | "mobile-devices"
-  | "healthcare-media";
+  | "healthcare-media"
+  | "compliance-cloud"
+  | "leadership-org";
 
 export const projectCategories: { id: ProjectCategory | "all"; label: string }[] = [
   { id: "all", label: "All projects" },
-  { id: "commerce", label: "Adobe Commerce / Magento" },
+  { id: "commerce", label: "Adobe Commerce, Magento & Laravel" },
   { id: "shopify-headless", label: "Shopify & Headless" },
   { id: "erp-edi", label: "ERP, EDI & Logistics" },
   { id: "crm-salesforce", label: "Salesforce & CRM" },
   { id: "trading-ai", label: "Trading, AI & Automation" },
+  { id: "compliance-cloud", label: "Compliance, Cloud & DevOps" },
+  { id: "leadership-org", label: "Leadership & Org Building" },
   { id: "mobile-devices", label: "Mobile & Devices" },
   { id: "healthcare-media", label: "Healthcare, Media & Gaming" },
 ];
 
 export type Project = {
   name: string;
+  size: Size;
   client: string;
   org: string;
   period?: string;
@@ -37,6 +43,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Crypto market intelligence & multi-leg OEMS",
+    size: "large",
     client: "ZentoEra Technology",
     org: "ZentoEra Technology",
     period: "2026 – Present",
@@ -45,9 +52,117 @@ export const projects: Project[] = [
     summary:
       "Crypto market-data research, funding-rate arbitrage and screener architecture, spot-perp / perp-perp / reverse-carry blueprints, order-book depth analysis, and multi-leg OEMS design.",
     stack: ["Market data", "Screeners", "OEMS", "Cloud / SRE", "AI workflows"],
+    caseStudy: "arbitrage-scanner-reality-check",
+  },
+  {
+    name: "12-month technology & hiring plan",
+    size: "large",
+    client: "ZentoEra Technology",
+    org: "ZentoEra Technology",
+    period: "2026",
+    role: "Founding Member & CTO",
+    categories: ["leadership-org"],
+    summary:
+      "A 12-month technology roadmap and hiring plan for a 55-person team, sequencing platform milestones with the roles needed to deliver them.",
+    stack: ["Roadmap", "Hiring plan", "Org design", "Budget"],
+  },
+  {
+    name: "Company operating system blueprint",
+    size: "large",
+    client: "ZentoEra Technology",
+    org: "ZentoEra Technology",
+    period: "2026",
+    role: "Founding Member & CTO",
+    categories: ["leadership-org"],
+    summary:
+      "Mapped 23 internal operation families to their systems of record, so every process has one owner, one tool, and one source of truth.",
+    stack: ["Operating model", "Systems of record", "SOPs", "Governance"],
+  },
+  {
+    name: "Interview frameworks & scorecards",
+    size: "small",
+    client: "ZentoEra Technology",
+    org: "ZentoEra Technology",
+    period: "2026",
+    categories: ["leadership-org"],
+    summary:
+      "Structured interview loops and scorecards for quant, data science, architecture, and DevOps roles, so hiring decisions compare candidates on the same evidence.",
+    stack: ["Hiring", "Scorecards", "Quant", "Data science", "DevOps"],
+  },
+  {
+    name: "Delivery governance & release management",
+    size: "medium",
+    client: "ZentoEra Technology",
+    org: "ZentoEra Technology",
+    period: "2026",
+    categories: ["leadership-org", "compliance-cloud"],
+    summary:
+      "Introduced release management, a single client communication channel, ticket-to-commit traceability, and time tracking across delivery teams.",
+    stack: ["Release management", "Traceability", "Time tracking", "Client communication"],
+  },
+  {
+    name: "Withdrawal & transfer compliance engine",
+    size: "large",
+    client: "Regulated digital-asset platform",
+    org: "Compliance engineering",
+    period: "2026",
+    categories: ["compliance-cloud", "trading-ai"],
+    summary:
+      "Travel Rule, VASP obligations, a jurisdiction policy engine, audit trails, and withdrawal security controls including behavioural biometrics and mule-network detection.",
+    stack: ["Travel Rule", "VASP", "Policy engine", "Audit trails", "Fraud controls"],
+    caseStudy: "digital-asset-compliance-engine",
+  },
+  {
+    name: "Multi-country expansion plan",
+    size: "medium",
+    client: "Regulated digital-asset platform",
+    org: "Compliance engineering",
+    period: "2026",
+    categories: ["compliance-cloud", "leadership-org"],
+    summary:
+      "A two-phase expansion plan: platform readiness first, then licensing and compliance in each new country.",
+    stack: ["Expansion strategy", "Licensing readiness", "Compliance"],
+  },
+  {
+    name: "Terraform zero-downtime infrastructure",
+    size: "medium",
+    client: "Regulated digital-asset platform",
+    org: "Cloud & DevOps",
+    period: "2026",
+    categories: ["compliance-cloud"],
+    summary:
+      "Terraform package with zero-downtime autoscaling, designed to cost about 78% less than the full-size configuration, plus a dev / QA / UAT / production split.",
+    stack: ["Terraform", "Autoscaling", "Dev / QA / UAT / Prod"],
+    caseStudy: "zero-downtime-terraform-delivery",
+  },
+  {
+    name: "Playwright journey automation",
+    size: "medium",
+    client: "Regulated digital-asset platform",
+    org: "Quality engineering",
+    period: "2026",
+    categories: ["compliance-cloud"],
+    summary:
+      "End-to-end Playwright tests for signup, KYC, investment, and wallet journeys, with a pipeline plan to cut deployments from ~40 minutes to under 5 (in progress).",
+    stack: ["Playwright", "E2E testing", "CI/CD"],
+    caseStudy: "zero-downtime-terraform-delivery",
+  },
+  {
+    name: "Kafka & Redis production debug handbook",
+    size: "small",
+    brands: ["kafka", "redis"],
+    client: "Production reliability",
+    org: "Reliability engineering",
+    period: "2026",
+    categories: ["compliance-cloud"],
+    summary:
+      "Led the investigation of a compounding Kafka/Redis production failure and wrote the debug handbook that followed.",
+    stack: ["Kafka", "Redis", "Incident response", "Runbooks"],
+    caseStudy: "kafka-redis-incident-handbook",
   },
   {
     name: "Agentic workflows & AI automation systems",
+    size: "large",
     client: "Prompts Company",
     org: "Prompts Company",
     period: "2026 – Present",
@@ -59,6 +174,7 @@ export const projects: Project[] = [
   },
   {
     name: "Retail automated crypto trading",
+    size: "small",
     client: "Independent practice",
     org: "Independent Quant Developer",
     period: "2025 – 2026",
@@ -69,6 +185,7 @@ export const projects: Project[] = [
   },
   {
     name: "HP Parts Store",
+    size: "large",
     brands: ["hp", "adobecommerce", "salesforce"],
     client: "Hewlett Packard",
     org: "InfoGain",
@@ -82,6 +199,7 @@ export const projects: Project[] = [
   },
   {
     name: "Salesforce FSC, Service & Data Cloud",
+    size: "large",
     brands: ["salesforce"],
     client: "Financial services & contact centers",
     org: "InfoGain · Thought Yard Labs",
@@ -95,6 +213,7 @@ export const projects: Project[] = [
   },
   {
     name: "FXR Racing",
+    size: "medium",
     brands: ["fxr", "shopify", "netsuite"],
     client: "FXR Racing",
     org: "InfoGain · FTS",
@@ -107,6 +226,7 @@ export const projects: Project[] = [
   },
   {
     name: "JB Hi-Fi",
+    size: "large",
     brands: ["jbhifi", "shopify"],
     client: "JB Hi-Fi (Australia)",
     org: "Thought Yard Labs",
@@ -119,6 +239,7 @@ export const projects: Project[] = [
   },
   {
     name: "KLIMCHI",
+    size: "medium",
     brands: ["shopify"],
     client: "KLIMCHI",
     org: "Thought Yard Labs",
@@ -130,6 +251,7 @@ export const projects: Project[] = [
   },
   {
     name: "Prymal",
+    size: "medium",
     brands: ["shopify"],
     client: "Prymal",
     org: "Thought Yard Labs",
@@ -141,6 +263,7 @@ export const projects: Project[] = [
   },
   {
     name: "Grassroots Coop",
+    size: "medium",
     brands: ["shopify"],
     client: "Grassroots Cooperative",
     org: "FTS",
@@ -152,6 +275,7 @@ export const projects: Project[] = [
   },
   {
     name: "Verlo Mattresses",
+    size: "medium",
     brands: ["verlo", "shopify", "netsuite"],
     client: "Verlo",
     org: "FTS",
@@ -163,6 +287,7 @@ export const projects: Project[] = [
   },
   {
     name: "Headless lifestyle & multi-market storefronts",
+    size: "large",
     brands: ["shopify", "contentful"],
     client: "Sustainable lifestyle brand",
     org: "FTS",
@@ -173,6 +298,7 @@ export const projects: Project[] = [
   },
   {
     name: "Oracle NetSuite Bridge",
+    size: "medium",
     brands: ["netsuite", "mwe", "fxr", "verlo"],
     client: "MWE Dealers · FXR Racing · Verlo",
     org: "FTS",
@@ -185,6 +311,7 @@ export const projects: Project[] = [
   },
   {
     name: "eCommerce ANSI EDI",
+    size: "medium",
     brands: ["radioshack", "walmart", "nordstrom"],
     client: "RadioShack · Walmart · Nordstrom",
     org: "FTS",
@@ -196,6 +323,7 @@ export const projects: Project[] = [
   },
   {
     name: "FedEx Cross Border (FICB) / DHL",
+    size: "large",
     brands: ["fedex", "dhl"],
     client: "FedEx Cross Border",
     org: "FTS",
@@ -207,6 +335,7 @@ export const projects: Project[] = [
   },
   {
     name: "Conn's Furniture",
+    size: "medium",
     brands: ["conns"],
     client: "Conn's (Austin, Texas)",
     org: "FTS",
@@ -218,6 +347,7 @@ export const projects: Project[] = [
   },
   {
     name: "SheaMoisture optimization",
+    size: "medium",
     brands: ["unilever", "sheamoisture", "googlecloud"],
     client: "Unilever",
     org: "FTS",
@@ -229,6 +359,7 @@ export const projects: Project[] = [
   },
   {
     name: "Furniture Land South — ADA compliance",
+    size: "medium",
     brands: ["furniturelandsouth", "salesforce"],
     client: "Furniture Land South (North Carolina)",
     org: "FTS",
@@ -240,6 +371,7 @@ export const projects: Project[] = [
   },
   {
     name: "Un1tus Sport",
+    size: "medium",
     client: "Un1tus Sport",
     org: "FTS",
     categories: ["commerce"],
@@ -249,6 +381,7 @@ export const projects: Project[] = [
   },
   {
     name: "Ritz Camera",
+    size: "medium",
     brands: ["ritz", "ebay", "newegg"],
     client: "Ritz Camera",
     org: "FTS",
@@ -260,6 +393,7 @@ export const projects: Project[] = [
   },
   {
     name: "eCommerce Uni-Platform",
+    size: "large",
     brands: ["shopify", "bigcommerce"],
     client: "Multi-platform merchants",
     org: "FTS",
@@ -271,6 +405,7 @@ export const projects: Project[] = [
   },
   {
     name: "Bakup iOS app",
+    size: "medium",
     client: "LA-based SMB",
     org: "FTS",
     categories: ["mobile-devices"],
@@ -280,6 +415,7 @@ export const projects: Project[] = [
   },
   {
     name: "Router / edge home-network monitoring",
+    size: "medium",
     client: "Start-up venture",
     org: "FTS",
     categories: ["mobile-devices"],
@@ -289,6 +425,7 @@ export const projects: Project[] = [
   },
   {
     name: "Magento mobile commerce apps",
+    size: "medium",
     client: "Start-up venture",
     org: "FTS",
     categories: ["mobile-devices", "commerce"],
@@ -298,6 +435,7 @@ export const projects: Project[] = [
   },
   {
     name: "Exchange connectivity layer",
+    size: "large",
     brands: ["binance", "coinbase", "robinhood"],
     client: "Trading platforms",
     org: "Thought Yard Labs",
@@ -309,6 +447,7 @@ export const projects: Project[] = [
   },
   {
     name: "NEJM subscription commerce",
+    size: "large",
     brands: ["nejm", "akamai"],
     client: "Massachusetts Medical Society",
     org: "Massachusetts Medical Society",
@@ -322,6 +461,7 @@ export const projects: Project[] = [
   },
   {
     name: "Electronic Arts Help Portal",
+    size: "large",
     brands: ["ea", "salesforce"],
     client: "Electronic Arts",
     org: "Mindtree",
@@ -335,6 +475,7 @@ export const projects: Project[] = [
   },
   {
     name: "xWalker.com",
+    size: "medium",
     client: "xWalker",
     org: "Magento 1",
     categories: ["commerce"],
@@ -345,6 +486,7 @@ export const projects: Project[] = [
   },
   {
     name: "BigAdda & Reliance Home Video",
+    size: "large",
     brands: ["reliance", "paypal"],
     client: "Reliance Big Entertainment",
     org: "Reliance Big Entertainment",
@@ -357,6 +499,7 @@ export const projects: Project[] = [
   },
   {
     name: "ClaimAt",
+    size: "medium",
     client: "ClaimAt",
     org: "Far Serve Technology",
     period: "2010",
@@ -368,6 +511,7 @@ export const projects: Project[] = [
   },
   {
     name: "Tinkle Online & Amar Chitra Katha",
+    size: "medium",
     brands: ["amarchitrakatha", "paypal"],
     client: "Tinkle · Amar Chitra Katha",
     org: "Nityam / Satyam Infosystem",
@@ -380,6 +524,7 @@ export const projects: Project[] = [
   },
   {
     name: "Farfetch catalog",
+    size: "large",
     brands: ["farfetch"],
     client: "Farfetch Technology",
     org: "Enterprise catalog program",
@@ -390,6 +535,7 @@ export const projects: Project[] = [
   },
   {
     name: "Trade Routes",
+    size: "large",
     client: "eCommerce & dropshipping platform",
     org: "Commerce platform",
     categories: ["erp-edi", "shopify-headless"],
@@ -399,6 +545,7 @@ export const projects: Project[] = [
   },
   {
     name: "Pick Pack Ship",
+    size: "medium",
     client: "Order fulfillment",
     org: "Fulfillment & logistics",
     categories: ["erp-edi"],
@@ -408,6 +555,7 @@ export const projects: Project[] = [
   },
   {
     name: "Dolly Girl Fashion",
+    size: "medium",
     brands: ["shopify"],
     client: "Dolly Girl Fashion · Australia",
     org: "Shopify",
@@ -419,6 +567,7 @@ export const projects: Project[] = [
   },
   {
     name: "Varaahi Sutra",
+    size: "medium",
     brands: ["shopify"],
     client: "Varaahi Sutra · Jaipur",
     org: "Shopify",
@@ -430,6 +579,7 @@ export const projects: Project[] = [
   },
   {
     name: "My Sales Tax App",
+    size: "small",
     client: "Sales-tax compliance",
     org: "Commerce app",
     categories: ["erp-edi"],
@@ -439,6 +589,7 @@ export const projects: Project[] = [
   },
   {
     name: "Instagram Reel Organizer",
+    size: "small",
     brands: ["instagram"],
     client: "Creators & marketers",
     org: "Automation tool",
@@ -449,12 +600,54 @@ export const projects: Project[] = [
   },
   {
     name: "LinkedIn Automations",
+    size: "small",
     client: "Growth & outreach",
     org: "Automation tool",
     categories: ["trading-ai", "crm-salesforce"],
     summary:
       "Workflow automations for LinkedIn content and outreach: scheduling, lead capture, and follow-ups connected to the CRM.",
     stack: ["LinkedIn", "Workflow automation", "CRM"],
+  },
+  {
+    name: "Farm-stay & private event booking platform",
+    size: "medium",
+    client: "Hospitality client",
+    org: "Client project",
+    categories: ["commerce"],
+    summary:
+      "Laravel booking platform for farm stays and private events, with availability and reservations in one place.",
+    stack: ["Laravel", "PHP", "Bookings"],
+  },
+  {
+    name: "Stablecoin subscription billing",
+    size: "medium",
+    client: "Fintech client",
+    org: "Client project",
+    categories: ["trading-ai", "compliance-cloud"],
+    summary:
+      "Subscription billing settled in stablecoins, with prepaid credits and usage-based charges on top of plan fees.",
+    stack: ["Stablecoins", "Subscription billing", "Prepaid credits", "Usage billing"],
+    caseStudy: "payment-gateway-integrations",
+  },
+  {
+    name: "AI operating system pitch",
+    size: "small",
+    client: "Real estate developer",
+    org: "Client pitch",
+    categories: ["trading-ai"],
+    summary:
+      "Pitched an AI operating system to a real estate developer: AI-assisted workflows running across the business.",
+    stack: ["AI architecture", "Agentic workflows", "Real estate"],
+  },
+  {
+    name: "eCommerce payment integration & debugging",
+    size: "small",
+    client: "eCommerce client",
+    org: "Client project",
+    categories: ["commerce", "erp-edi"],
+    summary: "Integrated a payment gateway into an eCommerce store and debugged failing checkout payments.",
+    stack: ["Payment gateway", "Checkout", "Debugging"],
+    caseStudy: "payment-gateway-integrations",
   },
 ];
 

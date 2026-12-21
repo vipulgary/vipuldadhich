@@ -90,7 +90,175 @@ export const whitepapers: Whitepaper[] = [
       "Use AI agents to accelerate research and triage, not to bypass controls.",
       "Apply the same architecture to commerce pricing, inventory, and ads.",
     ],
-    relatedCaseStudies: ["thought-yard-exchange-crm", "jb-hi-fi-shopify"],
+    relatedCaseStudies: [
+      "arbitrage-scanner-reality-check",
+      "thought-yard-exchange-crm",
+      "jb-hi-fi-shopify",
+    ],
+  },
+  {
+    slug: "compliance-by-design-digital-asset-transfers",
+    title: "Compliance by Design for Digital-Asset Transfers",
+    subtitle: "Travel Rule, VASP obligations, jurisdiction policy, and withdrawal security as one engine",
+    abstract:
+      "Withdrawals are where a digital-asset platform meets regulators, fraudsters, and customers at the same moment. This paper describes how to build compliance as an engine rather than a checklist: a jurisdiction policy layer, Travel Rule and VASP handling, risk controls such as behavioural biometrics and mule-network detection, and an audit trail that explains every decision.",
+    published: "2026-12-15",
+    readingMinutes: 8,
+    tags: ["Compliance", "Travel Rule", "VASP", "Fraud prevention", "Digital assets"],
+    featured: true,
+    sections: [
+      {
+        heading: "Compliance is a decision service",
+        paragraphs: [
+          "Most platforms start with compliance checks sprinkled through the withdrawal code. Each new country or rule adds another branch, and nobody can say with confidence why a given transfer was allowed. The fix is architectural: make compliance a single decision service that every outgoing transfer must pass through, and keep it separate from the code that moves money.",
+          "The service takes a request and its context — customer, counterparty, amount, asset, destination, device, and history — and returns one of three answers: allow, hold for review, or block. Everything else in the platform simply obeys that answer.",
+        ],
+      },
+      {
+        heading: "Jurisdiction policy as data",
+        paragraphs: [
+          "Rules differ by country and change often. If every change needs a code release, compliance teams wait on engineering and the platform drifts out of date. Jurisdiction policy should therefore be versioned data: thresholds, required fields, restricted destinations, and review rules per market, each with an effective date.",
+        ],
+        bullets: [
+          "Version every rule set, and record which version made each decision.",
+          "Let compliance teams propose changes, with review and staged activation.",
+          "Test policy changes against historical transfers before they go live.",
+        ],
+      },
+      {
+        heading: "Travel Rule and VASP obligations",
+        paragraphs: [
+          "For qualifying transfers between virtual asset service providers, originator and beneficiary information has to travel with the transfer. That means identifying whether the counterparty is a VASP, exchanging the required data securely, handling counterparties that cannot receive it, and deciding what happens when information is missing or does not match.",
+        ],
+      },
+      {
+        heading: "Security controls that stop money leaving",
+        paragraphs: [
+          "Compliance and fraud prevention meet at the withdrawal button. Account takeover and money-mule networks both end in a withdrawal, so that is where controls belong.",
+        ],
+        bullets: [
+          "Behavioural biometrics to spot sessions that do not behave like the account holder.",
+          "New-device, new-destination, and velocity checks with step-up verification.",
+          "Mule-network detection that links accounts sharing devices, destinations, or funding patterns.",
+        ],
+      },
+      {
+        heading: "Audit trails and phased expansion",
+        paragraphs: [
+          "Every decision should be reconstructable months later: inputs, rule version, risk scores, reviewer actions, and outcome, written to an append-only store. That same record is what makes licensing conversations go smoothly.",
+          "Expansion works best in two phases. First prove platform readiness — the policy engine, audit trail, and controls working end to end. Then pursue licensing and compliance market by market, adding policy data rather than new code.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Route every outgoing transfer through one compliance decision service.",
+      "Keep jurisdiction rules as versioned data, not code branches.",
+      "Treat Travel Rule handling, including missing data, as a first-class flow.",
+      "Put fraud controls such as biometrics and mule detection at the withdrawal.",
+      "Prove platform readiness before licensing new markets.",
+    ],
+    relatedCaseStudies: ["digital-asset-compliance-engine", "payment-gateway-integrations"],
+  },
+  {
+    slug: "append-only-ledgers",
+    title: "Why a Financial Ledger Should Be Append-Only",
+    subtitle: "Immutability, double entry, and corrections that never rewrite history",
+    abstract:
+      "A ledger is the memory of a financial system. If entries can be edited or deleted, that memory can no longer be trusted. This paper explains why ledgers should be append-only, how double entry and reversing entries keep them correct, and how balances, reconciliation, and audits become simpler when history never changes.",
+    published: "2026-11-24",
+    readingMinutes: 6,
+    tags: ["Ledgers", "Fintech", "Payments", "Auditability", "Data integrity"],
+    sections: [
+      {
+        heading: "Edits destroy evidence",
+        paragraphs: [
+          "When a balance looks wrong, the first question is how it got there. If entries can be updated in place, the answer is gone: the old value was overwritten. Append-only ledgers keep every entry forever, so any balance can be explained by replaying the entries that produced it.",
+        ],
+      },
+      {
+        heading: "Double entry keeps the books honest",
+        paragraphs: [
+          "Every movement is recorded as at least two entries that sum to zero: money leaves one account and arrives in another. If the entries for a transaction do not balance, the transaction is rejected. This single rule catches whole classes of bugs before they become losses.",
+        ],
+      },
+      {
+        heading: "Corrections are new entries",
+        paragraphs: [
+          "Mistakes still happen. In an append-only ledger you never fix them by editing; you post a reversing entry that cancels the original, then post the correct one. The history shows the mistake, the correction, who made it, and when — exactly what an auditor wants to see.",
+        ],
+      },
+      {
+        heading: "Balances are projections",
+        paragraphs: [
+          "A balance is a summary of entries, not a number you overwrite. Systems can cache balances for speed, but the entries remain the source of truth and any cached balance can be rebuilt from them.",
+        ],
+        bullets: [
+          "Use idempotency keys so a retried request never posts twice.",
+          "Order entries per account so concurrent writes cannot reorder history.",
+          "Reconcile ledgers against payment processors, banks, and chains on a schedule.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Never update or delete ledger entries; append corrections instead.",
+      "Require every transaction's entries to balance to zero.",
+      "Treat balances as rebuildable projections of the entries.",
+      "Make every write idempotent and every account's history ordered.",
+    ],
+    relatedCaseStudies: [
+      "payment-gateway-integrations",
+      "digital-asset-compliance-engine",
+      "cockroachdb-business-continuity",
+    ],
+  },
+  {
+    slug: "company-operating-system",
+    title: "The Company Operating System",
+    subtitle: "Mapping every operation to a system of record, an owner, and a release process",
+    abstract:
+      "Fast-growing companies rarely fail for lack of tools. They fail because nobody knows which tool is the source of truth for which process. This paper describes a company operating-system blueprint — mapping 23 internal operation families to systems of record — and the delivery practices, hiring plans, and interview scorecards that make it stick.",
+    published: "2026-09-29",
+    readingMinutes: 7,
+    tags: ["Operating model", "Engineering leadership", "Hiring", "Release management"],
+    sections: [
+      {
+        heading: "One operation, one system of record",
+        paragraphs: [
+          "Start by listing the company's operation families — from hiring and onboarding to client delivery, finance, compliance, and support — then assign each one a single system of record and a single owner. In one blueprint this produced 23 operation families, each with a clear home. Duplicate spreadsheets and side channels then have nowhere to hide.",
+        ],
+      },
+      {
+        heading: "Delivery practices that create traceability",
+        paragraphs: [
+          "Once the map exists, delivery practices make it real.",
+        ],
+        bullets: [
+          "Release management with planned, reviewed releases instead of ad-hoc deploys.",
+          "One client communication channel, so decisions are never lost in private chats.",
+          "Ticket-to-commit traceability, so every change links back to a request.",
+          "Time tracking, so planning is based on evidence rather than memory.",
+        ],
+      },
+      {
+        heading: "Plan the team with the roadmap",
+        paragraphs: [
+          "A technology roadmap without a hiring plan is a wish list. A 12-month technology and hiring plan for a 55-person team sequences platform milestones alongside the roles needed to deliver them, so budget, recruiting, and delivery move together.",
+        ],
+      },
+      {
+        heading: "Hire against scorecards",
+        paragraphs: [
+          "Structured interview frameworks and scorecards for quant, data science, architecture, and DevOps roles make hiring decisions comparable. Each loop tests the skills the role actually needs, and every interviewer scores the same evidence.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Give every operation family exactly one system of record and one owner.",
+      "Use release management and ticket-to-commit traceability to keep the map honest.",
+      "Plan hiring and the technology roadmap as one document.",
+      "Hire with role-specific scorecards, not gut feel.",
+    ],
+    relatedCaseStudies: ["zero-downtime-terraform-delivery", "kafka-redis-incident-handbook"],
   },
   {
     slug: "erp-connected-commerce",

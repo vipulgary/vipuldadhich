@@ -9,7 +9,7 @@ import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
 
 const description =
-  "Whitepapers by Vipul Dadhich on automation market intelligence, ERP-connected commerce, zero-downtime re-platforming, headless commerce performance, subscription commerce, and AI-accelerated engineering organizations.";
+  "Whitepapers by Vipul Dadhich on automation market intelligence, compliance by design for digital-asset transfers, append-only ledgers, the company operating system, ERP-connected commerce, zero-downtime re-platforming, headless commerce performance, subscription commerce, and AI-accelerated engineering organizations.";
 
 export const metadata: Metadata = {
   title: "Whitepapers — Automation Market Intelligence, ERP Commerce & AI",

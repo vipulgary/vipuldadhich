@@ -92,6 +92,7 @@ export function Hero() {
                 ["Commerce & ERP", "Adobe Commerce, Shopify, BigCommerce, SAP, Oracle NetSuite"],
                 ["Salesforce & CRM", "Financial Services, Service, and Data Cloud"],
                 ["Trading systems", "Market intelligence, screeners, multi-leg OEMS"],
+                ["Compliance & reliability", "Travel Rule, VASP controls, Terraform, incident handbooks"],
                 ["AI architecture", "Recommendation, pricing, and agentic workflows"],
               ].map(([title, detail]) => (
                 <li key={title} className="border-t border-line pt-4 first:border-t-0 first:pt-0">

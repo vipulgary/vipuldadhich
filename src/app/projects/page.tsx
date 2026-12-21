@@ -8,7 +8,7 @@ import { additionalEngagements, projects } from "@/lib/projects";
 import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
 
 const description =
-  "Projects undertaken by Vipul Dadhich: JB Hi-Fi, FXR Racing, Grassroots Coop and Verlo on Shopify and Hydrogen; Oracle NetSuite Bridge; ANSI EDI for RadioShack, Walmart and Nordstrom; FedEx Cross Border; Conn's POS; Ritz Camera; HP Parts Store; NEJM; Electronic Arts; trading and AI systems.";
+  "Projects undertaken by Vipul Dadhich: JB Hi-Fi, FXR Racing, Grassroots Coop and Verlo on Shopify and Hydrogen; Oracle NetSuite Bridge; ANSI EDI for RadioShack, Walmart and Nordstrom; FedEx Cross Border; Conn's POS; Ritz Camera; HP Parts Store; NEJM; Electronic Arts; trading and AI systems; Travel Rule compliance engines; Terraform zero-downtime infrastructure; hiring plans and company operating-system blueprints.";
 
 export const metadata: Metadata = {
   title: "Projects Undertaken — Shopify, BigCommerce, Magento, ERP, EDI, Mobile & AI",
@@ -69,13 +69,15 @@ export default function ProjectsPage() {
             1,200+ delivered
           </p>
           <h1 className="mt-3 max-w-4xl font-serif text-4xl tracking-tight text-ink sm:text-5xl">
-            Commerce, ERP, CRM, mobile, healthcare, media, and trading projects
+            Commerce, trading, compliance, cloud, and leadership projects
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-ink-soft">
             A working record from 2007 to today — Shopify Online Store 2.0 and Hydrogen,
             BigCommerce and Magento builds, Oracle NetSuite SuiteApps, EDI and POS
-            integrations, native apps and devices, healthcare EDI, streaming media, and
-            AI-driven trading systems.
+            integrations, native apps and devices, healthcare EDI, streaming media,
+            AI-driven trading systems, compliance engines, Terraform infrastructure, and
+            organization building. Each project is labelled by size: small (a tool or
+            automation), medium (a feature or integration), or large (a platform or programme).
           </p>
           <div className="mt-10">
             <ProjectsExplorer />

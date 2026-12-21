@@ -103,10 +103,12 @@ export const specialties = [
   "Algorithmic Trading",
   "Auto-Execution Tools",
   "Funding Arbitrage Strategy Developer",
+  "Compliance & Regulatory Engineering",
+  "Travel Rule & VASP Controls",
 ] as const;
 
 export const bio =
-  "Serial entrepreneur and technology executive with entire C-suite experience — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A crypto expert and quant developer who builds market intelligence, trading systems, algorithmic trading and auto-execution tools, funding-arbitrage strategies, crypto chain analysis, and custodial solutions, and a fast-deployed AI architecture implementor. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
+  "Serial entrepreneur and technology executive with entire C-suite experience — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A crypto expert and quant developer who builds market intelligence, trading systems, algorithmic trading and auto-execution tools, funding-arbitrage strategies, crypto chain analysis, and custodial solutions, and a fast-deployed AI architecture implementor. He designs compliance and regulatory engineering for regulated digital-asset platforms — Travel Rule and VASP controls, jurisdiction policy engines, withdrawal security, and audit trails — and runs cloud reliability with Terraform, zero-downtime autoscaling, and production incident handbooks. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
 
 export const innovation = {
   title: "Registered software patent",
@@ -117,7 +119,7 @@ export const capabilities = [
   {
     id: "leadership",
     title: "Solution Architecture & Engineering Leadership",
-    body: "HLD/LLD architecture, distributed teams, Agile, Scrum and PI planning, SOPs and governance, code review, CI/CD, vendor negotiation, and zero-downtime enterprise delivery.",
+    body: "HLD/LLD architecture, 12-month technology and hiring plans, interview frameworks and scorecards, company operating-system blueprints, SOPs and governance, Agile and PI planning, vendor negotiation, and zero-downtime enterprise delivery.",
   },
   {
     id: "commerce",
@@ -142,7 +144,22 @@ export const capabilities = [
   {
     id: "cloud",
     title: "Multi-Cloud DevOps, SRE & Performance",
-    body: "AWS (EC2, S3, RDS, CloudFront, Route 53, SQS/SNS, DynamoDB), GCP, Alibaba Cloud, Docker, Kubernetes, Varnish, Elasticsearch, Solr, caching strategy, and production readiness.",
+    body: "Terraform with zero-downtime autoscaling, AWS (EC2, S3, RDS, CloudFront, Route 53, SQS/SNS, DynamoDB), GCP, Alibaba Cloud, Docker, Kubernetes, incident investigation, production debug handbooks, and production readiness.",
+  },
+  {
+    id: "compliance",
+    title: "Compliance & Regulatory Engineering",
+    body: "Withdrawal and transfer compliance engines, Travel Rule and VASP obligations, jurisdiction policy engines, audit trails, KYC journeys, behavioural biometrics, mule-network detection, and phased multi-country expansion.",
+  },
+  {
+    id: "data",
+    title: "Low-Latency Data & Streaming",
+    body: "Apache Kafka event streaming, Redis and Memcached caching tiers, Varnish, CockroachDB distributed SQL, MySQL hot-path tuning, Elasticsearch, and Solr for high-throughput, low-latency systems.",
+  },
+  {
+    id: "quality",
+    title: "Quality, Release & Delivery Governance",
+    body: "Playwright end-to-end automation, dev / QA / UAT / production environments, release management, ticket-to-commit traceability, time tracking, single-channel client communication, and faster deployment pipelines.",
   },
 ] as const;
 
@@ -216,6 +233,10 @@ export const roles: Role[] = [
       "Funding-rate arbitrage and screener architecture",
       "Spot-perp, perp-perp, and reverse-carry strategy blueprints",
       "Multi-leg OEMS design",
+      "12-month technology and hiring plan for a 55-person team",
+      "Interview frameworks and scorecards for quant, data science, architecture, and DevOps roles",
+      "Company operating-system blueprint mapping 23 operation families to systems of record",
+      "Release management, a single client channel, ticket-to-commit traceability, and time tracking",
     ],
   },
   {
@@ -467,6 +488,8 @@ export const stack = [
       "DynamoDB",
       "REST / SOAP / GraphQL",
       "MuleSoft",
+      "Terraform",
+      "Playwright",
       "Apache Kafka",
       "RabbitMQ",
       "Redis",
@@ -483,6 +506,19 @@ export const stack = [
       "Capistrano",
       "Nginx / Apache",
       "New Relic",
+    ],
+  },
+  {
+    group: "Compliance, Security & Quality",
+    items: [
+      "Travel Rule",
+      "VASP obligations",
+      "Jurisdiction policy engine",
+      "Audit trails",
+      "KYC journeys",
+      "Behavioural biometrics",
+      "Mule-network detection",
+      "Playwright",
     ],
   },
   {

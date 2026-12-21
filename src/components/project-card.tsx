@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandRow } from "@/components/brand-mark";
+import { SizeBadge } from "@/components/size-badge";
 import type { Project } from "@/lib/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -7,9 +8,10 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-6">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[11px] uppercase tracking-[0.16em] text-cyan">{project.org}</p>
-        {project.period ? (
-          <p className="shrink-0 text-xs text-muted">{project.period}</p>
-        ) : null}
+        <div className="flex shrink-0 items-center gap-2">
+          {project.period ? <p className="text-xs text-muted">{project.period}</p> : null}
+          <SizeBadge size={project.size} />
+        </div>
       </div>
       {project.brands?.length ? (
         <div className="mt-4">

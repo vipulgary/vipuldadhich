@@ -3,6 +3,7 @@ import { BrandRow } from "@/components/brand-mark";
 import { caseStudies } from "@/lib/case-studies";
 import { formatDate, newestFirst } from "@/lib/dates";
 import { Reveal } from "@/components/reveal";
+import { SizeBadge } from "@/components/size-badge";
 
 export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "all" }) {
   const list =
@@ -33,9 +34,12 @@ export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "
           {list.map((study, index) => (
             <Reveal key={study.slug} delay={(index % 6) * 50}>
               <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-6">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-cyan">
-                  {study.eyebrow}
-                </p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-cyan">
+                    {study.eyebrow}
+                  </p>
+                  <SizeBadge size={study.size} />
+                </div>
                 {study.brands.length ? (
                   <div className="mt-4">
                     <BrandRow ids={study.brands} />
