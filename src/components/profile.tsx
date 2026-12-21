@@ -12,7 +12,7 @@ export function Profile() {
           </h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {metrics.map((metric, index) => (
             <Reveal key={metric.value} delay={index * 70}>
               <article className="h-full rounded-2xl border border-line bg-card p-5">

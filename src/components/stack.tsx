@@ -8,7 +8,7 @@ export function Stack() {
         <Reveal>
           <p className="text-[11px] uppercase tracking-[0.2em] text-amber">Technical stack</p>
           <h2 className="mt-3 font-serif text-3xl tracking-tight text-ink sm:text-4xl">
-            Systems, platforms, and operating range
+            Commerce, ERP, payments, cloud, and AI
           </h2>
         </Reveal>
 

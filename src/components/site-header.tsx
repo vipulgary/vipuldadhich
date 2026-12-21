@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { nav, site } from "@/lib/content";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -16,7 +17,7 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-        <a href="#top" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-card font-serif text-sm tracking-wide text-amber">
             VD
           </span>
@@ -28,28 +29,28 @@ export function SiteHeader() {
               Dubai · CTO
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm text-ink-soft transition hover:text-ink"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden h-10 items-center rounded-full bg-ink px-4 text-sm font-medium text-bg transition hover:opacity-90 sm:inline-flex"
           >
             Contact
-          </a>
+          </Link>
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
@@ -75,14 +76,14 @@ export function SiteHeader() {
         >
           <div className="flex flex-col gap-3">
             {nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="py-1 text-base text-ink"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>

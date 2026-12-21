@@ -7,7 +7,7 @@ export function SiteFooter() {
         <p>
           {site.name} · {site.location}
         </p>
-        <p>Fintech & Crypto CTO · Founder-Operator · AI & Quant Systems Architect</p>
+        <p>Solution Architect · CTO · ERP, Commerce & AI Systems</p>
       </div>
     </footer>
   );

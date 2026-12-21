@@ -22,9 +22,9 @@ export function Hero() {
             {site.headline}
           </p>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted">
-            Executive technology leadership for founders, boards, and institutions
-            building fintech, crypto, AI, and enterprise platforms — from 0→1
-            organizations to mission-critical systems.
+            Senior solution architecture and executive technology leadership for
+            enterprise commerce, ERP, payments, fintech, crypto, and AI platforms —
+            from Adobe Commerce and SAP programs to 0→1 organizations.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
@@ -52,9 +52,9 @@ export function Hero() {
             <ul className="mt-5 space-y-4">
               {[
                 ["CTO / VP Engineering", "Greenfield orgs, SOPs, hiring, continuity"],
-                ["Trading systems", "Quant infrastructure, screeners, multi-leg OEMS"],
-                ["Fintech platforms", "Payments, ledgers, booking, ERP"],
-                ["AI architecture", "Agentic workflows and overnight builds"],
+                ["Commerce & ERP", "Adobe Commerce, Salesforce, SAP, Oracle NetSuite"],
+                ["Trading systems", "Exchange connectivity, screeners, multi-leg OEMS"],
+                ["AI architecture", "Recommendation, pricing, and agentic workflows"],
               ].map(([title, detail]) => (
                 <li key={title} className="border-t border-line pt-4 first:border-t-0 first:pt-0">
                   <p className="text-sm font-medium text-ink">{title}</p>

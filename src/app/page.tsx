@@ -1,5 +1,7 @@
 import { Capabilities } from "@/components/capabilities";
+import { CaseStudies } from "@/components/case-studies";
 import { Contact } from "@/components/contact";
+import { Credentials } from "@/components/credentials";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 import { Profile } from "@/components/profile";
@@ -16,7 +18,9 @@ export default function Home() {
         <Profile />
         <Capabilities />
         <Experience />
+        <CaseStudies />
         <Stack />
+        <Credentials />
         <Contact />
       </main>
       <SiteFooter />

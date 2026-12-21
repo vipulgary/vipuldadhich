@@ -20,8 +20,14 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
+const pagesBuild = process.env.GITHUB_PAGES === "true";
+const publicOrigin = pagesBuild
+  ? "https://vipulgary.github.io"
+  : "https://vipuldadhich.com";
+const publicBase = pagesBuild ? "/vipuldadhich" : "";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(publicOrigin),
   title: site.title,
   description: site.description,
   applicationName: site.name,
@@ -29,25 +35,30 @@ export const metadata: Metadata = {
   creator: site.name,
   keywords: [
     "Vipul Dadhich",
+    "Senior Solution Architect",
     "CTO",
     "VP of Engineering",
-    "Head of Engineering",
+    "Adobe Commerce",
+    "Magento",
+    "Salesforce",
+    "SAP S/4HANA",
+    "Oracle NetSuite",
+    "Microsoft Dynamics 365",
+    "ANSI EDI",
+    "Shopify",
     "Dubai",
-    "DIFC",
-    "ADGM",
     "fintech",
     "crypto",
-    "quant",
     "OEMS",
     "AI architect",
   ],
   alternates: {
-    canonical: "/",
+    canonical: `${publicBase}/`,
   },
   openGraph: {
     type: "profile",
     locale: "en_US",
-    url: site.url,
+    url: `${publicOrigin}${publicBase}/`,
     title: site.title,
     description: site.description,
     siteName: site.name,

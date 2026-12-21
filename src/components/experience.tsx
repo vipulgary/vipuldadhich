@@ -1,12 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  filters,
-  projects,
-  roles,
-  type FilterId,
-} from "@/lib/content";
+import Link from "next/link";
+import { caseStudies, filters, roles, type FilterId } from "@/lib/content";
 
 function matches(categories: readonly string[], filter: FilterId) {
   return filter === "all" || categories.includes(filter);
@@ -14,14 +10,13 @@ function matches(categories: readonly string[], filter: FilterId) {
 
 export function Experience() {
   const [filter, setFilter] = useState<FilterId>("all");
-  const [openProject, setOpenProject] = useState<string | null>(null);
 
   const visibleRoles = useMemo(
     () => roles.filter((role) => matches(role.categories, filter)),
     [filter],
   );
-  const visibleProjects = useMemo(
-    () => projects.filter((project) => matches(project.categories, filter)),
+  const visibleStudies = useMemo(
+    () => caseStudies.filter((study) => matches(study.categories, filter)),
     [filter],
   );
 
@@ -32,7 +27,7 @@ export function Experience() {
           Experience & architecture
         </p>
         <h2 className="mt-3 max-w-2xl font-serif text-3xl tracking-tight text-ink sm:text-4xl">
-          Leadership, platforms, and trading systems
+          Leadership, commerce, ERP, and trading systems
         </h2>
         <div
           className="mt-6 flex flex-wrap gap-2"
@@ -98,57 +93,31 @@ export function Experience() {
           </div>
         ) : null}
 
-        {visibleProjects.length > 0 ? (
+        {visibleStudies.length > 0 ? (
           <div className="mt-12">
             <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
-              Flagship enterprise projects
+              Related case studies
             </p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {visibleProjects.map((project) => {
-                const expanded = openProject === project.id;
-                return (
-                  <article
-                    key={project.id}
-                    className="rounded-3xl border border-line bg-elevated p-6"
+              {visibleStudies.map((study) => (
+                <article
+                  key={study.slug}
+                  className="rounded-3xl border border-line bg-elevated p-6"
+                >
+                  <h3 className="font-serif text-xl leading-snug tracking-tight text-ink">
+                    {study.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-muted">{study.summary}</p>
+                  <Link
+                    href={`/case-studies/${study.slug}/`}
+                    className="mt-5 inline-block text-sm font-medium text-cyan hover:underline"
                   >
-                    <h3 className="font-serif text-xl leading-snug tracking-tight text-ink">
-                      {project.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-muted">{project.summary}</p>
-                    {expanded ? (
-                      <p className="mt-3 text-sm leading-7 text-ink-soft">{project.detail}</p>
-                    ) : null}
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-line px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      className="mt-5 text-sm font-medium text-cyan hover:underline"
-                      aria-expanded={expanded}
-                      onClick={() =>
-                        setOpenProject((current) =>
-                          current === project.id ? null : project.id,
-                        )
-                      }
-                    >
-                      {expanded ? "Hide details" : "View details"}
-                    </button>
-                  </article>
-                );
-              })}
+                    Read case study
+                  </Link>
+                </article>
+              ))}
             </div>
           </div>
-        ) : null}
-
-        {visibleRoles.length === 0 && visibleProjects.length === 0 ? (
-          <p className="mt-10 text-sm text-muted">No items in this category.</p>
         ) : null}
       </div>
     </section>
