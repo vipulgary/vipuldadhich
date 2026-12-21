@@ -8,7 +8,7 @@ Executive portfolio for Vipul Dadhich, Dubai-based Fintech & Crypto CTO, founder
 - React
 - TypeScript
 - Tailwind CSS
-- Static export (`output: "export"`) for Cloudflare Pages, Vercel, or any static host
+- Static export (`output: "export"`) for GitHub Pages, Cloudflare Pages, Vercel, or any static host
 
 ## Local development
 
@@ -33,6 +33,12 @@ npm run preview
 ```
 
 ## Deploy
+
+### GitHub Pages
+
+The live site is published at [https://vipulgary.github.io/vipuldadhich/](https://vipulgary.github.io/vipuldadhich/).
+
+Pushes to `main` run `.github/workflows/pages.yml`, which builds with `GITHUB_PAGES=true` so assets load under `/vipuldadhich/`.
 
 ### Vercel
 
