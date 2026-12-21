@@ -1,6 +1,15 @@
-# Vipul Dadhich — Personal CTO Portfolio
+# Vipul Dadhich — Solution Architect & CTO Portfolio
 
-Executive portfolio for Vipul Dadhich, Dubai-based Fintech & Crypto CTO, founder-operator, and AI & quant systems architect.
+Executive portfolio for Vipul Dadhich, Dubai-based Senior Solution Architect and Fintech & Crypto CTO: 15+ years and 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI.
+
+**Live site:** [vipulgary.github.io/vipuldadhich](https://vipulgary.github.io/vipuldadhich/)
+
+- [Case studies](https://vipulgary.github.io/vipuldadhich/case-studies/) — HP Parts Store, Salesforce Financial Services Cloud, NEJM, FedEx Cross Border, Oracle NetSuite Bridge, ANSI EDI, SheaMoisture (Unilever), JB Hi-Fi, Electronic Arts, and more
+- [Projects undertaken](https://vipulgary.github.io/vipuldadhich/projects/) — Shopify, Hydrogen, BigCommerce, Magento, ERP, EDI, mobile, healthcare, media, and trading
+- [Whitepapers](https://vipulgary.github.io/vipuldadhich/whitepapers/) — including [Automation Market Intelligence](https://vipulgary.github.io/vipuldadhich/whitepapers/automation-market-intelligence/)
+- [LinkedIn](https://www.linkedin.com/in/vipul-dadhich-97142659/)
+
+Site content lives in `src/lib/content.ts`, `src/lib/case-studies.ts`, `src/lib/projects.ts`, and `src/lib/whitepapers.ts`.
 
 ## Stack
 
@@ -54,4 +63,4 @@ Point the custom domain `vipuldadhich.com` at the host after the first successfu
 
 ## SEO
 
-The site includes title, description, Open Graph, Twitter cards, canonical URL, `robots.txt`, `sitemap.xml`, and JSON-LD `Person` structured data for `https://vipuldadhich.com`.
+Every page has its own title, description, canonical URL, Open Graph and Twitter cards, and JSON-LD (`Person`, `WebSite`, `BreadcrumbList`, `Article`/`TechArticle`, `CollectionPage`). `sitemap.xml`, `robots.txt`, an RSS feed at `feed.xml`, and `llms.txt` are generated from the content files. URLs resolve to the GitHub Pages address when `GITHUB_PAGES=true` and to `https://vipuldadhich.com` otherwise (`src/lib/seo.ts`).

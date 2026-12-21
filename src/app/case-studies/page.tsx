@@ -1,35 +1,66 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CaseStudies } from "@/components/case-studies";
+import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { site } from "@/lib/content";
+import { caseStudies } from "@/lib/case-studies";
+import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
+
+const description =
+  "15 enterprise case studies by Vipul Dadhich: HP Parts Store on Adobe Commerce, Salesforce Financial Services Cloud, NEJM subscriptions, FedEx Cross Border to 255 countries, Oracle NetSuite Bridge, ANSI EDI for Walmart and Nordstrom, SheaMoisture (Unilever), JB Hi-Fi on Shopify, Electronic Arts, and more.";
 
 export const metadata: Metadata = {
-  title: `Case Studies | ${site.name}`,
-  description:
-    "Enterprise case studies by Vipul Dadhich covering HP Parts Store, NEJM subscription billing, Electronic Arts Help Portal, ANSI EDI, Oracle NetSuite, FTS omnichannel commerce, and exchange integrations.",
-  alternates: {
-    canonical:
-      process.env.GITHUB_PAGES === "true"
-        ? "/vipuldadhich/case-studies/"
-        : "/case-studies/",
+  title: "Case Studies — Adobe Commerce, Shopify, Salesforce, NetSuite & EDI",
+  description,
+  alternates: { canonical: sitePath("/case-studies/") },
+  openGraph: {
+    images: [shareImage],
+    title: "Case Studies | Vipul Dadhich",
+    description,
+    url: absoluteUrl("/case-studies/"),
+    type: "website",
   },
 };
 
 export default function CaseStudiesPage() {
   return (
     <>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Case Studies — Vipul Dadhich",
+          description,
+          url: absoluteUrl("/case-studies/"),
+          author: { "@id": personId },
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: caseStudies.map((study, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: absoluteUrl(`/case-studies/${study.slug}/`),
+              name: study.title,
+            })),
+          },
+        }}
+      />
+      <StructuredData
+        data={breadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Case Studies", path: "/case-studies/" },
+        ])}
+      />
       <SiteHeader />
       <main id="main">
         <div className="border-b border-line">
-          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+          <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
             <Link href="/" className="text-sm text-cyan hover:underline">
-              Back to profile
+              ← Back to profile
             </Link>
           </div>
         </div>
-        <CaseStudies />
+        <CaseStudies variant="all" />
       </main>
       <SiteFooter />
     </>

@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { caseStudies, filters, roles, type FilterId } from "@/lib/content";
+import { caseStudies } from "@/lib/case-studies";
+import { earlyCareer, filters, roles, type FilterId } from "@/lib/content";
 
 function matches(categories: readonly string[], filter: FilterId) {
   return filter === "all" || categories.includes(filter);
@@ -19,6 +20,7 @@ export function Experience() {
     () => caseStudies.filter((study) => matches(study.categories, filter)),
     [filter],
   );
+  const showEarlyCareer = filter === "all" || filter === "enterprise-commerce";
 
   return (
     <section id="experience" className="scroll-mt-28 border-b border-line">
@@ -93,30 +95,51 @@ export function Experience() {
           </div>
         ) : null}
 
+        {showEarlyCareer ? (
+          <div className="mt-12">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+              Earlier career · 2007 – 2011
+            </p>
+            <ol className="mt-5 grid gap-4 md:grid-cols-2">
+              {earlyCareer.map((item) => (
+                <li
+                  key={item.org}
+                  className="rounded-2xl border border-line bg-elevated p-5"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="font-medium text-ink">{item.org}</p>
+                    <p className="text-xs text-muted">{item.period}</p>
+                  </div>
+                  <p className="mt-1 text-sm text-cyan">
+                    {item.title} · {item.place}
+                  </p>
+                  <p className="mt-3 text-sm leading-6 text-muted">{item.summary}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+
         {visibleStudies.length > 0 ? (
           <div className="mt-12">
             <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
               Related case studies
             </p>
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <ul className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
               {visibleStudies.map((study) => (
-                <article
-                  key={study.slug}
-                  className="rounded-3xl border border-line bg-elevated p-6"
-                >
-                  <h3 className="font-serif text-xl leading-snug tracking-tight text-ink">
-                    {study.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">{study.summary}</p>
+                <li key={study.slug}>
                   <Link
                     href={`/case-studies/${study.slug}/`}
-                    className="mt-5 inline-block text-sm font-medium text-cyan hover:underline"
+                    className="group flex items-baseline justify-between gap-4 border-b border-line pb-3 text-sm text-ink-soft hover:text-ink"
                   >
-                    Read case study
+                    <span>{study.title}</span>
+                    <span className="shrink-0 text-cyan transition group-hover:translate-x-0.5">
+                      →
+                    </span>
                   </Link>
-                </article>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ) : null}
       </div>

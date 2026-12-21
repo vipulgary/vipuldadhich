@@ -12,7 +12,7 @@ export function Capabilities() {
           </h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((item, index) => (
             <Reveal key={item.id} delay={index * 80}>
               <article className="h-full rounded-3xl border border-line bg-card p-6 sm:p-7">

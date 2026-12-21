@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/content";
+import { absoluteUrl, siteOrigin, sitePath } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,68 +21,80 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-const pagesBuild = process.env.GITHUB_PAGES === "true";
-const publicOrigin = pagesBuild
-  ? "https://vipulgary.github.io"
-  : "https://vipuldadhich.com";
-const publicBase = pagesBuild ? "/vipuldadhich" : "";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(publicOrigin),
-  title: site.title,
+  metadataBase: new URL(siteOrigin),
+  title: {
+    default: site.title,
+    template: `%s | ${site.name}`,
+  },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.name, url: site.url }],
+  authors: [{ name: site.name, url: absoluteUrl("/") }],
   creator: site.name,
+  publisher: site.name,
+  category: "technology",
   keywords: [
     "Vipul Dadhich",
     "Senior Solution Architect",
-    "CTO",
+    "CTO Dubai",
+    "Fintech CTO",
+    "Crypto CTO",
     "VP of Engineering",
-    "Adobe Commerce",
-    "Magento",
-    "Salesforce",
+    "Adobe Commerce architect",
+    "Magento 2 architect",
+    "Shopify developer",
+    "Shopify Hydrogen",
+    "BigCommerce full-stack developer",
+    "Salesforce Financial Services Cloud",
+    "Salesforce architect",
     "SAP S/4HANA",
-    "Oracle NetSuite",
+    "Oracle NetSuite integration",
     "Microsoft Dynamics 365",
     "ANSI EDI",
-    "Shopify",
-    "Dubai",
-    "fintech",
-    "crypto",
+    "MuleSoft",
+    "subscription billing",
+    "cross-border commerce",
+    "automation market intelligence",
+    "trading systems",
     "OEMS",
     "AI architect",
+    "agentic workflows",
+    "Dubai",
+    "DIFC",
+    "ADGM",
   ],
   alternates: {
-    canonical: `${publicBase}/`,
+    canonical: sitePath("/"),
+    types: {
+      "application/rss+xml": [
+        { url: sitePath("/feed.xml"), title: `${site.name} — Whitepapers & Case Studies` },
+      ],
+    },
   },
   openGraph: {
     type: "profile",
     locale: "en_US",
-    url: `${publicOrigin}${publicBase}/`,
+    url: absoluteUrl("/"),
     title: site.title,
     description: site.description,
     siteName: site.name,
     firstName: "Vipul",
     lastName: "Dadhich",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Vipul Dadhich — Fintech & Crypto CTO, Dubai",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/og.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

@@ -5,74 +5,147 @@ export const site = {
     "Senior Solution Architect · Fintech & Crypto CTO · ERP, Commerce & AI Systems",
   email: "vipul.dadhich@gmail.com",
   linkedin: "https://www.linkedin.com/in/vipul-dadhich-97142659/",
-  url: "https://vipulgary.github.io/vipuldadhich/",
+  github: "https://github.com/vipulgary",
   title:
-    "Vipul Dadhich | Solution Architect, CTO, Adobe Commerce, SAP, Oracle NetSuite · Dubai",
+    "Vipul Dadhich | Solution Architect & CTO · Adobe Commerce, Shopify, BigCommerce, Salesforce, SAP, NetSuite · Dubai",
   description:
-    "Vipul Dadhich is a Dubai-based Senior Solution Architect and Fintech & Crypto CTO with 15+ years leading enterprise commerce, ERP, payments, and AI systems. Adobe Commerce, Salesforce, SAP, Oracle NetSuite, Microsoft Dynamics 365, and multi-cloud delivery across HP, Electronic Arts, NEJM, and global retail programs.",
+    "Vipul Dadhich is a Dubai-based Senior Solution Architect and Fintech & Crypto CTO with 15+ years and 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
 } as const;
 
 export const metrics = [
   {
     value: "15+ Years",
-    label: "Architecture & Engineering Leadership",
+    label: "Technology Leadership",
     detail:
-      "Distributed teams, enterprise commerce platforms, and executive delivery from 0→1 to global scale",
+      "Architecture and engineering leadership from 0→1 startups to global enterprise programs",
   },
   {
-    value: "$50M+",
-    label: "Commerce Transformation Programs",
+    value: "1,200+",
+    label: "Projects Delivered",
     detail:
-      "Multi-year programs supporting digital ecosystems generating over $100M in annual revenue",
+      "Including 30+ enterprise programs, 15+ mobile apps, and 400+ Magento projects",
+  },
+  {
+    value: "2× VC-Funded",
+    label: "Startups Built",
+    detail: "Founding-member and CTO operating roles across venture-backed builds",
+  },
+  {
+    value: "6+ AI Systems",
+    label: "AI Platforms Shipped",
+    detail:
+      "Recommendation, dynamic pricing, inventory prediction, ad automation, chatbots, and agentic workflows",
+  },
+] as const;
+
+export const proofPoints = [
+  {
+    value: "$50M+",
+    label: "Commerce transformation programs",
+    detail: "Multi-year programs supporting digital ecosystems generating over $100M in annual revenue",
   },
   {
     value: "1.2M",
-    label: "HP Parts Records Migrated",
-    detail: "Legacy parts data moved with 100% reliability during the HP Parts Store program",
+    label: "HP parts records migrated",
+    detail: "Moved from legacy systems with 100% data reliability",
+  },
+  {
+    value: "99.9%",
+    label: "Uptime for business-critical CRM",
+    detail: "With a 35% system performance improvement on enterprise Salesforce operations",
   },
   {
     value: "4M",
-    label: "NEJM Customer Records",
-    detail:
-      "Legacy subscriber data carried into partial-payment, renewal, and recurring-billing journeys",
+    label: "NEJM customer records",
+    detail: "Carried into partial-payment, renewal, and recurring-billing journeys",
+  },
+  {
+    value: "255",
+    label: "Countries shipped to",
+    detail: "FedEx Cross Border module with 14 payment methods and landed-cost calculation",
   },
   {
     value: "50%",
-    label: "GCP Infrastructure Cost Reduction",
-    detail: "Achieved at FTS through code and resource optimization",
+    label: "GCP bill reduction",
+    detail: "SheaMoisture (Unilever) audit across 100+ instances, page loads under 2 seconds",
   },
   {
     value: "10+",
-    label: "Global Exchange Integrations",
-    detail:
-      "High-concurrency market-data and order layers with sub-millisecond synchronization targets",
+    label: "Global exchange integrations",
+    detail: "API wrappers and WebSocket handlers cut new-venue integration overhead by 40%",
+  },
+  {
+    value: "20s → 2–4s",
+    label: "Page-load turnarounds",
+    detail: "xWalker.com and the EA Help Portal rebuilt for multi-second speed gains",
   },
 ] as const;
 
 export const bio =
-  "Technical manager and hands-on architect with 15+ years leading distributed engineering teams and building enterprise commerce, ERP, payments, and AI systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Specialized in Adobe Commerce (Magento), Salesforce, SAP, Oracle NetSuite, cloud-native AWS and GCP architecture, and API-first microservices. Current executive work in Dubai covers greenfield CTO leadership, fintech and crypto trading systems, and AI architecture. Core strengths include engineering governance, zero-downtime enterprise deployments, vendor and stakeholder alignment, payment gateways, subscription billing, EDI and cross-border logistics, and production stability.";
+  "Seasoned solution architect and technology executive with 15+ years in IT — including 14+ years across Magento, React PWA, and mobile architecture — designing high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
+
+export const innovation = {
+  title: "Registered software patent",
+  body: "Systems and methods for executing eCommerce cloud as a service — work that later evolved alongside modern cloud computing.",
+} as const;
 
 export const capabilities = [
   {
     id: "leadership",
     title: "Solution Architecture & Engineering Leadership",
-    body: "HLD/LLD architecture, distributed teams, Agile and PI planning, stakeholder alignment, SOPs, vendor negotiation, and zero-downtime enterprise delivery.",
+    body: "HLD/LLD architecture, distributed teams, Agile, Scrum and PI planning, SOPs and governance, code review, CI/CD, vendor negotiation, and zero-downtime enterprise delivery.",
   },
   {
     id: "commerce",
-    title: "Adobe Commerce, Omnichannel & Mobile Commerce",
-    body: "Magento / Adobe Commerce, Shopify, BigCommerce, WooCommerce, B2B/B2C, PWA, Elasticsearch catalog search, and Ionic / native mobile commerce.",
+    title: "Adobe Commerce, Shopify & BigCommerce",
+    body: "Magento 1.x–2.x / Adobe Commerce, PWA Studio, Shopify Liquid, Online Store 2.0, Hydrogen and headless, BigCommerce, WooCommerce, Laravel, B2B/B2C, and Ionic / React Native mobile commerce.",
   },
   {
     id: "erp",
     title: "ERP, EDI, Payments & Subscription Billing",
-    body: "SAP S/4HANA, SAP Business One, Oracle NetSuite, Microsoft Dynamics 365, Odoo, Acumatica, Sage, ANSI EDI, Stripe, PayPal, Razorpay, Square, and recurring billing.",
+    body: "SAP, Oracle NetSuite (SuiteApp bridges, RESTlets), Microsoft Dynamics 365, Sage, SellerCloud, ANSI X12 / EDIFACT EDI, Stripe, PayPal, Authorize.net, Apple Pay, recurring billing, and partial payments.",
   },
   {
-    id: "ai-cloud",
-    title: "AI, Trading Systems & Multi-Cloud DevOps/SRE",
-    body: "AI recommendation, dynamic pricing, inventory prediction, agentic workflows, exchange and broker integrations, AWS/GCP, Docker, Kubernetes, and SRE.",
+    id: "salesforce",
+    title: "Salesforce & CRM Architecture",
+    body: "Financial Services Cloud, Service Cloud, Data Cloud, Apex, Flows, LWC, MuleSoft orchestration, CTI/IVR integrations, encryption, tokenization, and access-control models for regulated data.",
   },
+  {
+    id: "ai-trading",
+    title: "AI, Automation & Market Intelligence",
+    body: "AI recommendation, dynamic pricing, inventory prediction, agentic workflows, exchange and broker integrations, market-data research, screeners, and execution and risk tooling.",
+  },
+  {
+    id: "cloud",
+    title: "Multi-Cloud DevOps, SRE & Performance",
+    body: "AWS (EC2, S3, RDS, CloudFront, Route 53, SQS/SNS, DynamoDB), GCP, Alibaba Cloud, Docker, Kubernetes, Varnish, Elasticsearch, Solr, caching strategy, and production readiness.",
+  },
+] as const;
+
+export const competencies = [
+  "Project management & execution",
+  "Business development",
+  "Presales, bidding & RFQ proposals",
+  "Full-stack development",
+  "Vendor management",
+  "New product launch",
+  "Scrum / Agile",
+  "Stakeholder management",
+  "Revenue generation",
+  "Requirement gathering & analysis",
+  "Cross-functional coordination",
+  "Budget & invoice control",
+  "Accessibility (ADA / W3C) leadership",
+] as const;
+
+export const softSkills = [
+  "Leadership",
+  "Team building",
+  "Analytical thinking",
+  "Communication",
+  "Ethics & trustworthiness",
+  "Decision making",
+  "Flexibility & adaptability",
 ] as const;
 
 export type FilterId =
@@ -90,14 +163,25 @@ export const filters: { id: FilterId; label: string }[] = [
 
 export type Category = Exclude<FilterId, "all">;
 
-export const roles = [
+export type Role = {
+  id: string;
+  org: string;
+  title: string;
+  period: string;
+  place: string;
+  categories: Category[];
+  summary: string;
+  highlights: string[];
+};
+
+export const roles: Role[] = [
   {
     id: "zentoera",
     org: "ZentoEra Technology",
     title: "Founding Member & CTO",
     period: "Apr 2026 – Present",
     place: "Dubai",
-    categories: ["leadership-quant", "ai-platforms"] as Category[],
+    categories: ["leadership-quant", "ai-platforms"],
     summary:
       "Built the startup tech org from 0→1, hired the team, authored company SOPs and operating governance, architected the cloud/DevOps/SRE stack, implemented AI-accelerated workflows and overnight builds, and led crypto market-data research, funding-rate arbitrage & screener architecture, multi-strategy (spot-perp, perp-perp, reverse carry) blueprints, order-book depth analysis, and multi-leg OEMS design.",
     highlights: [
@@ -116,12 +200,13 @@ export const roles = [
     title: "Founder & AI Architect",
     period: "Jan 2026 – Present",
     place: "Independent venture",
-    categories: ["ai-platforms"] as Category[],
+    categories: ["ai-platforms"],
     summary:
       "Designing intricate AI architectures, agentic workflows, and high-leverage automation systems.",
     highlights: [
       "AI architecture for high-leverage operating systems",
       "Agentic workflows and automation design",
+      "AI-assisted builder tooling, including AI-generated Shopify Liquid components for non-coders",
     ],
   },
   {
@@ -130,7 +215,7 @@ export const roles = [
     title: "Retail Automated Crypto Trading",
     period: "Mar 2025 – Mar 2026",
     place: "Independent practice",
-    categories: ["leadership-quant"] as Category[],
+    categories: ["leadership-quant"],
     summary:
       "Designed and automated retail-level crypto trading strategies, execution scripts, and risk tooling in Python and Rust.",
     highlights: [
@@ -144,62 +229,69 @@ export const roles = [
     org: "InfoGain — Hewlett Packard Project",
     title: "Senior Architect",
     period: "Jan 2024 – Mar 2025",
-    place: "HP Parts Store",
-    categories: ["enterprise-commerce"] as Category[],
+    place: "Bangalore · HP Parts Store",
+    categories: ["enterprise-commerce"],
     summary:
-      "Led design and maintenance of the HP Parts Store on Adobe Commerce and Salesforce. Authored HLD and LLD, directed the enterprise re-platform, built an Elasticsearch 7.0 indexing framework, and delivered part-exchange, promotions, payments, and MuleSoft integrations.",
+      "Led design and maintenance of the HP Parts Store on Adobe Commerce and Salesforce. Authored HLD and LLD, directed the enterprise re-platform, built an Elasticsearch 7.0 indexing framework, and owned end-to-end Salesforce architecture across Financial Services Cloud, Service Cloud, and Data Cloud — plus a Shopify-to-NetSuite storefront for FXR Racing.",
     highlights: [
-      "High-scale HP Parts Store architecture and re-platforming",
-      "Custom Elasticsearch 7.0 inventory indexing with zero customer downtime",
       "1.2M parts records migrated from legacy systems with 100% data reliability",
-      "Adobe Commerce modules for part-exchange, promotions, and payments",
+      "Custom Elasticsearch 7.0 inventory indexing with zero customer downtime",
+      "Salesforce integrations with ERP, OMS, MuleSoft APIs, CTI/IVR, and data platforms",
+      "35% system performance improvement and 99.9% uptime for business-critical CRM",
+      "Encryption, tokenization, and access-control models for financial data compliance",
+      "PI planning, architecture reviews, static code analysis, and CI/CD automation",
     ],
   },
   {
     id: "thought-yard",
     org: "Thought Yard Labs / Thought Yards",
-    title: "Architect & Manager",
-    period: "Apr 2022 – Dec 2023",
-    place: "USA · UK · Australia · Switzerland",
-    categories: ["leadership-quant", "enterprise-commerce"] as Category[],
+    title: "Architect, Manager & BDM",
+    period: "Aug 2021 – Dec 2023",
+    place: "Jaipur · USA · UK · Australia · Switzerland",
+    categories: ["leadership-quant", "enterprise-commerce"],
     summary:
-      "Managed end-to-end presales and solution design for enterprise Salesforce CRM programs, architected high-concurrency integrations for 10+ global stock exchanges, and continued founding-member operating leadership: global delivery, client acquisition across London, the USA, Australia, and Switzerland, and founder advisory.",
+      "Founding-member operating leadership: presales and solution design for enterprise Salesforce programs from RFP to architecture proposal, high-concurrency integrations for 10+ global stock exchanges, global delivery, client acquisition across London, the USA, Australia, and Switzerland, and Shopify Online Store 2.0 delivery for JB Hi-Fi.",
     highlights: [
       "10+ global stock exchange integrations with real-time synchronization",
       "API wrappers and WebSocket handlers that cut new-venue integration overhead by 40%",
-      "Legacy CRM migrations to Salesforce Cloud",
-      "Agile delivery, Scrum, and PI planning",
+      "Multi-region Salesforce deployments on AWS with disaster recovery",
+      "Salesforce integrations with core banking, ERP, and loyalty systems via MuleSoft and GraphQL",
+      "100% bug-free deployment for Salesforce service modules",
+      "Scrum and PI planning, release engineering, and CI/CD governance",
     ],
   },
   {
     id: "mms",
     org: "Massachusetts Medical Society",
     title: "Technical Lead",
-    period: "Jul 2019 – Aug 2021",
-    place: "NEJM and medical societies",
-    categories: ["enterprise-commerce"] as Category[],
+    period: "Aug 2019 – Aug 2021",
+    place: "Boston, MA · NEJM",
+    categories: ["enterprise-commerce"],
     summary:
-      "Led Magento 2 development for a major journal publisher and medical societies, including the NEJM subscription platform, MuleSoft microservices integration, Akamai SSO, recurring billing, and partial-payment workflows.",
+      "Led Magento 2 development for the NEJM journal publisher and medical societies: MuleSoft microservices, a dynamic real-time price engine, queue-based order migration, Akamai identity SSO, recurring billing, partial payments, and vendor management — while building the Magento Cloud infrastructure without external help.",
     highlights: [
-      "High-volume subscription platform from license acquisition to recurring billing",
-      "Partial and subscription payments with 4M legacy customer records",
-      "Journal publication launch with zero critical production issues",
+      "Partial, renewal, and subscription payments on 4M legacy customer records",
+      "Dynamic price engine fetching real-time prices from MuleSoft",
+      "Commerce launched without a single bug after taking over vendor code",
+      "Go-live checklists, SRE enablement, and QA training on the new system",
     ],
   },
   {
     id: "fts",
     org: "FTS",
     title: "Technical Manager",
-    period: "Apr 2015 – Jul 2019",
-    place: "Omnichannel retail delivery",
-    categories: ["enterprise-commerce", "ai-platforms"] as Category[],
+    period: "Apr 2015 – Aug 2019",
+    place: "New York, USA",
+    categories: ["enterprise-commerce", "ai-platforms"],
     summary:
-      "Headed development of online retail stores on Magento, Shopify, BigCommerce, and Laravel. Directed project management, development, and QA; architected a Uni-Platform for multi-store operations; and led FTS mobile commerce UX strategy across Ionic and native apps.",
+      "Headed development of online retail stores on Magento, Shopify, BigCommerce, and Laravel. Led PM, development, and QA; built an eCommerce Uni-Platform across merchants' stores; customized 15+ extensions with third-party ERP integration; and delivered EDI, Oracle NetSuite, FedEx Cross Border, ADA compliance, mobile, and optimization programs.",
     highlights: [
-      "Cross-functional leadership across PM, development, and QA",
-      "Uni-Platform for multi-store management, BI reporting, and data mining",
-      "MuleSoft integrations across storefronts, payments, and third-party connectors",
-      "GCP infrastructure bills reduced by 50% through code and resource optimization",
+      "Uni-Platform connecting merchants' stores across multiple platforms",
+      "15+ extensions customized with third-party ERP integration",
+      "MuleSoft API integration and deployments",
+      "Ionic and native mobile commerce with loyalty programs",
+      "Wireframing with Axure and Balsamiq; offshore engineering management",
+      "SheaMoisture GCP bills reduced by 50%",
     ],
   },
   {
@@ -207,10 +299,10 @@ export const roles = [
     org: "Mindtree Ltd.",
     title: "Technical Lead",
     period: "Dec 2011 – Sep 2014",
-    place: "Electronic Arts programs",
-    categories: ["enterprise-commerce"] as Category[],
+    place: "Pune · Electronic Arts",
+    categories: ["enterprise-commerce"],
     summary:
-      "Architected and developed the EA Help Portal from the ground up with PHP Symfony and Backbone.js, integrated legacy Java systems with Salesforce Apex, and ran AWS Elastic Beanstalk deployments with Jenkins and Capistrano.",
+      "Architected and developed the EA Help Portal from the ground up with PHP Symfony and Backbone.js, integrated legacy Java systems with Salesforce Apex, built SSO across the EA store, POGO, and help portal, and ran AWS Elastic Beanstalk deployments with Jenkins and Capistrano. Also delivered the xWalker.com deals marketplace.",
     highlights: [
       "EA Help Portal for millions of global gamers",
       "Page load times improved from 10+ seconds to 2–4 seconds",
@@ -218,271 +310,66 @@ export const roles = [
       "Varnish Cache with Symfony for API latency and bandwidth reduction",
     ],
   },
-] as const;
+];
 
-export const caseStudies = [
+export const earlyCareer = [
   {
-    slug: "hp-parts-store",
-    title: "HP Parts Store — Adobe Commerce Re-platform",
-    eyebrow: "InfoGain · Hewlett Packard",
-    period: "Jan 2024 – Mar 2025",
-    categories: ["enterprise-commerce"] as Category[],
+    org: "Reliance Big Entertainment",
+    title: "Software Engineer (P&D)",
+    period: "Jun 2010 – Nov 2011",
+    place: "Mumbai",
     summary:
-      "Lead architecture for a high-scale HP Parts Store on Adobe Commerce and Salesforce, covering re-platforming, Elasticsearch inventory search, and 1.2M-record data migration.",
-    challenge:
-      "HP Parts Store needed an enterprise reconstruction that could harmonize legacy and third-party platforms, keep multi-store operations aligned, and serve complex parts inventory without customer downtime.",
-    approach: [
-      "Directed the architectural vision and authored HLD and LLD documents for code-level implementation.",
-      "Led re-platforming across legacy and third-party systems with a focus on scalability, data integrity, and migration control.",
-      "Acted as primary technical liaison for stakeholders, resource allocation, and multi-store delivery roadmaps.",
-      "Engineered a custom Elasticsearch 7.0 indexing framework for complex inventory data and real-time site updates.",
-      "Delivered Adobe Commerce modules for part-exchange programs, promotional engines, secure payment gateways, and MuleSoft APIs.",
-    ],
-    outcomes: [
-      "Migrated 1.2M parts data sets from the legacy system with 100% data reliability.",
-      "Enabled real-time inventory updates with zero customer downtime and lower data latency.",
-      "Established delivery metrics covering sprint velocity, burndown, lead time, and deployment frequency.",
-    ],
-    technologies: [
-      "Adobe Commerce",
-      "Salesforce",
-      "Magento 2",
-      "Next.js",
-      "Node.js",
-      "AWS",
-      "MuleSoft",
-      "RabbitMQ",
-      "Elasticsearch 7.0",
-      "Service Mesh",
-      "B2B/B2C",
-    ],
+      "Multi-store commerce, OMS, multi-vendor logistics, and social platforms for BigAdda and Reliance Home Video.",
   },
   {
-    slug: "nejm-subscription-billing",
-    title: "NEJM — Subscription, Billing & Medical Society Commerce",
-    eyebrow: "Massachusetts Medical Society",
-    period: "Jul 2019 – Aug 2021",
-    categories: ["enterprise-commerce"] as Category[],
+    org: "Far Serve Technology",
+    title: "Software Developer",
+    period: "Feb 2010 – Jun 2010",
+    place: "Mumbai",
     summary:
-      "Technical leadership for Magento 2 commerce across NEJM and medical societies, including recurring billing, partial payments, Akamai SSO, and 4M legacy customer records.",
-    challenge:
-      "A major journal publisher needed a high-volume subscription platform that could take readers from license acquisition through automated recurring billing, tiered content access, and complex partial-payment workflows, while carrying legacy customer data forward.",
-    approach: [
-      "Led the Magento 2 software development lifecycle for medical societies and publishing houses.",
-      "Enforced code review and unit-testing standards that reduced QA load and improved maintainability.",
-      "Integrated Magento 2 with enterprise microservices through MuleSoft.",
-      "Implemented Akamai SSO and subscription journeys covering acquisition, renewal, and tiered access.",
-    ],
-    outcomes: [
-      "Launched the journal publication platform with zero critical production issues.",
-      "Delivered partial and subscription payments plus renewal journeys on 4M legacy customer records.",
-    ],
-    technologies: [
-      "Magento 2",
-      "MuleSoft",
-      "Akamai SSO",
-      "Microservices",
-      "Subscription billing",
-    ],
+      "ClaimAt healthcare platform: EMR, practice management, prescriptions, and EDI 837 Medicaid claims.",
   },
   {
-    slug: "electronic-arts-help-portal",
-    title: "Electronic Arts — Help Portal, SSO & Game Commerce Support",
-    eyebrow: "Mindtree Ltd.",
-    period: "Dec 2011 – Sep 2014",
-    categories: ["enterprise-commerce"] as Category[],
+    org: "Nityam / Satyam Infosystem",
+    title: "Web Developer",
+    period: "Oct 2008 – Nov 2009",
+    place: "Mumbai",
     summary:
-      "Built the EA Help Portal from the ground up and connected legacy Java systems with Salesforce for support and cross-platform game purchases.",
-    challenge:
-      "Electronic Arts needed a unified support ecosystem for millions of global gamers, with faster page loads, reliable cloud deployment, and identity that worked across separate system databases.",
-    approach: [
-      "Architected the EA Help Portal with PHP Symfony and Backbone.js.",
-      "Integrated legacy Java systems with Salesforce using Apex and custom workflows for support and game purchases.",
-      "Managed deployment with Jenkins, Capistrano, and AWS Elastic Beanstalk, including load balancers and instance scaling.",
-      "Implemented Varnish Cache with Symfony to store API results and reduce latency and bandwidth cost.",
-    ],
-    outcomes: [
-      "Improved page load times from 10+ seconds to 2–4 seconds.",
-      "Implemented global SSO across three distinct system databases.",
-    ],
-    technologies: [
-      "PHP Symfony",
-      "Backbone.js",
-      "Salesforce Apex",
-      "AWS Elastic Beanstalk",
-      "Jenkins",
-      "Capistrano",
-      "Solr",
-      "Memcached",
-      "Varnish",
-    ],
+      "Tinkle Online and Amar Chitra Katha web stores, a custom search engine, digital library, and RTMP streaming.",
   },
   {
-    slug: "edi-netsuite-cross-border",
-    title: "ANSI EDI, Oracle NetSuite Bridge & Cross-Border Logistics",
-    eyebrow: "Enterprise commerce integration",
-    period: "Selected enterprise programs",
-    categories: ["enterprise-commerce"] as Category[],
+    org: "Gurukul College of Computer Education",
+    title: "Trainer / Developer",
+    period: "Aug 2007 – Nov 2008",
+    place: "Kota",
     summary:
-      "Connected retail commerce to Oracle NetSuite, ANSI EDI trading partners, and cross-border carriers including FedEx Cross Border and DHL.",
-    challenge:
-      "Enterprise retailers needed order, inventory, and fulfillment data to move cleanly between storefronts, ERP, EDI partners, and international carriers.",
-    approach: [
-      "Delivered an Oracle NetSuite bridge for commerce and back-office synchronization.",
-      "Implemented eCommerce ANSI EDI programs associated with RadioShack, Walmart, and Nordstrom.",
-      "Integrated FedEx Cross Border (FICB) and DHL for international fulfillment.",
-    ],
-    outcomes: [
-      "Joined storefront operations, ERP, EDI trading partners, and cross-border logistics in one delivery record.",
-      "Supported enterprise retail programs that depend on reliable order and shipment data exchange.",
-    ],
-    technologies: [
-      "Oracle NetSuite",
-      "ANSI EDI",
-      "FedEx Cross Border",
-      "DHL",
-      "Commerce integration",
-    ],
+      "E-learning and CMS web applications, database design, testing, and systems diagnostics.",
   },
-  {
-    slug: "fts-omnichannel-commerce",
-    title: "FTS — Omnichannel Retail, Uni-Platform & Mobile Commerce",
-    eyebrow: "FTS · Technical Manager",
-    period: "Apr 2015 – Jul 2019",
-    categories: ["enterprise-commerce", "ai-platforms"] as Category[],
-    summary:
-      "Led Magento, Shopify, BigCommerce, and Laravel retail delivery, a multi-store Uni-Platform, MuleSoft middleware, and FTS mobile commerce UX strategy.",
-    challenge:
-      "Retail brands needed scalable storefronts, centralized multi-store operations, payment and third-party connectors, and mobile experiences tied to loyalty and customer behavior.",
-    approach: [
-      "Directed end-to-end development across Magento, Shopify, BigCommerce, and Laravel.",
-      "Led project management, development, and QA as one delivery department.",
-      "Architected a Uni-Platform for multi-store management, BI reporting, and data mining.",
-      "Delivered MuleSoft integrations between storefronts, payment gateways, and third-party connectors.",
-      "Led Ionic and native mobile applications with loyalty programs and React front ends.",
-    ],
-    outcomes: [
-      "Reduced GCP infrastructure bills by 50% through code and resource optimization.",
-      "Established a unified operating model for multi-store commerce, analytics, UAT, and production support.",
-    ],
-    technologies: [
-      "Magento",
-      "Shopify",
-      "BigCommerce",
-      "Laravel",
-      "ReactJS",
-      "Node.js",
-      "MuleSoft",
-      "QuickBooks",
-      "SAP",
-      "Ionic",
-    ],
-  },
-  {
-    slug: "thought-yard-exchange-crm",
-    title: "Thought Yard Labs — Exchange Connectivity & Salesforce CRM",
-    eyebrow: "Architect & Manager",
-    period: "Apr 2022 – Dec 2023",
-    categories: ["leadership-quant", "enterprise-commerce"] as Category[],
-    summary:
-      "Presales and solution design for Salesforce CRM programs, plus high-concurrency integration layers for 10+ global stock exchanges and broker platforms.",
-    challenge:
-      "Trading and CRM programs needed real-time synchronization across fragmented exchange formats, plus a path off legacy CRM onto Salesforce Cloud.",
-    approach: [
-      "Architected high-concurrency integration layers for 10+ global stock exchanges.",
-      "Built API wrappers and WebSocket handlers to standardize exchange data formats.",
-      "Facilitated Scrum and PI planning, managed technical dependencies, and tracked velocity.",
-      "Migrated legacy CRM platforms to Salesforce Cloud and modernized customer experience.",
-    ],
-    outcomes: [
-      "Reduced integration overhead for new trading venues by 40%.",
-      "Supported real-time data synchronization and order execution with sub-millisecond latency targets.",
-    ],
-    technologies: [
-      "Salesforce",
-      "MuleSoft",
-      "GraphQL",
-      "WebSocket",
-      "ReactJS",
-      "NodeJS",
-      "Shopify",
-      "BigCommerce",
-      "NetSuite",
-      "Magento",
-      "Alpaca",
-      "Binance",
-      "Coinbase",
-      "Robinhood",
-    ],
-  },
-  {
-    slug: "farfetch-catalog-delivery",
-    title: "Farfetch Technology — 3M-Product Catalog Delivery",
-    eyebrow: "Enterprise catalog program",
-    period: "Flagship commerce delivery",
-    categories: ["enterprise-commerce"] as Category[],
-    summary:
-      "Catalog delivery at Farfetch Technology for a 3-million-product luxury commerce catalog.",
-    challenge:
-      "A global luxury marketplace needed catalog delivery at a scale of 3 million products, with the engineering discipline required for large commerce data programs.",
-    approach: [
-      "Delivered catalog platform work for a 3-million-product assortment.",
-      "Treated catalog data, indexing, and release control as one enterprise commerce program.",
-    ],
-    outcomes: [
-      "Completed catalog delivery for a 3M-product luxury commerce assortment.",
-    ],
-    technologies: ["Catalog delivery", "Enterprise commerce", "Luxury marketplace"],
-  },
-] as const;
-
-export const selectedProjects = [
-  "HP Parts Store",
-  "FXR Racing",
-  "NEJM",
-  "Judicial Watch",
-  "Electronic Arts Portal",
-  "Oracle NetSuite Bridge",
-  "eCommerce ANSI EDI (RadioShack / Walmart / Nordstrom)",
-  "FedEx Cross Border (FICB) / DHL integration",
-  "SheaMoisture Optimization",
-  "ClaimAt",
-  "xWalker.com",
-  "iOS Backup App",
-  "Stadium Goods",
-  "My Sales Tax App",
-  "Furniture Land South",
-  "Un1tus sport",
-  "Ritz Camera",
-  "AEC",
-  "Tolexo",
-  "Dollygirlfashion",
-  "eShave",
-  "Beeraw",
-  "Macaronscafe",
-  "GiGy",
-  "NutraBulk",
-  "Kosherwine delivery",
-  "Craftsvilla",
-  "Farfetch Technology — 3M-product catalog",
 ] as const;
 
 export const stack = [
   {
     group: "Languages & Front End",
     items: [
-      "PHP",
+      "PHP 4–8",
       "Node.js",
       "Python",
       "Java",
       "TypeScript",
       "ReactJS",
+      "React Native",
       "Next.js",
+      "PWA / PWA Studio",
+      "Angular",
       "Vue.js",
       "Backbone.js",
+      "Knockout.js",
+      "jQuery",
+      "HTML5 / SVG / CSS3",
       "Tailwind CSS",
       "Kotlin (Android)",
-      "Xcode (iOS)",
+      "Swift / Xcode (iOS)",
+      "Ionic",
       "Rust",
       "C++",
     ],
@@ -490,12 +377,15 @@ export const stack = [
   {
     group: "Commerce Platforms",
     items: [
-      "Adobe Commerce / Magento",
-      "Shopify",
+      "Adobe Commerce / Magento 1.3–2.x",
+      "Shopify (Liquid, OS 2.0)",
+      "Shopify Hydrogen",
+      "Shopify Polaris",
       "BigCommerce",
       "WooCommerce",
       "Salesforce Commerce",
-      "PWA",
+      "SimiCart",
+      "M2E Pro",
       "B2B / B2C",
     ],
   },
@@ -508,13 +398,15 @@ export const stack = [
       "Microsoft Dynamics 365",
       "Odoo",
       "Acumatica",
-      "Sage",
+      "Sage / Sage 50",
+      "SellerCloud",
       "Zoho ERP",
       "Epicor",
       "Tally",
       "QuickBooks",
       "Zoho Books",
-      "ANSI EDI",
+      "ANSI X12 / EDIFACT EDI",
+      "EDI 837",
     ],
   },
   {
@@ -522,19 +414,22 @@ export const stack = [
     items: [
       "Stripe",
       "PayPal",
+      "Authorize.net",
+      "Apple Pay / Shop Pay / Google Pay",
+      "Bill.com",
       "Razorpay",
+      "CCAvenue",
       "Square",
-      "Shiprocket",
-      "Delhivery",
-      "FedEx",
+      "FedEx Cross Border",
       "DHL",
-      "Salesforce",
+      "ShipStation",
+      "Blue Dart / Aramex",
+      "Salesforce FSC / Service / Data Cloud",
       "HubSpot",
       "Klaviyo",
-      "Mailchimp",
-      "Amazon",
-      "Flipkart",
-      "eBay",
+      "Optimizely",
+      "Insider",
+      "Amazon / eBay / Newegg / Overstock",
     ],
   },
   {
@@ -542,17 +437,23 @@ export const stack = [
     items: [
       "MySQL",
       "PostgreSQL",
-      "REST",
-      "GraphQL",
+      "Oracle",
+      "DynamoDB",
+      "REST / SOAP / GraphQL",
       "MuleSoft",
       "RabbitMQ",
       "Elasticsearch",
       "Solr",
+      "Varnish / Memcached / APC",
       "AWS",
       "GCP",
+      "Alibaba Cloud",
+      "Adobe Cloud",
       "Docker",
       "Kubernetes",
       "Jenkins",
+      "Capistrano",
+      "Nginx / Apache",
       "New Relic",
     ],
   },
@@ -563,23 +464,56 @@ export const stack = [
       "Dynamic pricing engines",
       "Inventory prediction systems",
       "AI ad automation",
+      "Agentic workflows",
       "Chatbots",
       "Google Analytics",
       "Microsoft Clarity",
       "Hotjar",
+      "Selenium",
+      "Jira / Confluence / Bitbucket",
       "SOPs & Governance",
       "Vendor Negotiation",
     ],
   },
+  {
+    group: "Design Patterns & Architecture",
+    items: [
+      "MVC",
+      "SOA / microservices",
+      "Session Façade",
+      "Business Delegate",
+      "Front Controller",
+      "Service Locator",
+      "Singleton",
+      "Observer",
+      "DTO / DAO",
+      "Factory / Abstract Factory",
+      "Iterator",
+      "EAV / ORM",
+    ],
+  },
 ] as const;
 
-export const education = {
-  degree: "B.E. (Information Technology)",
-  school: "Rajasthan University",
-  period: "2003 – 2007",
-  detail:
-    "Graduated with 66%. Focus on software engineering, data structures, and enterprise application architecture.",
-} as const;
+export const education = [
+  {
+    degree: "B.E. (Information Technology)",
+    school: "Rajasthan University",
+    period: "2003 – 2007",
+    detail: "Graduated with 66% aggregate.",
+  },
+  {
+    degree: "Senior Secondary (10+2)",
+    school: "Modi Sr. Secondary School, Kota",
+    period: "2002",
+    detail: "Completed with 66%.",
+  },
+  {
+    degree: "Secondary (10th)",
+    school: "Saint John's Sr. Secondary School, Kota",
+    period: "",
+    detail: "Completed with 70%.",
+  },
+] as const;
 
 export const languages = [
   { name: "English", level: "Professional working proficiency" },
@@ -592,8 +526,10 @@ export const advisory = {
   mandates: [
     "CTO / VP of Engineering / Head of Engineering",
     "Solution architecture for commerce and ERP",
-    "Adobe Commerce, Salesforce, SAP, Oracle NetSuite",
+    "Adobe Commerce, Shopify, BigCommerce",
+    "Salesforce, SAP, Oracle NetSuite",
     "Trading systems / OEMS architecture",
+    "Automation & market intelligence",
     "Technical due diligence",
     "Speaking panels",
   ],
@@ -601,9 +537,10 @@ export const advisory = {
 
 export const nav = [
   { href: "/#profile", label: "Profile" },
-  { href: "/#capabilities", label: "Capabilities" },
   { href: "/#experience", label: "Experience" },
   { href: "/case-studies/", label: "Case Studies" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/whitepapers/", label: "Whitepapers" },
   { href: "/#stack", label: "Stack" },
   { href: "/#contact", label: "Contact" },
 ] as const;

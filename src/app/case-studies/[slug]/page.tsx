@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { caseStudies, site } from "@/lib/content";
+import { caseStudies } from "@/lib/case-studies";
+import { projects } from "@/lib/projects";
+import { whitepapers } from "@/lib/whitepapers";
+import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -16,43 +20,79 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((item) => item.slug === slug);
-  if (!study) {
-    return { title: `Case Study | ${site.name}` };
-  }
+  if (!study) return { title: "Case Study" };
 
+  const path = `/case-studies/${study.slug}/`;
   return {
-    title: `${study.title} | ${site.name}`,
+    title: study.title,
     description: study.summary,
-    alternates: {
-      canonical:
-        process.env.GITHUB_PAGES === "true"
-          ? `/vipuldadhich/case-studies/${study.slug}/`
-          : `/case-studies/${study.slug}/`,
-    },
+    keywords: study.technologies,
+    alternates: { canonical: sitePath(path) },
     openGraph: {
-      title: `${study.title} | ${site.name}`,
+      images: [shareImage],
+      type: "article",
+      title: study.title,
       description: study.summary,
-      url:
-        process.env.GITHUB_PAGES === "true"
-          ? `/vipuldadhich/case-studies/${study.slug}/`
-          : `/case-studies/${study.slug}/`,
+      url: absoluteUrl(path),
+      authors: ["Vipul Dadhich"],
+      tags: study.technologies,
+    },
+    twitter: {
+      images: [shareImage.url],
+      card: "summary_large_image",
+      title: study.title,
+      description: study.summary,
     },
   };
 }
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
-  const study = caseStudies.find((item) => item.slug === slug);
-  if (!study) notFound();
+  const index = caseStudies.findIndex((item) => item.slug === slug);
+  if (index === -1) notFound();
+  const study = caseStudies[index];
+  const next = caseStudies[(index + 1) % caseStudies.length];
+  const relatedProjects = projects.filter((project) => project.caseStudy === study.slug);
+  const relatedPapers = whitepapers.filter((paper) =>
+    paper.relatedCaseStudies.includes(study.slug),
+  );
+  const path = `/case-studies/${study.slug}/`;
 
   return (
     <>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: study.title,
+          description: study.summary,
+          url: absoluteUrl(path),
+          mainEntityOfPage: absoluteUrl(path),
+          author: { "@id": personId, "@type": "Person", name: "Vipul Dadhich" },
+          publisher: { "@id": personId },
+          keywords: study.technologies.join(", "),
+          about: study.technologies.map((name) => ({ "@type": "Thing", name })),
+        }}
+      />
+      <StructuredData
+        data={breadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Case Studies", path: "/case-studies/" },
+          { name: study.title, path },
+        ])}
+      />
       <SiteHeader />
       <main id="main" className="border-b border-line">
         <article className="mx-auto max-w-4xl px-5 py-14 sm:px-8 lg:py-20">
-          <Link href="/case-studies/" className="text-sm text-cyan hover:underline">
-            All case studies
-          </Link>
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            <Link href="/" className="hover:text-ink">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <Link href="/case-studies/" className="text-cyan hover:underline">
+              Case studies
+            </Link>
+          </nav>
           <p className="mt-8 text-[11px] uppercase tracking-[0.2em] text-amber">
             {study.eyebrow}
           </p>
@@ -79,11 +119,11 @@ export default async function CaseStudyPage({ params }: Props) {
             </ul>
           </section>
 
-          <section className="mt-10">
+          <section className="mt-10 rounded-3xl border border-line bg-card p-6 sm:p-8">
             <h2 className="font-serif text-2xl text-ink">Outcomes</h2>
             <ul className="mt-4 space-y-3">
               {study.outcomes.map((item) => (
-                <li key={item} className="flex gap-3 text-base leading-7 text-ink-soft">
+                <li key={item} className="flex gap-3 text-base leading-7 text-ink">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
                   {item}
                 </li>
@@ -104,6 +144,61 @@ export default async function CaseStudyPage({ params }: Props) {
               ))}
             </div>
           </section>
+
+          {relatedProjects.some((project) => project.url) ? (
+            <section className="mt-10">
+              <h2 className="font-serif text-2xl text-ink">Live properties</h2>
+              <ul className="mt-4 space-y-2">
+                {relatedProjects
+                  .filter((project) => project.url)
+                  .map((project) => (
+                    <li key={project.name}>
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-cyan hover:underline"
+                      >
+                        {project.name} ↗
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {relatedPapers.length > 0 ? (
+            <section className="mt-10">
+              <h2 className="font-serif text-2xl text-ink">Related whitepapers</h2>
+              <ul className="mt-4 space-y-2">
+                {relatedPapers.map((paper) => (
+                  <li key={paper.slug}>
+                    <Link
+                      href={`/whitepapers/${paper.slug}/`}
+                      className="text-cyan hover:underline"
+                    >
+                      {paper.title} — {paper.subtitle}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <Link
+              href={`/case-studies/${next.slug}/`}
+              className="text-sm text-ink-soft hover:text-ink"
+            >
+              Next case study: <span className="text-cyan">{next.title} →</span>
+            </Link>
+            <Link
+              href="/#contact"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-ink px-5 text-sm font-medium text-bg"
+            >
+              Discuss a similar program
+            </Link>
+          </div>
         </article>
       </main>
       <SiteFooter />

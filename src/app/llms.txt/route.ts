@@ -1,0 +1,49 @@
+import { caseStudies } from "@/lib/case-studies";
+import { bio, metrics, proofPoints, roles, site } from "@/lib/content";
+import { projects } from "@/lib/projects";
+import { absoluteUrl } from "@/lib/seo";
+import { whitepapers } from "@/lib/whitepapers";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const lines = [
+    `# ${site.name}`,
+    "",
+    `> ${site.headline}. ${site.location}.`,
+    "",
+    bio,
+    "",
+    "## Headline metrics",
+    ...[...metrics, ...proofPoints].map((m) => `- ${m.value} — ${m.label}: ${m.detail}`),
+    "",
+    "## Experience",
+    ...roles.map((role) => `- ${role.org} — ${role.title} (${role.period}): ${role.summary}`),
+    "",
+    "## Whitepapers",
+    ...whitepapers.map(
+      (paper) =>
+        `- [${paper.title}](${absoluteUrl(`/whitepapers/${paper.slug}/`)}): ${paper.subtitle}`,
+    ),
+    "",
+    "## Case studies",
+    ...caseStudies.map(
+      (study) =>
+        `- [${study.title}](${absoluteUrl(`/case-studies/${study.slug}/`)}): ${study.summary}`,
+    ),
+    "",
+    "## Projects",
+    `- [All projects](${absoluteUrl("/projects/")})`,
+    ...projects.map((project) => `- ${project.name} (${project.client}): ${project.summary}`),
+    "",
+    "## Contact",
+    `- Email: ${site.email}`,
+    `- LinkedIn: ${site.linkedin}`,
+    `- GitHub: ${site.github}`,
+    "",
+  ];
+
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

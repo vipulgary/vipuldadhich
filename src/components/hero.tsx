@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
@@ -22,25 +23,30 @@ export function Hero() {
             {site.headline}
           </p>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted">
-            Senior solution architecture and executive technology leadership for
-            enterprise commerce, ERP, payments, fintech, crypto, and AI platforms —
-            from Adobe Commerce and SAP programs to 0→1 organizations.
+            15+ years and 1,200+ projects of senior solution architecture and executive
+            technology leadership for enterprise commerce, ERP, CRM, payments, fintech,
+            crypto, and AI platforms — from HP, Electronic Arts, NEJM, and Unilever
+            programs to 0→1 organizations.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#contact"
               className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-bg transition hover:opacity-90"
             >
               Discuss a mandate
             </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/case-studies/"
               className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-medium text-ink transition hover:border-cyan hover:text-cyan"
             >
-              LinkedIn
-            </a>
+              Case studies
+            </Link>
+            <Link
+              href="/whitepapers/automation-market-intelligence/"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-medium text-ink transition hover:border-cyan hover:text-cyan"
+            >
+              Read: Automation Market Intelligence
+            </Link>
           </div>
         </Reveal>
 
@@ -52,8 +58,9 @@ export function Hero() {
             <ul className="mt-5 space-y-4">
               {[
                 ["CTO / VP Engineering", "Greenfield orgs, SOPs, hiring, continuity"],
-                ["Commerce & ERP", "Adobe Commerce, Salesforce, SAP, Oracle NetSuite"],
-                ["Trading systems", "Exchange connectivity, screeners, multi-leg OEMS"],
+                ["Commerce & ERP", "Adobe Commerce, Shopify, BigCommerce, SAP, Oracle NetSuite"],
+                ["Salesforce & CRM", "Financial Services, Service, and Data Cloud"],
+                ["Trading systems", "Market intelligence, screeners, multi-leg OEMS"],
                 ["AI architecture", "Recommendation, pricing, and agentic workflows"],
               ].map(([title, detail]) => (
                 <li key={title} className="border-t border-line pt-4 first:border-t-0 first:pt-0">

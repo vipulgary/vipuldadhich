@@ -1,52 +1,103 @@
-import { site } from "@/lib/content";
+import { education, site } from "@/lib/content";
+import { absoluteUrl } from "@/lib/seo";
 
-export function JsonLd() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    url: site.url,
-    email: site.email,
-    jobTitle: "Senior Solution Architect and Fintech & Crypto CTO",
-    description: site.description,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Dubai",
-      addressCountry: "AE",
-    },
-    homeLocation: {
-      "@type": "Place",
-      name: site.location,
-    },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Rajasthan University",
-    },
-    sameAs: [site.linkedin],
-    knowsAbout: [
-      "Adobe Commerce",
-      "Magento",
-      "Salesforce",
-      "SAP S/4HANA",
-      "Oracle NetSuite",
-      "Microsoft Dynamics 365",
-      "ANSI EDI",
-      "Shopify",
-      "Fintech",
-      "Cryptocurrency trading systems",
-      "OEMS architecture",
-      "Artificial intelligence systems",
-      "Payment gateways",
-      "Enterprise ERP",
-      "Multi-cloud DevOps and SRE",
-      "Engineering leadership",
-    ],
-  };
-
+export function StructuredData({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
     />
   );
+}
+
+export function breadcrumbs(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export const personId = `${absoluteUrl("/")}#person`;
+
+export function JsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: site.name,
+        url: absoluteUrl("/"),
+        email: `mailto:${site.email}`,
+        image: absoluteUrl("/opengraph-image.png"),
+        jobTitle: "Senior Solution Architect and Fintech & Crypto CTO",
+        description: site.description,
+        worksFor: { "@type": "Organization", name: "ZentoEra Technology" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Dubai",
+          addressCountry: "AE",
+        },
+        homeLocation: { "@type": "Place", name: site.location },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: education[0].school,
+        },
+        knowsLanguage: ["English", "Hindi"],
+        sameAs: [site.linkedin, site.github],
+        hasOccupation: [
+          {
+            "@type": "Occupation",
+            name: "Chief Technology Officer",
+            occupationLocation: { "@type": "City", name: "Dubai" },
+          },
+          { "@type": "Occupation", name: "Senior Solution Architect" },
+        ],
+        knowsAbout: [
+          "Adobe Commerce",
+          "Magento 2",
+          "Shopify",
+          "Shopify Hydrogen",
+          "BigCommerce",
+          "Salesforce Financial Services Cloud",
+          "Salesforce Service Cloud",
+          "SAP S/4HANA",
+          "Oracle NetSuite",
+          "Microsoft Dynamics 365",
+          "ANSI EDI",
+          "MuleSoft",
+          "Subscription billing",
+          "Payment gateways",
+          "Cross-border logistics",
+          "Fintech",
+          "Cryptocurrency trading systems",
+          "Market intelligence",
+          "OEMS architecture",
+          "Artificial intelligence systems",
+          "Agentic workflows",
+          "AWS",
+          "Google Cloud Platform",
+          "Multi-cloud DevOps and SRE",
+          "Engineering leadership",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${absoluteUrl("/")}#website`,
+        url: absoluteUrl("/"),
+        name: `${site.name} — Solution Architect & CTO`,
+        description: site.description,
+        inLanguage: "en",
+        publisher: { "@id": personId },
+      },
+    ],
+  };
+
+  return <StructuredData data={data} />;
 }

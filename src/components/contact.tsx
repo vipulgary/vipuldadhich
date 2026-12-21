@@ -55,6 +55,14 @@ export function Contact() {
                 >
                   LinkedIn profile
                 </a>
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-medium text-ink hover:border-cyan hover:text-cyan"
+                >
+                  GitHub
+                </a>
               </div>
             </div>
           </div>

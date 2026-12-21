@@ -1,0 +1,55 @@
+import Link from "next/link";
+import type { Project } from "@/lib/projects";
+
+export function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-6">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-[11px] uppercase tracking-[0.16em] text-cyan">{project.org}</p>
+        {project.period ? (
+          <p className="shrink-0 text-xs text-muted">{project.period}</p>
+        ) : null}
+      </div>
+      <h3 className="mt-3 font-serif text-xl leading-snug tracking-tight text-ink">
+        {project.name}
+      </h3>
+      <p className="mt-1 text-sm text-ink-soft">
+        {project.client}
+        {project.role ? ` · ${project.role}` : ""}
+      </p>
+      <p className="mt-3 flex-1 text-sm leading-7 text-muted">{project.summary}</p>
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {project.stack.map((item) => (
+          <span
+            key={item}
+            className="rounded-full border border-line bg-elevated px-2.5 py-1 text-xs text-ink-soft"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+      {project.caseStudy || project.url ? (
+        <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+          {project.caseStudy ? (
+            <Link
+              href={`/case-studies/${project.caseStudy}/`}
+              className="text-cyan hover:underline"
+            >
+              Case study →
+            </Link>
+          ) : null}
+          {project.url ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink-soft hover:text-ink hover:underline"
+            >
+              Visit site ↗
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+    </article>
+  );
+}
