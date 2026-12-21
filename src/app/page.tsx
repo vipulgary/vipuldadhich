@@ -1,3 +1,4 @@
+import { BrandWall } from "@/components/brand-wall";
 import { Capabilities } from "@/components/capabilities";
 import { CaseStudies } from "@/components/case-studies";
 import { Contact } from "@/components/contact";
@@ -17,6 +18,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
+        <BrandWall />
         <Profile />
         <Capabilities />
         <Experience />

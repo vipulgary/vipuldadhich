@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandRow } from "@/components/brand-mark";
 import { caseStudies } from "@/lib/case-studies";
 import { Reveal } from "@/components/reveal";
 
@@ -31,6 +32,11 @@ export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "
                 <p className="text-[11px] uppercase tracking-[0.16em] text-cyan">
                   {study.eyebrow}
                 </p>
+                {study.brands.length ? (
+                  <div className="mt-4">
+                    <BrandRow ids={study.brands} />
+                  </div>
+                ) : null}
                 <h3 className="mt-3 font-serif text-xl leading-snug tracking-tight text-ink">
                   {study.title}
                 </h3>

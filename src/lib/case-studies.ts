@@ -1,3 +1,4 @@
+import type { BrandId } from "@/lib/brands";
 import type { Category } from "@/lib/content";
 
 export type CaseStudy = {
@@ -7,6 +8,7 @@ export type CaseStudy = {
   period: string;
   categories: Category[];
   featured?: boolean;
+  brands: BrandId[];
   summary: string;
   challenge: string;
   approach: string[];
@@ -17,6 +19,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "hp-parts-store",
+    brands: ["hp", "adobecommerce", "salesforce"],
     title: "HP Parts Store — Adobe Commerce Re-platform",
     eyebrow: "InfoGain · Hewlett Packard",
     period: "Jan 2024 – Mar 2025",
@@ -54,6 +57,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "salesforce-financial-services-cloud",
+    brands: ["salesforce"],
     title: "Salesforce Financial Services, Service & Data Cloud Architecture",
     eyebrow: "InfoGain · Thought Yard Labs",
     period: "Aug 2021 – Mar 2025",
@@ -94,6 +98,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "nejm-subscription-billing",
+    brands: ["nejm", "akamai"],
     title: "NEJM — Subscription, Billing & Medical Society Commerce",
     eyebrow: "Massachusetts Medical Society",
     period: "Aug 2019 – Aug 2021",
@@ -128,6 +133,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fedex-cross-border-commerce",
+    brands: ["fedex", "dhl"],
     title: "FedEx Cross Border & DHL — Shipping to 255 Countries",
     eyebrow: "FTS · Magento 2",
     period: "Apr 2015 – Aug 2019",
@@ -161,6 +167,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "oracle-netsuite-bridge",
+    brands: ["netsuite", "fxr", "verlo", "mwe"],
     title: "Oracle NetSuite Bridge — Commerce ↔ Cloud ERP SuiteApp",
     eyebrow: "FTS · Architect",
     period: "Apr 2015 – Aug 2019",
@@ -185,6 +192,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ansi-edi-marketplace-integration",
+    brands: ["radioshack", "walmart", "nordstrom"],
     title: "eCommerce ANSI EDI — RadioShack, Walmart & Nordstrom",
     eyebrow: "FTS · Magento",
     period: "Apr 2015 – Aug 2019",
@@ -206,6 +214,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sheamoisture-unilever-optimization",
+    brands: ["unilever", "sheamoisture", "googlecloud"],
     title: "SheaMoisture (Unilever) — Performance & 50% GCP Cost Reduction",
     eyebrow: "FTS · Magento 2",
     period: "Apr 2015 – Aug 2019",
@@ -231,6 +240,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "jb-hi-fi-shopify",
+    brands: ["jbhifi", "shopify", "applepay"],
     title: "JB Hi-Fi — Shopify Online Store 2.0 & Conversion Stack",
     eyebrow: "Thought Yard Labs · Shopify",
     period: "Aug 2021 – Dec 2023",
@@ -267,6 +277,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fxr-racing-shopify-netsuite",
+    brands: ["fxr", "shopify", "netsuite"],
     title: "FXR Racing — Shopify Storefront with NetSuite ERP",
     eyebrow: "InfoGain · Shopify",
     period: "Jan 2024 – Mar 2025",
@@ -289,6 +300,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "electronic-arts-help-portal",
+    brands: ["ea", "salesforce"],
     title: "Electronic Arts — Help Portal, SSO & Game Commerce Support",
     eyebrow: "Mindtree Ltd.",
     period: "Dec 2011 – Sep 2014",
@@ -323,6 +335,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fts-omnichannel-commerce",
+    brands: ["shopify", "bigcommerce", "sap"],
     title: "FTS — Omnichannel Retail, Uni-Platform & Mobile Commerce",
     eyebrow: "FTS · Technical Manager",
     period: "Apr 2015 – Aug 2019",
@@ -357,6 +370,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "thought-yard-exchange-crm",
+    brands: ["binance", "coinbase", "robinhood"],
     title: "Thought Yard Labs — Exchange Connectivity & Trading Integrations",
     eyebrow: "Architect & Manager",
     period: "Aug 2021 – Dec 2023",
@@ -387,6 +401,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "xwalker-deals-marketplace",
+    brands: [],
     title: "xWalker.com — Deals Marketplace from 20s to 2–4s",
     eyebrow: "Magento 1",
     period: "Dec 2011 – Sep 2014",
@@ -411,6 +426,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "reliance-bigadda-commerce-logistics",
+    brands: ["reliance", "paypal"],
     title: "Reliance BigAdda — Multi-Vendor Commerce & Logistics",
     eyebrow: "Reliance Big Entertainment",
     period: "Jun 2010 – Nov 2011",
@@ -435,6 +451,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "farfetch-catalog-delivery",
+    brands: ["farfetch"],
     title: "Farfetch Technology — 3M-Product Catalog Delivery",
     eyebrow: "Enterprise catalog program",
     period: "Flagship commerce delivery",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandRow } from "@/components/brand-mark";
 import type { Project } from "@/lib/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -10,6 +11,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="shrink-0 text-xs text-muted">{project.period}</p>
         ) : null}
       </div>
+      {project.brands?.length ? (
+        <div className="mt-4">
+          <BrandRow ids={project.brands} />
+        </div>
+      ) : null}
       <h3 className="mt-3 font-serif text-xl leading-snug tracking-tight text-ink">
         {project.name}
       </h3>

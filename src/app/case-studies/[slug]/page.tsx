@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BrandRow } from "@/components/brand-mark";
 import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -100,6 +101,11 @@ export default async function CaseStudyPage({ params }: Props) {
             {study.title}
           </h1>
           <p className="mt-4 text-sm text-muted">{study.period}</p>
+          {study.brands.length ? (
+            <div className="mt-6 rounded-2xl border border-line bg-card px-5 py-4">
+              <BrandRow ids={study.brands} size="md" />
+            </div>
+          ) : null}
           <p className="mt-6 text-lg leading-8 text-ink-soft">{study.summary}</p>
 
           <section className="mt-12">

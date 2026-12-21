@@ -1,3 +1,5 @@
+import type { BrandId } from "@/lib/brands";
+
 export type ProjectCategory =
   | "commerce"
   | "shopify-headless"
@@ -29,6 +31,7 @@ export type Project = {
   stack: string[];
   url?: string;
   caseStudy?: string;
+  brands?: BrandId[];
 };
 
 export const projects: Project[] = [
@@ -66,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     name: "HP Parts Store",
+    brands: ["hp", "adobecommerce", "salesforce"],
     client: "Hewlett Packard",
     org: "InfoGain",
     period: "2024 – 2025",
@@ -78,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     name: "Salesforce FSC, Service & Data Cloud",
+    brands: ["salesforce"],
     client: "Financial services & contact centers",
     org: "InfoGain · Thought Yard Labs",
     period: "2021 – 2025",
@@ -90,6 +95,7 @@ export const projects: Project[] = [
   },
   {
     name: "FXR Racing",
+    brands: ["fxr", "shopify", "netsuite"],
     client: "FXR Racing",
     org: "InfoGain · FTS",
     categories: ["shopify-headless", "erp-edi"],
@@ -101,6 +107,7 @@ export const projects: Project[] = [
   },
   {
     name: "JB Hi-Fi",
+    brands: ["jbhifi", "shopify"],
     client: "JB Hi-Fi (Australia)",
     org: "Thought Yard Labs",
     categories: ["shopify-headless"],
@@ -112,6 +119,7 @@ export const projects: Project[] = [
   },
   {
     name: "KLIMCHI",
+    brands: ["shopify"],
     client: "KLIMCHI",
     org: "Thought Yard Labs",
     categories: ["shopify-headless"],
@@ -122,6 +130,7 @@ export const projects: Project[] = [
   },
   {
     name: "Prymal",
+    brands: ["shopify"],
     client: "Prymal",
     org: "Thought Yard Labs",
     categories: ["shopify-headless"],
@@ -132,6 +141,7 @@ export const projects: Project[] = [
   },
   {
     name: "Grassroots Coop",
+    brands: ["shopify"],
     client: "Grassroots Cooperative",
     org: "FTS",
     categories: ["shopify-headless"],
@@ -142,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     name: "Verlo Mattresses",
+    brands: ["verlo", "shopify", "netsuite"],
     client: "Verlo",
     org: "FTS",
     categories: ["shopify-headless", "erp-edi"],
@@ -152,6 +163,7 @@ export const projects: Project[] = [
   },
   {
     name: "Headless lifestyle & multi-market storefronts",
+    brands: ["shopify", "contentful"],
     client: "Sustainable lifestyle brand",
     org: "FTS",
     categories: ["shopify-headless"],
@@ -161,6 +173,7 @@ export const projects: Project[] = [
   },
   {
     name: "Oracle NetSuite Bridge",
+    brands: ["netsuite", "mwe", "fxr", "verlo"],
     client: "MWE Dealers · FXR Racing · Verlo",
     org: "FTS",
     role: "Architect",
@@ -172,6 +185,7 @@ export const projects: Project[] = [
   },
   {
     name: "eCommerce ANSI EDI",
+    brands: ["radioshack", "walmart", "nordstrom"],
     client: "RadioShack · Walmart · Nordstrom",
     org: "FTS",
     categories: ["erp-edi"],
@@ -182,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     name: "FedEx Cross Border (FICB) / DHL",
+    brands: ["fedex", "dhl"],
     client: "FedEx Cross Border",
     org: "FTS",
     categories: ["erp-edi", "commerce"],
@@ -192,6 +207,7 @@ export const projects: Project[] = [
   },
   {
     name: "Conn's Furniture",
+    brands: ["conns"],
     client: "Conn's (Austin, Texas)",
     org: "FTS",
     role: "Project Manager / Programmer / API integrations",
@@ -202,6 +218,7 @@ export const projects: Project[] = [
   },
   {
     name: "SheaMoisture optimization",
+    brands: ["unilever", "sheamoisture", "googlecloud"],
     client: "Unilever",
     org: "FTS",
     categories: ["commerce"],
@@ -212,6 +229,7 @@ export const projects: Project[] = [
   },
   {
     name: "Furniture Land South — ADA compliance",
+    brands: ["furniturelandsouth", "salesforce"],
     client: "Furniture Land South (North Carolina)",
     org: "FTS",
     role: "Project Manager / Business Analyst",
@@ -231,6 +249,7 @@ export const projects: Project[] = [
   },
   {
     name: "Ritz Camera",
+    brands: ["ritz", "ebay", "newegg"],
     client: "Ritz Camera",
     org: "FTS",
     categories: ["commerce", "erp-edi"],
@@ -241,6 +260,7 @@ export const projects: Project[] = [
   },
   {
     name: "eCommerce Uni-Platform",
+    brands: ["shopify", "bigcommerce"],
     client: "Multi-platform merchants",
     org: "FTS",
     categories: ["commerce"],
@@ -278,6 +298,7 @@ export const projects: Project[] = [
   },
   {
     name: "Exchange connectivity layer",
+    brands: ["binance", "coinbase", "robinhood"],
     client: "Trading platforms",
     org: "Thought Yard Labs",
     categories: ["trading-ai"],
@@ -288,6 +309,7 @@ export const projects: Project[] = [
   },
   {
     name: "NEJM subscription commerce",
+    brands: ["nejm", "akamai"],
     client: "Massachusetts Medical Society",
     org: "Massachusetts Medical Society",
     period: "2019 – 2021",
@@ -300,6 +322,7 @@ export const projects: Project[] = [
   },
   {
     name: "Electronic Arts Help Portal",
+    brands: ["ea", "salesforce"],
     client: "Electronic Arts",
     org: "Mindtree",
     period: "2011 – 2014",
@@ -322,6 +345,7 @@ export const projects: Project[] = [
   },
   {
     name: "BigAdda & Reliance Home Video",
+    brands: ["reliance", "paypal"],
     client: "Reliance Big Entertainment",
     org: "Reliance Big Entertainment",
     period: "2010 – 2011",
@@ -344,6 +368,7 @@ export const projects: Project[] = [
   },
   {
     name: "Tinkle Online & Amar Chitra Katha",
+    brands: ["amarchitrakatha", "paypal"],
     client: "Tinkle · Amar Chitra Katha",
     org: "Nityam / Satyam Infosystem",
     period: "2008 – 2009",
@@ -355,6 +380,7 @@ export const projects: Project[] = [
   },
   {
     name: "Farfetch catalog",
+    brands: ["farfetch"],
     client: "Farfetch Technology",
     org: "Enterprise catalog program",
     categories: ["commerce"],
