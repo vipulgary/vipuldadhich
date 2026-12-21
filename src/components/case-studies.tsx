@@ -19,12 +19,13 @@ export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "
             Case studies · {caseStudies.length} programs
           </p>
           <Heading className="mt-3 max-w-3xl font-serif text-3xl tracking-tight text-ink sm:text-4xl">
-            Enterprise commerce, ERP, CRM, and platform programs
+            Commerce, payments, performance, and platform programs
           </Heading>
           <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
             Architecture and outcome write-ups across Adobe Commerce, Shopify, Salesforce,
-            Oracle NetSuite, EDI, cross-border logistics, subscriptions, performance
-            engineering, and exchange connectivity.
+            Oracle NetSuite, EDI, payment gateways, website performance, low-latency streaming
+            with Kafka, Redis and Memcached caching, CockroachDB, MySQL hot paths, and
+            exchange connectivity.
           </p>
         </Reveal>
 

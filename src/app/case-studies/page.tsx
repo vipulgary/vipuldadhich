@@ -9,10 +9,10 @@ import { newestFirst } from "@/lib/dates";
 import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
 
 const description =
-  "15 enterprise case studies by Vipul Dadhich: HP Parts Store on Adobe Commerce, Salesforce Financial Services Cloud, NEJM subscriptions, FedEx Cross Border to 255 countries, Oracle NetSuite Bridge, ANSI EDI for Walmart and Nordstrom, SheaMoisture (Unilever), JB Hi-Fi on Shopify, Electronic Arts, and more.";
+  `${caseStudies.length} enterprise case studies by Vipul Dadhich: payment gateway integrations, website performance engineering, Kafka streaming, Redis and Memcached caching, CockroachDB, MySQL hot-path tuning, HP Parts Store on Adobe Commerce, Salesforce Financial Services Cloud, NEJM subscriptions, FedEx Cross Border to 255 countries, Oracle NetSuite Bridge, ANSI EDI for Walmart and Nordstrom, SheaMoisture (Unilever), JB Hi-Fi on Shopify, Electronic Arts, and more.`;
 
 export const metadata: Metadata = {
-  title: "Case Studies — Adobe Commerce, Shopify, Salesforce, NetSuite & EDI",
+  title: "Case Studies — Commerce, Payments, Performance, Kafka, Redis & CockroachDB",
   description,
   alternates: { canonical: sitePath("/case-studies/") },
   openGraph: {

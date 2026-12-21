@@ -127,7 +127,7 @@ export const capabilities = [
   {
     id: "erp",
     title: "ERP, EDI, Payments & Subscription Billing",
-    body: "SAP, Oracle NetSuite (SuiteApp bridges, RESTlets), Microsoft Dynamics 365, Sage, SellerCloud, ANSI X12 / EDIFACT EDI, Stripe, PayPal, Authorize.net, Apple Pay, recurring billing, and partial payments.",
+    body: "SAP, Oracle NetSuite (SuiteApp bridges, RESTlets), Microsoft Dynamics 365, Sage, SellerCloud, ANSI X12 / EDIFACT EDI, Stripe, PayPal, Authorize.net, Apple Pay, Square, Razorpay, CCAvenue, ICICI, ATOM, Bill.com payouts, recurring billing, and partial payments.",
   },
   {
     id: "salesforce",
@@ -443,6 +443,7 @@ export const stack = [
       "Bill.com",
       "Razorpay",
       "CCAvenue",
+      "ICICI / ATOM",
       "Square",
       "FedEx Cross Border",
       "DHL",
@@ -459,13 +460,16 @@ export const stack = [
   {
     group: "Data, Integration & Cloud",
     items: [
-      "MySQL",
+      "MySQL (hot-path tuning)",
+      "CockroachDB",
       "PostgreSQL",
       "Oracle",
       "DynamoDB",
       "REST / SOAP / GraphQL",
       "MuleSoft",
+      "Apache Kafka",
       "RabbitMQ",
+      "Redis",
       "Elasticsearch",
       "Solr",
       "Varnish / Memcached / APC",
