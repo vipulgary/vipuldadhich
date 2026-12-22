@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
+import { article, breadcrumbs, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { caseStudies } from "@/lib/case-studies";
 import { formatDate } from "@/lib/dates";
-import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
 
 type Props = {
@@ -22,30 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const paper = whitepapers.find((item) => item.slug === slug);
   if (!paper) return { title: "Whitepaper" };
 
-  const path = `/whitepapers/${paper.slug}/`;
-  const title = `${paper.title}: ${paper.subtitle}`;
-  return {
-    title,
-    description: paper.abstract,
+  return pageMetadata({
+    kind: "article",
+    title: paper.metaTitle,
+    description: paper.metaDescription,
+    path: `/whitepapers/${paper.slug}/`,
     keywords: paper.tags,
-    alternates: { canonical: sitePath(path) },
-    openGraph: {
-      images: [shareImage],
-      type: "article",
-      title,
-      description: paper.abstract,
-      url: absoluteUrl(path),
-      publishedTime: paper.published,
-      authors: ["Vipul Dadhich"],
-      tags: paper.tags,
-    },
-    twitter: {
-      images: [shareImage.url],
-      card: "summary_large_image",
-      title,
-      description: paper.abstract,
-    },
-  };
+    publishedTime: paper.published,
+    tags: paper.tags,
+  });
 }
 
 export default async function WhitepaperPage({ params }: Props) {
@@ -62,22 +47,19 @@ export default async function WhitepaperPage({ params }: Props) {
   return (
     <>
       <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "TechArticle",
-          headline: `${paper.title}: ${paper.subtitle}`,
+        data={article({
+          type: "TechArticle",
+          headline: paper.title,
           description: paper.abstract,
-          url: absoluteUrl(path),
-          mainEntityOfPage: absoluteUrl(path),
-          datePublished: paper.published,
-          dateModified: paper.published,
-          inLanguage: "en",
-          keywords: paper.tags.join(", "),
-          timeRequired: `PT${paper.readingMinutes}M`,
-          author: { "@id": personId, "@type": "Person", name: "Vipul Dadhich" },
-          publisher: { "@id": personId },
-          image: absoluteUrl("/opengraph-image.png"),
-        }}
+          path,
+          published: paper.published,
+          section: "Whitepaper",
+          keywords: paper.tags,
+          extra: {
+            alternativeHeadline: paper.subtitle,
+            timeRequired: `PT${paper.readingMinutes}M`,
+          },
+        })}
       />
       <StructuredData
         data={breadcrumbs([

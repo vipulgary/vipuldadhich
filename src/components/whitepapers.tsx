@@ -3,7 +3,15 @@ import { Reveal } from "@/components/reveal";
 import { formatDate } from "@/lib/dates";
 import { whitepapers, type Whitepaper } from "@/lib/whitepapers";
 
-export function WhitepaperCard({ paper, lead = false }: { paper: Whitepaper; lead?: boolean }) {
+export function WhitepaperCard({
+  paper,
+  lead = false,
+  heading: Heading = "h3",
+}: {
+  paper: Whitepaper;
+  lead?: boolean;
+  heading?: "h2" | "h3";
+}) {
   return (
     <article
       className={`flex h-full flex-col rounded-3xl border p-6 sm:p-7 ${
@@ -15,13 +23,13 @@ export function WhitepaperCard({ paper, lead = false }: { paper: Whitepaper; lea
         <time dateTime={paper.published}>{formatDate(paper.published, "short")}</time> ·{" "}
         {paper.readingMinutes} min read
       </p>
-      <h3
+      <Heading
         className={`mt-3 font-serif leading-snug tracking-tight text-ink ${
           lead ? "text-3xl" : "text-xl"
         }`}
       >
         {paper.title}
-      </h3>
+      </Heading>
       <p className="mt-2 text-sm text-ink-soft">{paper.subtitle}</p>
       <p className={`mt-4 text-sm leading-7 text-muted ${lead ? "" : "flex-1"}`}>
         {paper.abstract}

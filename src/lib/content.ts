@@ -1,6 +1,8 @@
 export const site = {
   name: "Vipul Dadhich",
   location: "Dubai, United Arab Emirates",
+  /** Update when profile copy changes; drives the sitemap lastmod for the home page. */
+  updated: "2026-12-22",
   headline: "Serial Entrepreneur – C-Suite – Experience as CEO, CTO, CIO",
   scale: [
     "2× VC-funded ($1M each)",
@@ -17,8 +19,9 @@ export const site = {
   email: "vipul.dadhich@gmail.com",
   linkedin: "https://www.linkedin.com/in/vipul-dadhich-97142659/",
   github: "https://github.com/vipulgary",
-  title:
-    "Vipul Dadhich | Serial Entrepreneur · C-Suite (CEO, CTO, CIO) · Fintech, Crypto, Trading & AI · Dubai",
+  title: "Vipul Dadhich — Serial Entrepreneur Dubai · CEO, CTO, CIO",
+  metaDescription:
+    "Vipul Dadhich, Dubai serial entrepreneur with C-suite experience as CEO, CTO and CIO: AI agent architecture, crypto trading systems and Adobe Commerce.",
   description:
     "Vipul Dadhich is a Dubai-based serial entrepreneur with C-suite experience as CEO, CTO, and CIO — 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Crypto expert and quant developer across market intelligence, trading systems, algorithmic trading, auto-execution tools, and funding-arbitrage strategy. Gap analyzer and business-continuity leader for low-latency delivery networks and high-frequency execution, with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
 } as const;

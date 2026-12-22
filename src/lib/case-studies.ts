@@ -6,6 +6,10 @@ export type CaseStudy = {
   slug: string;
   size: Size;
   title: string;
+  /** Page <title> before " | Vipul Dadhich"; at most 44 characters. */
+  metaTitle: string;
+  /** At most 160 characters. */
+  metaDescription: string;
   eyebrow: string;
   period: string;
   published: string;
@@ -27,6 +31,9 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "digital-asset-compliance-engine",
+    metaTitle: "Travel Rule & VASP Compliance Engine",
+    metaDescription:
+      "Travel Rule compliance engineering for a digital-asset platform: VASP obligations, a jurisdiction policy engine, withdrawal security and a full audit trail.",
     size: "large",
     published: "2026-11-05",
     brands: [],
@@ -81,6 +88,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "kafka-redis-incident-handbook",
+    metaTitle: "Kafka & Redis Production Incident Handbook",
+    metaDescription:
+      "Leading the investigation of a compounding Kafka and Redis production failure, then turning the lessons into a debug handbook the whole team could use.",
     size: "medium",
     published: "2026-07-09",
     brands: ["kafka", "redis"],
@@ -122,6 +132,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "arbitrage-scanner-reality-check",
+    metaTitle: "Crypto Arbitrage Scanner Reality Check",
+    metaDescription:
+      "Why a crypto arbitrage scanner that looks profitable on headline spreads must be checked against fees, funding schedules, order-book depth and execution risk.",
     size: "medium",
     published: "2026-05-28",
     brands: [],
@@ -163,6 +176,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "zero-downtime-terraform-delivery",
+    metaTitle: "Zero-Downtime Terraform Infrastructure",
+    metaDescription:
+      "Terraform infrastructure with zero-downtime autoscaling designed to cost about 78% less than full size, a dev/QA/UAT/prod split and Playwright test coverage.",
     size: "large",
     published: "2026-10-02",
     brands: [],
@@ -209,6 +225,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "hp-parts-store",
+    metaTitle: "HP Parts Store: Adobe Commerce Re-platform",
+    metaDescription:
+      "Adobe Commerce architect case study: lead architecture for HP Parts Store on Adobe Commerce and Salesforce, Elasticsearch search and a 1.2M-record migration.",
     size: "large",
     published: "2025-05-21",
     brands: ["hp", "adobecommerce", "salesforce"],
@@ -251,6 +270,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "salesforce-financial-services-cloud",
+    metaTitle: "Salesforce Financial Services Cloud",
+    metaDescription:
+      "Salesforce Financial Services, Service and Data Cloud architecture for financial-services and contact-center teams: 35% faster performance, 99.9% uptime.",
     size: "large",
     published: "2025-10-20",
     brands: ["salesforce"],
@@ -294,6 +316,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "nejm-subscription-billing",
+    metaTitle: "NEJM Subscription Billing on Magento 2",
+    metaDescription:
+      "Magento 2 commerce for NEJM and medical societies: recurring billing, partial payments, a real-time MuleSoft price engine, Akamai SSO and 4M legacy records.",
     size: "large",
     published: "2021-11-16",
     brands: ["nejm", "akamai"],
@@ -331,6 +356,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fedex-cross-border-commerce",
+    metaTitle: "FedEx Cross Border Magento 2 Module",
+    metaDescription:
+      "An upgrade-safe Magento 2 module for FedEx Cross Border and DHL: 255 countries, 14 payment methods, live currency exchange, landed cost and tracking.",
     size: "large",
     published: "2019-10-17",
     brands: ["fedex", "dhl"],
@@ -367,6 +395,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "oracle-netsuite-bridge",
+    metaTitle: "Oracle NetSuite Bridge SuiteApp for Magento",
+    metaDescription:
+      "A Magento SuiteApp bridge bringing Oracle NetSuite subsidiaries, orders, accounting and warehouse data into commerce, used by MWE Dealers, FXR Racing and Verlo.",
     size: "medium",
     published: "2020-09-22",
     brands: ["netsuite", "fxr", "verlo", "mwe"],
@@ -394,6 +425,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ansi-edi-marketplace-integration",
+    metaTitle: "ANSI EDI for Walmart, Nordstrom & RadioShack",
+    metaDescription:
+      "A plug-and-play, self-deploying EDI module connecting commerce to marketplaces such as Walmart and Nordstrom, with ANSI ASC X12, EDIFACT and HIPAA formats.",
     size: "medium",
     published: "2020-03-04",
     brands: ["radioshack", "walmart", "nordstrom"],
@@ -418,6 +452,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sheamoisture-unilever-optimization",
+    metaTitle: "SheaMoisture (Unilever) Magento Performance",
+    metaDescription:
+      "A full-stack audit of the SheaMoisture (Unilever) Magento 2 site that brought page loads under 2 seconds and cut Google Cloud costs by 50%.",
     size: "medium",
     published: "2019-12-09",
     brands: ["unilever", "sheamoisture", "googlecloud"],
@@ -446,6 +483,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "jb-hi-fi-shopify",
+    metaTitle: "JB Hi-Fi on Shopify Online Store 2.0",
+    metaDescription:
+      "Shopify Online Store 2.0 storefronts for JB Hi-Fi, the Australian electronics retailer, with experimentation, AI personalization and NetSuite integration.",
     size: "large",
     published: "2024-02-23",
     brands: ["jbhifi", "shopify", "applepay"],
@@ -485,6 +525,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fxr-racing-shopify-netsuite",
+    metaTitle: "FXR Racing: Shopify with Oracle NetSuite ERP",
+    metaDescription:
+      "Custom Shopify themes and React components for FXR Racing, connected to Oracle NetSuite ERP through REST, GraphQL and a secure middleware layer.",
     size: "medium",
     published: "2026-04-10",
     brands: ["fxr", "shopify", "netsuite"],
@@ -510,6 +553,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "electronic-arts-help-portal",
+    metaTitle: "Electronic Arts Help Portal & Salesforce",
+    metaDescription:
+      "Building the Electronic Arts Help Portal from the ground up and connecting legacy Java systems with Salesforce for support and cross-platform game purchases.",
     size: "large",
     published: "2020-06-19",
     brands: ["ea", "salesforce"],
@@ -547,6 +593,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "fts-omnichannel-commerce",
+    metaTitle: "FTS Omnichannel Retail & Mobile Commerce",
+    metaDescription:
+      "Magento, Shopify, BigCommerce and Laravel retail delivery at FTS: a multi-store Uni-Platform, 15+ ERP-integrated extensions, MuleSoft and mobile commerce.",
     size: "large",
     published: "2021-08-27",
     brands: ["shopify", "bigcommerce", "sap"],
@@ -584,6 +633,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "thought-yard-exchange-crm",
+    metaTitle: "Exchange Connectivity for Trading Platforms",
+    metaDescription:
+      "High-concurrency integration layers for 10+ global stock exchanges and broker platforms such as Alpaca, Binance, Coinbase and Robinhood, synced in real time.",
     size: "large",
     published: "2024-06-11",
     brands: ["binance", "coinbase", "robinhood"],
@@ -617,6 +669,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "xwalker-deals-marketplace",
+    metaTitle: "xWalker.com Deals Marketplace Rebuild",
+    metaDescription:
+      "An offers and cards marketplace on Magento 1 with Solr radial search, merchant crawling, campaigns, automated payouts and pages rebuilt from 20s to 2–4s.",
     size: "medium",
     published: "2021-01-14",
     brands: [],
@@ -644,6 +699,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "reliance-bigadda-commerce-logistics",
+    metaTitle: "Reliance BigAdda Multi-Vendor Commerce",
+    metaDescription:
+      "Multi-store commerce, order management, multi-vendor logistics and reporting for shop.bigadda.com, Reliance Home Video and games.bigadda.com.",
     size: "large",
     published: "2021-05-10",
     brands: ["reliance", "paypal"],
@@ -671,6 +729,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "farfetch-catalog-delivery",
+    metaTitle: "Farfetch: 3M-Product Catalog Delivery",
+    metaDescription:
+      "Catalog delivery at Farfetch Technology for a 3-million-product luxury assortment, treating catalog data, indexing and release control as one program.",
     size: "large",
     published: "2022-04-06",
     brands: ["farfetch"],
@@ -691,6 +752,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "payment-gateway-integrations",
+    metaTitle: "Payment Gateway Integration Architecture",
+    metaDescription:
+      "Fifteen years of payment integrations: Stripe, PayPal, Authorize.net, Apple Pay, Google Pay, Square, Razorpay and more, plus recurring billing and payouts.",
     size: "large",
     published: "2026-12-08",
     brands: ["stripe", "paypal", "applepay", "square", "razorpay", "authorizenet"],
@@ -739,6 +803,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "website-performance-engineering",
+    metaTitle: "Website Performance: 20s Pages to Under 2s",
+    metaDescription:
+      "A repeatable web performance playbook from xWalker.com, the EA Help Portal, SheaMoisture (Unilever) and Magento: audit, cache every layer, fix the hot paths.",
     size: "medium",
     published: "2025-08-14",
     brands: ["ea", "unilever", "googlecloud", "varnish", "memcached"],
@@ -779,6 +846,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "mysql-hot-path-optimization",
+    metaTitle: "MySQL Hot-Path Tuning for Magento Commerce",
+    metaDescription:
+      "Finding and fixing the few MySQL queries that carry most of the load (catalog, cart, checkout and order writes) on Magento EAV and custom LAMP platforms.",
     size: "medium",
     published: "2026-01-27",
     brands: ["mysql", "adobecommerce", "redis"],
@@ -817,6 +887,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "redis-memcached-caching-tiers",
+    metaTitle: "Redis, Memcached & Varnish Caching Tiers",
+    metaDescription:
+      "Designing cache tiers so most reads never reach the database or a third-party API: edge and HTTP caching, application caches and explicit invalidation.",
     size: "medium",
     published: "2026-06-24",
     brands: ["redis", "memcached", "varnish", "salesforce"],
@@ -854,6 +927,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "kafka-low-latency-throughput",
+    metaTitle: "Kafka Streaming for Low-Latency Trading Data",
+    metaDescription:
+      "Apache Kafka as the backbone for market data, signals and order events: one ordered, replayable stream consumed by screeners and execution services.",
     size: "large",
     published: "2022-09-15",
     brands: ["kafka", "redis"],
@@ -892,6 +968,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "cockroachdb-business-continuity",
+    metaTitle: "CockroachDB Multi-Region Business Continuity",
+    metaDescription:
+      "Using CockroachDB distributed SQL to keep fintech transactional systems writable through node, zone and region failures, as core business-continuity design.",
     size: "large",
     published: "2026-09-17",
     brands: ["cockroachdb", "kafka"],

@@ -2,8 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/content";
-import { absoluteUrl, siteOrigin, sitePath } from "@/lib/seo";
+import { absoluteUrl, feedAlternate, shareImage, siteOrigin } from "@/lib/seo";
 import "./globals.css";
+
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
+const verification: NonNullable<Metadata["verification"]> = {
+  ...(googleVerification && { google: googleVerification }),
+  ...(bingVerification && { other: { "msvalidate.01": bingVerification } }),
+};
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +34,7 @@ export const metadata: Metadata = {
     default: site.title,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description: site.metaDescription,
   applicationName: site.name,
   authors: [{ name: site.name, url: absoluteUrl("/") }],
   creator: site.name,
@@ -36,6 +43,7 @@ export const metadata: Metadata = {
   keywords: [
     "Vipul Dadhich",
     "Serial Entrepreneur",
+    "Serial Entrepreneur Dubai",
     "CEO Dubai",
     "CTO Dubai",
     "CIO Dubai",
@@ -44,13 +52,20 @@ export const metadata: Metadata = {
     "crypto expert",
     "quant developer",
     "algorithmic trading",
+    "crypto trading systems architect",
     "trading systems",
+    "OEMS",
     "market intelligence",
+    "automation market intelligence",
     "funding arbitrage strategy",
     "crypto chain analysis",
     "crypto custody",
     "auto-execution tools",
-    "AI architecture implementation",
+    "Travel Rule compliance engineering",
+    "VASP compliance",
+    "AI agent architecture",
+    "AI architect",
+    "agentic workflows",
     "gap analysis",
     "business continuity",
     "low-latency delivery network",
@@ -72,38 +87,23 @@ export const metadata: Metadata = {
     "MuleSoft",
     "subscription billing",
     "cross-border commerce",
-    "automation market intelligence",
-    "trading systems",
-    "OEMS",
-    "AI architect",
-    "agentic workflows",
+    "Terraform",
     "Dubai",
     "DIFC",
     "ADGM",
   ],
-  alternates: {
-    canonical: sitePath("/"),
-    types: {
-      "application/rss+xml": [
-        { url: sitePath("/feed.xml"), title: `${site.name} — Whitepapers & Case Studies` },
-      ],
-    },
-  },
+  alternates: { types: feedAlternate },
   openGraph: {
-    type: "profile",
+    type: "website",
     locale: "en_US",
-    url: absoluteUrl("/"),
-    title: site.title,
-    description: site.description,
     siteName: site.name,
-    firstName: "Vipul",
-    lastName: "Dadhich",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: site.title,
-    description: site.description,
+    images: [shareImage.url],
   },
+  ...(Object.keys(verification).length > 0 && { verification }),
   robots: {
     index: true,
     follow: true,

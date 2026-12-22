@@ -1,28 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
+import { breadcrumbs, personId, StructuredData, websiteId } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhitepaperCard } from "@/components/whitepapers";
 import { newestFirst } from "@/lib/dates";
-import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
+import { absoluteUrl, pageMetadata, sitePath } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
 
 const description =
   "Whitepapers by Vipul Dadhich on automation market intelligence, compliance by design for digital-asset transfers, append-only ledgers, the company operating system, ERP-connected commerce, zero-downtime re-platforming, headless commerce performance, subscription commerce, and AI-accelerated engineering organizations.";
 
-export const metadata: Metadata = {
-  title: "Whitepapers — Automation Market Intelligence, ERP Commerce & AI",
-  description,
-  alternates: { canonical: sitePath("/whitepapers/") },
-  openGraph: {
-    images: [shareImage],
-    title: "Whitepapers | Vipul Dadhich",
-    description,
-    url: absoluteUrl("/whitepapers/"),
-    type: "website",
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Whitepapers on Trading, Compliance & AI",
+  description:
+    "Whitepapers by Vipul Dadhich on market intelligence, Travel Rule compliance, append-only ledgers, ERP commerce, headless performance and AI-led teams.",
+  path: "/whitepapers/",
+});
 
 export default function WhitepapersPage() {
   const [lead, ...rest] = whitepapers;
@@ -33,19 +27,22 @@ export default function WhitepapersPage() {
       <StructuredData
         data={{
           "@context": "https://schema.org",
-          "@type": "Blog",
+          "@type": "CollectionPage",
           name: "Whitepapers — Vipul Dadhich",
           description,
           url: absoluteUrl("/whitepapers/"),
+          isPartOf: { "@id": websiteId },
           author: { "@id": personId },
-          blogPost: whitepapers.map((paper) => ({
-            "@type": "BlogPosting",
-            headline: paper.title,
-            description: paper.abstract,
-            url: absoluteUrl(`/whitepapers/${paper.slug}/`),
-            datePublished: paper.published,
-            author: { "@id": personId },
-          })),
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: whitepapers.length,
+            itemListElement: newestFirst(whitepapers).map((paper, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: absoluteUrl(`/whitepapers/${paper.slug}/`),
+              name: paper.title,
+            })),
+          },
         }}
       />
       <StructuredData
@@ -77,11 +74,11 @@ export default function WhitepapersPage() {
           </p>
 
           <div className="mt-10">
-            <WhitepaperCard paper={lead} lead />
+            <WhitepaperCard paper={lead} lead heading="h2" />
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {others.map((paper) => (
-              <WhitepaperCard key={paper.slug} paper={paper} />
+              <WhitepaperCard key={paper.slug} paper={paper} heading="h2" />
             ))}
           </div>
         </div>

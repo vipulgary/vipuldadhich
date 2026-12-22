@@ -5,9 +5,46 @@ export function StructuredData({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
+}
+
+export const personId = `${absoluteUrl("/")}#person`;
+export const websiteId = `${absoluteUrl("/")}#website`;
+
+const author = { "@type": "Person", "@id": personId, name: site.name, url: absoluteUrl("/") };
+
+export function article(input: {
+  type: "Article" | "TechArticle";
+  headline: string;
+  description: string;
+  path: string;
+  published: string;
+  section: string;
+  keywords: string[];
+  extra?: Record<string, unknown>;
+}) {
+  const url = absoluteUrl(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": input.type,
+    "@id": `${url}#article`,
+    headline: input.headline,
+    description: input.description,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    isPartOf: { "@id": websiteId },
+    datePublished: input.published,
+    dateModified: input.published,
+    inLanguage: "en",
+    articleSection: input.section,
+    keywords: input.keywords.join(", "),
+    image: absoluteUrl("/opengraph-image.png"),
+    author,
+    publisher: author,
+    ...input.extra,
+  };
 }
 
 export function breadcrumbs(items: { name: string; path: string }[]) {
@@ -23,8 +60,6 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
   };
 }
 
-export const personId = `${absoluteUrl("/")}#person`;
-
 export function JsonLd() {
   const data = {
     "@context": "https://schema.org",
@@ -36,7 +71,7 @@ export function JsonLd() {
         url: absoluteUrl("/"),
         email: `mailto:${site.email}`,
         image: absoluteUrl("/opengraph-image.png"),
-        jobTitle: "Serial Entrepreneur · C-Suite (CEO, CTO, CIO)",
+        jobTitle: site.headline,
         description: site.description,
         worksFor: { "@type": "Organization", name: "ZentoEra Technology" },
         address: {
@@ -96,9 +131,11 @@ export function JsonLd() {
           "Cross-border logistics",
           "Fintech",
           "Cryptocurrency trading systems",
-          "Market intelligence",
           "OEMS architecture",
+          "Travel Rule compliance",
+          "VASP obligations",
           "Artificial intelligence systems",
+          "AI agent architecture",
           "Agentic workflows",
           "Large language model applications",
           "Prompt engineering",
@@ -112,15 +149,17 @@ export function JsonLd() {
           "AWS",
           "Google Cloud Platform",
           "Multi-cloud DevOps and SRE",
+          "Terraform",
           "Engineering leadership",
         ],
       },
       {
         "@type": "WebSite",
-        "@id": `${absoluteUrl("/")}#website`,
+        "@id": websiteId,
         url: absoluteUrl("/"),
-        name: `${site.name} — Serial Entrepreneur, CEO, CTO & CIO`,
-        description: site.description,
+        name: site.name,
+        alternateName: `${site.name} — ${site.headline}`,
+        description: site.metaDescription,
         inLanguage: "en",
         publisher: { "@id": personId },
       },

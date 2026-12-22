@@ -40,6 +40,9 @@ export type Project = {
   brands?: BrandId[];
 };
 
+/** Update when projects are added or edited; drives the sitemap lastmod for /projects/. */
+export const projectsUpdated = "2026-12-22";
+
 export const projects: Project[] = [
   {
     name: "Crypto market intelligence & multi-leg OEMS",

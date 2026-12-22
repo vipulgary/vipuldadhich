@@ -8,6 +8,10 @@ export type Whitepaper = {
   slug: string;
   title: string;
   subtitle: string;
+  /** Page <title> before " | Vipul Dadhich"; at most 44 characters. */
+  metaTitle: string;
+  /** At most 160 characters. */
+  metaDescription: string;
   abstract: string;
   published: string;
   readingMinutes: number;
@@ -21,6 +25,9 @@ export type Whitepaper = {
 export const whitepapers: Whitepaper[] = [
   {
     slug: "automation-market-intelligence",
+    metaTitle: "Automation Market Intelligence & AI Agents",
+    metaDescription:
+      "An architecture for market intelligence: normalize venue data, build screeners and signals, automate execution behind risk guardrails, and use AI agents safely.",
     title: "Automation Market Intelligence",
     subtitle:
       "From fragmented market data to decision-grade signals and safe automated execution",
@@ -98,6 +105,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "compliance-by-design-digital-asset-transfers",
+    metaTitle: "Travel Rule Compliance by Design",
+    metaDescription:
+      "How to build digital-asset compliance as an engine, not a checklist: jurisdiction policy, Travel Rule and VASP handling, withdrawal risk controls and audit.",
     title: "Compliance by Design for Digital-Asset Transfers",
     subtitle: "Travel Rule, VASP obligations, jurisdiction policy, and withdrawal security as one engine",
     abstract:
@@ -161,6 +171,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "append-only-ledgers",
+    metaTitle: "Why Financial Ledgers Should Be Append-Only",
+    metaDescription:
+      "Why a financial ledger should be append-only, how double entry and reversing entries keep it correct, and why reconciliation and audits become simpler.",
     title: "Why a Financial Ledger Should Be Append-Only",
     subtitle: "Immutability, double entry, and corrections that never rewrite history",
     abstract:
@@ -213,6 +226,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "company-operating-system",
+    metaTitle: "The Company Operating System Blueprint",
+    metaDescription:
+      "A blueprint mapping 23 internal operation families to systems of record, owners and release processes, with the hiring plans and scorecards that make it stick.",
     title: "The Company Operating System",
     subtitle: "Mapping every operation to a system of record, an owner, and a release process",
     abstract:
@@ -262,6 +278,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "erp-connected-commerce",
+    metaTitle: "ERP-Connected Commerce Integration Patterns",
+    metaDescription:
+      "Integration patterns from Oracle NetSuite, ANSI EDI, SAP, MuleSoft and FedEx Cross Border work that keep orders, inventory and money correct as channels grow.",
     title: "ERP-Connected Commerce",
     subtitle:
       "Architecting storefront ↔ ERP, EDI, and logistics integrations that survive scale",
@@ -322,6 +341,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "zero-downtime-commerce-replatforming",
+    metaTitle: "Zero-Downtime Adobe Commerce Re-platforming",
+    metaDescription:
+      "Re-platforming lessons from HP Parts Store and NEJM: HLD/LLD discipline, data-migration controls, search re-indexing and go-live checklists for live commerce.",
     title: "Zero-Downtime Commerce Re-platforming",
     subtitle: "Migration, indexing, and cutover lessons from HP Parts Store and NEJM",
     abstract:
@@ -370,6 +392,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "headless-commerce-performance",
+    metaTitle: "Headless Commerce: Shopify Hydrogen & Speed",
+    metaDescription:
+      "Choosing between themed, Online Store 2.0, PWA and headless Shopify Hydrogen storefronts, and keeping them fast: lessons from xWalker, EA and SheaMoisture.",
     title: "Headless Commerce & Performance Engineering",
     subtitle: "Shopify Hydrogen, Online Store 2.0, PWA, and the discipline of fast pages",
     abstract:
@@ -417,6 +442,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "subscription-commerce-for-publishers",
+    metaTitle: "Subscription Commerce for Publishers",
+    metaDescription:
+      "The architecture of publisher subscription platforms (identity, entitlements, pricing, partial payments and renewals), drawn from NEJM and medical societies.",
     title: "Subscription Commerce for Publishers",
     subtitle: "Licensing, tiered access, partial payments, and renewals at journal scale",
     abstract:
@@ -453,6 +481,9 @@ export const whitepapers: Whitepaper[] = [
   },
   {
     slug: "ai-accelerated-engineering-organizations",
+    metaTitle: "AI-Accelerated Engineering Organizations",
+    metaDescription:
+      "How a founding CTO builds product and organization at once: written SOPs, cloud and SRE foundations, AI-accelerated workflows, presales and vendor management.",
     title: "AI-Accelerated Engineering Organizations",
     subtitle: "Building 0→1 tech teams with SOPs, governance, and overnight builds",
     abstract:

@@ -1,27 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
+import { breadcrumbs, personId, StructuredData, websiteId } from "@/components/json-ld";
 import { ProjectsExplorer } from "@/components/projects-explorer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { additionalEngagements, projects } from "@/lib/projects";
-import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 const description =
   "Projects undertaken by Vipul Dadhich: JB Hi-Fi, FXR Racing, Grassroots Coop and Verlo on Shopify and Hydrogen; Oracle NetSuite Bridge; ANSI EDI for RadioShack, Walmart and Nordstrom; FedEx Cross Border; Conn's POS; Ritz Camera; HP Parts Store; NEJM; Electronic Arts; trading and AI systems; Travel Rule compliance engines; Terraform zero-downtime infrastructure; hiring plans and company operating-system blueprints.";
 
-export const metadata: Metadata = {
-  title: "Projects Undertaken — Shopify, BigCommerce, Magento, ERP, EDI, Mobile & AI",
-  description,
-  alternates: { canonical: sitePath("/projects/") },
-  openGraph: {
-    images: [shareImage],
-    title: "Projects Undertaken | Vipul Dadhich",
-    description,
-    url: absoluteUrl("/projects/"),
-    type: "website",
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Projects: Commerce, ERP, Trading & AI",
+  description:
+    "Named projects by Vipul Dadhich: Shopify, Adobe Commerce, NetSuite and EDI builds, crypto trading and AI agent systems, Travel Rule compliance and Terraform.",
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   return (
@@ -33,6 +27,7 @@ export default function ProjectsPage() {
           name: "Projects Undertaken — Vipul Dadhich",
           description,
           url: absoluteUrl("/projects/"),
+          isPartOf: { "@id": websiteId },
           author: { "@id": personId },
           mainEntity: {
             "@type": "ItemList",
@@ -47,6 +42,13 @@ export default function ProjectsPage() {
                 keywords: project.stack.join(", "),
                 creator: { "@id": personId },
                 ...(project.url ? { url: project.url } : {}),
+                ...(project.caseStudy
+                  ? {
+                      subjectOf: {
+                        "@id": `${absoluteUrl(`/case-studies/${project.caseStudy}/`)}#article`,
+                      },
+                    }
+                  : {}),
               },
             })),
           },

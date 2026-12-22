@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { site } from "@/lib/content";
+
 const pagesBuild = process.env.GITHUB_PAGES === "true";
 
 export const siteOrigin = pagesBuild
@@ -20,3 +23,69 @@ export const shareImage = {
   height: 630,
   alt: "Vipul Dadhich — Serial Entrepreneur, C-Suite: CEO, CTO, CIO · Dubai",
 };
+
+export const feedTitle = `${site.name} — Whitepapers & Case Studies`;
+
+export const feedAlternate = {
+  "application/rss+xml": [{ url: sitePath("/feed.xml"), title: feedTitle }],
+};
+
+type PageMetadataInput = {
+  /** Followed by " | Vipul Dadhich": keep to 44 characters so the full title stays within 60. */
+  title: string;
+  /** Keep within 160 characters. */
+  description: string;
+  path: string;
+  keywords?: string[];
+  absoluteTitle?: boolean;
+} & (
+  | { kind?: "website" }
+  | { kind: "profile" }
+  | { kind: "article"; publishedTime: string; tags: string[] }
+);
+
+/**
+ * Next.js replaces nested metadata objects (openGraph, twitter, alternates) from the layout
+ * instead of merging them, so every page needs the complete set.
+ */
+export function pageMetadata(input: PageMetadataInput): Metadata {
+  const fullTitle = input.absoluteTitle ? input.title : `${input.title} | ${site.name}`;
+  const url = absoluteUrl(input.path);
+  const common = {
+    url,
+    title: fullTitle,
+    description: input.description,
+    siteName: site.name,
+    locale: "en_US",
+    images: [shareImage],
+  };
+
+  let openGraph: Metadata["openGraph"];
+  if (input.kind === "article") {
+    openGraph = {
+      ...common,
+      type: "article",
+      publishedTime: input.publishedTime,
+      authors: [absoluteUrl("/")],
+      tags: input.tags,
+    };
+  } else if (input.kind === "profile") {
+    openGraph = { ...common, type: "profile", firstName: "Vipul", lastName: "Dadhich" };
+  } else {
+    openGraph = { ...common, type: "website" };
+  }
+
+  return {
+    title: input.absoluteTitle ? { absolute: input.title } : input.title,
+    description: input.description,
+    ...(input.keywords?.length ? { keywords: input.keywords } : {}),
+    alternates: { canonical: url, types: feedAlternate },
+    openGraph,
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: input.description,
+      images: [shareImage.url],
+    },
+  };
+}

@@ -3,7 +3,13 @@ import { BrandRow } from "@/components/brand-mark";
 import { SizeBadge } from "@/components/size-badge";
 import type { Project } from "@/lib/projects";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  heading: Heading = "h3",
+}: {
+  project: Project;
+  heading?: "h2" | "h3";
+}) {
   return (
     <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-6">
       <div className="flex items-start justify-between gap-3">
@@ -18,9 +24,9 @@ export function ProjectCard({ project }: { project: Project }) {
           <BrandRow ids={project.brands} />
         </div>
       ) : null}
-      <h3 className="mt-3 font-serif text-xl leading-snug tracking-tight text-ink">
+      <Heading className="mt-3 font-serif text-xl leading-snug tracking-tight text-ink">
         {project.name}
-      </h3>
+      </Heading>
       <p className="mt-1 text-sm text-ink-soft">
         {project.client}
         {project.role ? ` · ${project.role}` : ""}

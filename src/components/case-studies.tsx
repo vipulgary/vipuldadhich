@@ -11,6 +11,7 @@ export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "
       ? caseStudies.filter((study) => study.featured)
       : newestFirst(caseStudies);
   const Heading = variant === "all" ? "h1" : "h2";
+  const CardHeading = variant === "all" ? "h2" : "h3";
 
   return (
     <section id="case-studies" className="scroll-mt-28 border-b border-line">
@@ -45,9 +46,9 @@ export function CaseStudies({ variant = "featured" }: { variant?: "featured" | "
                     <BrandRow ids={study.brands} />
                   </div>
                 ) : null}
-                <h3 className="mt-3 font-serif text-xl leading-snug tracking-tight text-ink">
+                <CardHeading className="mt-3 font-serif text-xl leading-snug tracking-tight text-ink">
                   {study.title}
-                </h3>
+                </CardHeading>
                 <p className="mt-3 flex-1 text-sm leading-7 text-muted">{study.summary}</p>
                 <div className="mt-5 flex items-center justify-between gap-3">
                   <Link

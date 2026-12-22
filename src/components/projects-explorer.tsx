@@ -85,7 +85,7 @@ export function ProjectsExplorer() {
 
       <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+          <ProjectCard key={project.name} project={project} heading="h2" />
         ))}
       </div>
 

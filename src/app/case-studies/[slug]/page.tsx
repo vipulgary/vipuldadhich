@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandRow } from "@/components/brand-mark";
-import { breadcrumbs, personId, StructuredData } from "@/components/json-ld";
+import { article, breadcrumbs, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SizeBadge } from "@/components/size-badge";
@@ -10,7 +10,7 @@ import { caseStudies } from "@/lib/case-studies";
 import { formatDate } from "@/lib/dates";
 import { projects } from "@/lib/projects";
 import { whitepapers } from "@/lib/whitepapers";
-import { absoluteUrl, shareImage, sitePath } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -25,29 +25,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = caseStudies.find((item) => item.slug === slug);
   if (!study) return { title: "Case Study" };
 
-  const path = `/case-studies/${study.slug}/`;
-  return {
-    title: study.title,
-    description: study.summary,
+  return pageMetadata({
+    kind: "article",
+    title: study.metaTitle,
+    description: study.metaDescription,
+    path: `/case-studies/${study.slug}/`,
     keywords: study.technologies,
-    alternates: { canonical: sitePath(path) },
-    openGraph: {
-      images: [shareImage],
-      type: "article",
-      title: study.title,
-      description: study.summary,
-      url: absoluteUrl(path),
-      authors: ["Vipul Dadhich"],
-      publishedTime: study.published,
-      tags: study.technologies,
-    },
-    twitter: {
-      images: [shareImage.url],
-      card: "summary_large_image",
-      title: study.title,
-      description: study.summary,
-    },
-  };
+    publishedTime: study.published,
+    tags: study.technologies,
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -65,20 +51,18 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
+        data={article({
+          type: "Article",
           headline: study.title,
           description: study.summary,
-          url: absoluteUrl(path),
-          mainEntityOfPage: absoluteUrl(path),
-          datePublished: study.published,
-          dateModified: study.published,
-          author: { "@id": personId, "@type": "Person", name: "Vipul Dadhich" },
-          publisher: { "@id": personId },
-          keywords: study.technologies.join(", "),
-          about: study.technologies.map((name) => ({ "@type": "Thing", name })),
-        }}
+          path,
+          published: study.published,
+          section: "Case study",
+          keywords: study.technologies,
+          extra: {
+            about: study.technologies.map((name) => ({ "@type": "Thing", name })),
+          },
+        })}
       />
       <StructuredData
         data={breadcrumbs([

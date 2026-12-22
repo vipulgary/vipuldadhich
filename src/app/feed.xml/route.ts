@@ -1,7 +1,7 @@
 import { caseStudies } from "@/lib/case-studies";
 import { site } from "@/lib/content";
 import { newestFirst } from "@/lib/dates";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, feedTitle } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
 
 export const dynamic = "force-static";
@@ -32,14 +32,17 @@ export function GET() {
     })),
   ]).map((item) => ({ ...item, date: new Date(item.published).toUTCString() }));
   const published = items[0].date;
+  const author = escape(`${site.email} (${site.name})`);
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escape(`${site.name} — Whitepapers & Case Studies`)}</title>
+    <title>${escape(feedTitle)}</title>
     <link>${absoluteUrl("/")}</link>
     <description>${escape(site.description)}</description>
     <language>en</language>
+    <managingEditor>${author}</managingEditor>
+    <webMaster>${author}</webMaster>
     <lastBuildDate>${published}</lastBuildDate>
     <atom:link href="${absoluteUrl("/feed.xml")}" rel="self" type="application/rss+xml"/>
 ${items
@@ -48,6 +51,7 @@ ${items
       <title>${escape(item.title)}</title>
       <link>${item.link}</link>
       <guid isPermaLink="true">${item.link}</guid>
+      <author>${author}</author>
       <category>${item.category}</category>
       <pubDate>${item.date}</pubDate>
       <description>${escape(item.description)}</description>

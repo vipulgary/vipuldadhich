@@ -63,4 +63,8 @@ Point the custom domain `vipuldadhich.com` at the host after the first successfu
 
 ## SEO
 
-Every page has its own title, description, canonical URL, Open Graph and Twitter cards, and JSON-LD (`Person`, `WebSite`, `BreadcrumbList`, `Article`/`TechArticle`, `CollectionPage`). `sitemap.xml`, `robots.txt`, an RSS feed at `feed.xml`, and `llms.txt` are generated from the content files. URLs resolve to the GitHub Pages address when `GITHUB_PAGES=true` and to `https://vipuldadhich.com` otherwise (`src/lib/seo.ts`).
+Every page has its own title, description, canonical URL, Open Graph and Twitter cards, and JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `Article`/`TechArticle`, `CollectionPage` with `ItemList`). Page metadata is built by `pageMetadata()` in `src/lib/seo.ts`. `sitemap.xml`, `robots.txt`, an RSS feed at `feed.xml`, and `llms.txt` are generated from the content files. URLs resolve to the GitHub Pages address when `GITHUB_PAGES=true` and to `https://vipuldadhich.com` otherwise (`src/lib/seo.ts`).
+
+- Each case study and whitepaper needs a `metaTitle` (at most 44 characters; " | Vipul Dadhich" is appended) and a `metaDescription` (at most 160 characters).
+- Sitemap `lastmod` uses each item's `published` date. Update `projectsUpdated` in `src/lib/projects.ts` when projects change and `site.updated` in `src/lib/content.ts` when profile copy changes.
+- Search engine verification: set the GitHub repository variables `GOOGLE_SITE_VERIFICATION` (the `content` value of Google's meta tag) and `BING_SITE_VERIFICATION` (the `msvalidate.01` value), then re-run the Pages workflow. Alternatively, put the verification HTML file from Google or Bing in `public/`.
