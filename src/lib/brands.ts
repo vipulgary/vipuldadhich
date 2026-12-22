@@ -51,6 +51,22 @@ export const brands = {
   razorpay: { name: "Razorpay" },
   authorizenet: { name: "Authorize.net" },
   instagram: { name: "Instagram" },
+  okx: { name: "OKX" },
+  kucoin: { name: "KuCoin" },
+  bybit: { name: "Bybit" },
+  gateio: { name: "Gate" },
+  deribit: { name: "Deribit" },
+  hyperliquid: { name: "Hyperliquid" },
+  deltaexchange: { name: "Delta Exchange" },
+  testnet: { name: "Exchange testnets" },
+  metamask: { name: "MetaMask" },
+  fireblocks: { name: "Fireblocks" },
+  googletagmanager: { name: "Google Tag Manager" },
+  adobeanalytics: { name: "Adobe Analytics" },
+  n8n: { name: "n8n" },
+  tradingview: { name: "TradingView" },
+  python: { name: "Python" },
+  rust: { name: "Rust" },
 } satisfies Record<string, { name: string }>;
 
 export type BrandId = keyof typeof brands;
@@ -104,7 +120,22 @@ export const platformBrands: BrandId[] = [
   "authorizenet",
   "ebay",
   "newegg",
+  "googletagmanager",
+  "adobeanalytics",
+];
+
+export const exchangeBrands: BrandId[] = [
   "binance",
+  "okx",
+  "deribit",
   "coinbase",
+  "kucoin",
+  "bybit",
+  "gateio",
+  "hyperliquid",
+  "deltaexchange",
   "robinhood",
+  "testnet",
+  "metamask",
+  "fireblocks",
 ];

@@ -1,4 +1,4 @@
-import { education, site } from "@/lib/content";
+import { certifications, site } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo";
 
 export function StructuredData({ data }: { data: Record<string, unknown> }) {
@@ -36,7 +36,7 @@ export function JsonLd() {
         url: absoluteUrl("/"),
         email: `mailto:${site.email}`,
         image: absoluteUrl("/opengraph-image.png"),
-        jobTitle: "Serial Entrepreneur · Entire C-Suite (CEO, CTO, CIO)",
+        jobTitle: "Serial Entrepreneur · C-Suite (CEO, CTO, CIO)",
         description: site.description,
         worksFor: { "@type": "Organization", name: "ZentoEra Technology" },
         address: {
@@ -45,10 +45,13 @@ export function JsonLd() {
           addressCountry: "AE",
         },
         homeLocation: { "@type": "Place", name: site.location },
-        alumniOf: {
-          "@type": "CollegeOrUniversity",
-          name: education[0].school,
-        },
+        ...(certifications.length > 0 && {
+          hasCredential: certifications.map((item) => ({
+            "@type": "EducationalOccupationalCredential",
+            name: item.name,
+            recognizedBy: { "@type": "Organization", name: item.issuer },
+          })),
+        }),
         knowsLanguage: ["English", "Hindi"],
         sameAs: [site.linkedin, site.github],
         hasOccupation: [
@@ -97,6 +100,15 @@ export function JsonLd() {
           "OEMS architecture",
           "Artificial intelligence systems",
           "Agentic workflows",
+          "Large language model applications",
+          "Prompt engineering",
+          "Retrieval-augmented generation",
+          "Multimodal AI pipelines",
+          "AI grounding and hallucination detection",
+          "Workflow automation with n8n",
+          "Pine Script",
+          "Google Tag Manager",
+          "Adobe Analytics",
           "AWS",
           "Google Cloud Platform",
           "Multi-cloud DevOps and SRE",

@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "CTO Dubai",
     "CIO Dubai",
     "VC-funded founder",
-    "Entire C-Suite",
+    "C-Suite",
     "crypto expert",
     "quant developer",
     "algorithmic trading",

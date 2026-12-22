@@ -180,9 +180,10 @@ export const projects: Project[] = [
     org: "Independent Quant Developer",
     period: "2025 – 2026",
     categories: ["trading-ai"],
+    brands: ["tradingview", "n8n", "deltaexchange", "python", "rust"],
     summary:
-      "Retail-level automated crypto trading strategies, execution scripts, and risk tooling.",
-    stack: ["Python", "Rust", "Exchange APIs"],
+      "Retail-level automated crypto trading: an own Pine Script strategy on TradingView, all major indicators implemented, and an n8n bot that receives signals and trades autonomously over WebSocket, REST, and FIX exchange connections, with execution scripts and risk tooling in Python and Rust.",
+    stack: ["Python", "Rust", "Pine Script", "TradingView", "n8n", "WebSocket / REST / FIX", "Delta Exchange"],
   },
   {
     name: "HP Parts Store",
@@ -191,11 +192,11 @@ export const projects: Project[] = [
     client: "Hewlett Packard",
     org: "InfoGain",
     period: "2024 – 2025",
-    role: "Senior Architect",
+    role: "Senior Solution Architect · Spain & Bangalore",
     categories: ["commerce", "crm-salesforce"],
     summary:
-      "Adobe Commerce and Salesforce re-platform with Elasticsearch 7.0 indexing and 1.2M parts records migrated at 100% reliability.",
-    stack: ["Adobe Commerce", "Salesforce", "Elasticsearch", "MuleSoft", "AWS"],
+      "Adobe Commerce and Salesforce re-platform with Elasticsearch 7.0 indexing, Object Pooling for faster business-logic execution, and 1.2M parts records migrated at 100% reliability.",
+    stack: ["Adobe Commerce", "Salesforce", "Elasticsearch", "MuleSoft", "Object Pooling", "AWS"],
     caseStudy: "hp-parts-store",
   },
   {
@@ -388,8 +389,8 @@ export const projects: Project[] = [
     org: "FTS",
     categories: ["commerce", "erp-edi"],
     summary:
-      "Magento 1 marketplace enablement through SellerCloud for Amazon, eBay, Overstock, and Newegg, with M2E Pro kit-component templates.",
-    stack: ["Magento 1", "SellerCloud", "M2E Pro", "REST"],
+      "26+ sales channels integrated, including Amazon and eBay: Magento 1 marketplace enablement through SellerCloud for Amazon, eBay, Overstock, and Newegg, with M2E Pro kit-component templates.",
+    stack: ["Magento 1", "SellerCloud", "M2E Pro", "26+ sales channels", "REST"],
     url: "https://www.ritzcamera.com/",
   },
   {
@@ -589,6 +590,38 @@ export const projects: Project[] = [
     stack: ["Sales tax", "Commerce APIs", "Reporting"],
   },
   {
+    name: "ShortWave",
+    size: "medium",
+    client: "Closed communities",
+    org: "Independent venture",
+    categories: ["mobile-devices"],
+    summary:
+      "Private, serverless peer-to-peer mobile app for chat and calls. Seed-phrase ed25519 identities, QUIC transport with hole punching, signed hash-chained message logs with tamper detection, and CRDT merge for offline convergence.",
+    stack: ["Rust", "React Native", "Kotlin (Android)", "QUIC / iroh", "CRDT", "ed25519"],
+  },
+  {
+    name: "Judicial Watch",
+    size: "medium",
+    brands: ["judicialwatch"],
+    client: "Legal watchdog · Washington, D.C., USA",
+    org: "Client project",
+    categories: ["healthcare-media"],
+    summary:
+      "Web platform project for Judicial Watch, the Washington, D.C. legal watchdog and public-interest law organisation.",
+    stack: ["Web platform", "Legal & media"],
+    url: "https://www.judicialwatch.org/",
+  },
+  {
+    name: "Taste Mintz",
+    size: "small",
+    client: "New York, USA",
+    org: "Client project",
+    categories: ["commerce"],
+    summary: "Digital storefront project for Taste Mintz, a New York brand.",
+    stack: ["eCommerce", "New York"],
+    url: "https://tastemintz.com/",
+  },
+  {
     name: "Instagram Reel Organizer",
     size: "small",
     brands: ["instagram"],
@@ -596,8 +629,8 @@ export const projects: Project[] = [
     org: "Automation tool",
     categories: ["trading-ai"],
     summary:
-      "Organizes saved Instagram Reels into tagged, searchable collections so creators and marketers can find and reuse reference content.",
-    stack: ["Instagram", "Automation", "Search"],
+      "Saved Instagram Reels in, categorised guides and actionable items out. Reads all four channels a reel carries — narration, burned-in text, caption, and silence — applies per-kind extraction playbooks, and runs a grounding check that flags any figure the reel never stated.",
+    stack: ["Python", "Anthropic Claude", "Whisper speech-to-text", "Tesseract OCR", "Grounding checks"],
   },
   {
     name: "LinkedIn Automations",
@@ -653,7 +686,6 @@ export const projects: Project[] = [
 ];
 
 export const additionalEngagements = [
-  "Judicial Watch",
   "Stadium Goods",
   "MWE Dealers",
   "AEC",

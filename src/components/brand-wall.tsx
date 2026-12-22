@@ -1,6 +1,6 @@
 import { BrandLogo } from "@/components/brand-mark";
 import { Reveal } from "@/components/reveal";
-import { clientBrands, platformBrands } from "@/lib/brands";
+import { clientBrands, exchangeBrands, platformBrands, type BrandId } from "@/lib/brands";
 
 export function BrandWall() {
   return (
@@ -33,26 +33,8 @@ export function BrandWall() {
           </ul>
         </Reveal>
 
-        <Reveal className="mt-10">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
-            Platforms, payments & exchange partners
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {platformBrands.map((id) => (
-              <li
-                key={id}
-                className="inline-flex h-10 items-center rounded-full border border-line bg-elevated px-4 text-ink-soft"
-              >
-                <BrandLogo
-                  id={id}
-                  iconClass="h-4"
-                  wordmarkClass="h-4"
-                  textClass="text-sm font-medium"
-                />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <BrandPills label="Exchanges, wallets & custody worked on" ids={exchangeBrands} />
+        <BrandPills label="Platforms, payments, data & marketing" ids={platformBrands} />
 
         <p className="mt-8 text-xs leading-5 text-muted">
           Names and logos are trademarks of their respective owners, shown to identify past
@@ -60,5 +42,23 @@ export function BrandWall() {
         </p>
       </div>
     </section>
+  );
+}
+
+function BrandPills({ label, ids }: { label: string; ids: BrandId[] }) {
+  return (
+    <Reveal className="mt-10">
+      <p className="text-[11px] uppercase tracking-[0.2em] text-muted">{label}</p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {ids.map((id) => (
+          <li
+            key={id}
+            className="inline-flex h-10 items-center rounded-full border border-line bg-elevated px-4 text-ink-soft"
+          >
+            <BrandLogo id={id} iconClass="h-4" wordmarkClass="h-4" textClass="text-sm font-medium" />
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   );
 }

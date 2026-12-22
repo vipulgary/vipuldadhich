@@ -1,7 +1,7 @@
 export const site = {
   name: "Vipul Dadhich",
   location: "Dubai, United Arab Emirates",
-  headline: "Serial Entrepreneur – Entire C-Suite – Experience as CEO, CTO, CIO",
+  headline: "Serial Entrepreneur – C-Suite – Experience as CEO, CTO, CIO",
   scale: [
     "2× VC-funded ($1M each)",
     "15+ years of engineering leadership",
@@ -18,9 +18,9 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/vipul-dadhich-97142659/",
   github: "https://github.com/vipulgary",
   title:
-    "Vipul Dadhich | Serial Entrepreneur · Entire C-Suite (CEO, CTO, CIO) · Fintech, Crypto, Trading & AI · Dubai",
+    "Vipul Dadhich | Serial Entrepreneur · C-Suite (CEO, CTO, CIO) · Fintech, Crypto, Trading & AI · Dubai",
   description:
-    "Vipul Dadhich is a Dubai-based serial entrepreneur with entire C-suite experience as CEO, CTO, and CIO — 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Crypto expert and quant developer across market intelligence, trading systems, algorithmic trading, auto-execution tools, and funding-arbitrage strategy. Gap analyzer and business-continuity leader for low-latency delivery networks and high-frequency execution, with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
+    "Vipul Dadhich is a Dubai-based serial entrepreneur with C-suite experience as CEO, CTO, and CIO — 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Crypto expert and quant developer across market intelligence, trading systems, algorithmic trading, auto-execution tools, and funding-arbitrage strategy. Gap analyzer and business-continuity leader for low-latency delivery networks and high-frequency execution, with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
 } as const;
 
 export const metrics = [
@@ -105,10 +105,12 @@ export const specialties = [
   "Funding Arbitrage Strategy Developer",
   "Compliance & Regulatory Engineering",
   "Travel Rule & VASP Controls",
+  "LLM Applications & Agentic AI",
+  "Grounded AI & Hallucination Checks",
 ] as const;
 
 export const bio =
-  "Serial entrepreneur and technology executive with entire C-suite experience — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A crypto expert and quant developer who builds market intelligence, trading systems, algorithmic trading and auto-execution tools, funding-arbitrage strategies, crypto chain analysis, and custodial solutions, and a fast-deployed AI architecture implementor. He designs compliance and regulatory engineering for regulated digital-asset platforms — Travel Rule and VASP controls, jurisdiction policy engines, withdrawal security, and audit trails — and runs cloud reliability with Terraform, zero-downtime autoscaling, and production incident handbooks. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
+  "Serial entrepreneur and technology executive with C-suite experience — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A crypto expert and quant developer who builds market intelligence, trading systems, algorithmic trading and auto-execution tools, funding-arbitrage strategies, crypto chain analysis, and custodial solutions across Binance, OKX, Coinbase, Bybit, Deribit, Hyperliquid, and more, and a fast-deployed AI architecture implementor who ships LLM applications, agentic workflows, and grounded AI pipelines. He designs compliance and regulatory engineering for regulated digital-asset platforms — Travel Rule and VASP controls, jurisdiction policy engines, withdrawal security, and audit trails — and runs cloud reliability with Terraform, zero-downtime autoscaling, and production incident handbooks. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
 
 export const innovation = {
   title: "Registered software patent",
@@ -124,7 +126,7 @@ export const capabilities = [
   {
     id: "commerce",
     title: "Adobe Commerce, Shopify & BigCommerce",
-    body: "Magento 1.x–2.x / Adobe Commerce, PWA Studio, Shopify Liquid, Online Store 2.0, Hydrogen and headless, BigCommerce, WooCommerce, Laravel, B2B/B2C, and Ionic / React Native mobile commerce.",
+    body: "Magento 1.x–2.x / Adobe Commerce, PWA Studio, Shopify Liquid, Online Store 2.0, Hydrogen and headless, BigCommerce, WooCommerce, Laravel, B2B/B2C, Ionic / React Native mobile commerce, 26+ marketplace and sales channels, and marketing analytics with Google Tag Manager and Adobe Analytics.",
   },
   {
     id: "erp",
@@ -139,7 +141,7 @@ export const capabilities = [
   {
     id: "ai-trading",
     title: "AI, Automation & Market Intelligence",
-    body: "AI recommendation, dynamic pricing, inventory prediction, agentic workflows, exchange and broker integrations, market-data research, screeners, and execution and risk tooling.",
+    body: "LLM application architecture, prompt engineering, agentic workflows with tool calling, multimodal pipelines (speech-to-text, OCR, vision), grounding checks against hallucination, n8n signal-to-execution bots, AI recommendation, dynamic pricing, inventory prediction, exchange and broker integrations, market-data research, screeners, and execution and risk tooling.",
   },
   {
     id: "cloud",
@@ -252,6 +254,9 @@ export const roles: Role[] = [
       "AI architecture for high-leverage operating systems",
       "Agentic workflows and automation design",
       "AI-assisted builder tooling, including AI-generated Shopify Liquid components for non-coders",
+      "LLM pipelines that turn saved Instagram Reels into guides and action items, with a grounding check that flags invented figures",
+      "Multimodal extraction: speech-to-text, on-screen OCR, captions, and per-kind extraction playbooks",
+      "Prompt design, evaluation, and human-in-the-loop review queues for low-confidence output",
     ],
   },
   {
@@ -262,25 +267,31 @@ export const roles: Role[] = [
     place: "Independent practice",
     categories: ["leadership-quant"],
     summary:
-      "Designed and automated retail-level crypto trading strategies, execution scripts, and risk tooling in Python and Rust.",
+      "Designed and automated retail-level crypto trading strategies, execution scripts, and risk tooling in Python and Rust — from Pine Script signals on TradingView to an n8n bot that receives them and trades autonomously.",
     highlights: [
       "Retail-level automated crypto trading strategies",
       "Execution scripts and risk tooling",
       "Python and Rust implementation",
+      "Exchange connectivity over WebSocket, REST, and FIX",
+      "Implemented all major technical indicators",
+      "Created his own strategy in Pine Script on TradingView",
+      "Built an n8n bot that receives signals and trades autonomously",
+      "Crypto enthusiast, trading on Delta Exchange",
     ],
   },
   {
     id: "infogain-hp",
     org: "InfoGain — Hewlett Packard Project",
-    title: "Senior Architect",
+    title: "Senior Solution Architect",
     period: "Jan 2024 – Mar 2025",
-    place: "Bangalore · HP Parts Store",
+    place: "Spain · Bangalore · HP Parts Store",
     categories: ["enterprise-commerce"],
     summary:
       "Led design and maintenance of the HP Parts Store on Adobe Commerce and Salesforce. Authored HLD and LLD, directed the enterprise re-platform, built an Elasticsearch 7.0 indexing framework, and owned end-to-end Salesforce architecture across Financial Services Cloud, Service Cloud, and Data Cloud — plus a Shopify-to-NetSuite storefront for FXR Racing.",
     highlights: [
       "1.2M parts records migrated from legacy systems with 100% data reliability",
       "Custom Elasticsearch 7.0 inventory indexing with zero customer downtime",
+      "Object Pooling design pattern to synthesize business logic for faster execution",
       "Salesforce integrations with ERP, OMS, MuleSoft APIs, CTI/IVR, and data platforms",
       "35% system performance improvement and 99.9% uptime for business-critical CRM",
       "Encryption, tokenization, and access-control models for financial data compliance",
@@ -289,7 +300,7 @@ export const roles: Role[] = [
   },
   {
     id: "thought-yard",
-    org: "Thought Yard Labs / Thought Yards",
+    org: "Thought Yard Labs",
     title: "Architect, Manager & BDM",
     period: "Aug 2021 – Dec 2023",
     place: "Jaipur · USA · UK · Australia · Switzerland",
@@ -475,7 +486,7 @@ export const stack = [
       "Klaviyo",
       "Optimizely",
       "Insider",
-      "Amazon / eBay / Newegg / Overstock",
+      "Amazon / eBay / Newegg / Overstock (26+ channels)",
     ],
   },
   {
@@ -522,14 +533,43 @@ export const stack = [
     ],
   },
   {
-    group: "AI, Analytics & Leadership",
+    group: "AI Concepts & Applied AI",
     items: [
+      "LLM application architecture",
+      "Prompt engineering",
+      "Agentic workflows & tool calling",
+      "Multimodal pipelines (speech, OCR, vision)",
+      "Grounding & hallucination checks",
+      "Structured extraction",
+      "Evaluation & human-in-the-loop review",
+      "RAG & embeddings",
+      "AI-accelerated engineering",
+      "n8n autonomous workflows",
       "AI product recommendation engines",
       "Dynamic pricing engines",
       "Inventory prediction systems",
       "AI ad automation",
-      "Agentic workflows",
       "Chatbots",
+    ],
+  },
+  {
+    group: "Trading & Exchanges",
+    items: [
+      "Binance / OKX / Coinbase / KuCoin",
+      "Bybit / Gate / Deribit / Hyperliquid",
+      "Delta Exchange / Robinhood",
+      "Exchange testnets",
+      "MetaMask / Fireblocks",
+      "WebSocket / REST / FIX",
+      "Pine Script / TradingView",
+      "Technical indicators",
+    ],
+  },
+  {
+    group: "Marketing, Analytics & Leadership",
+    items: [
+      "Google Tag Manager",
+      "Adobe Analytics",
       "Google Analytics",
       "Microsoft Clarity",
       "Hotjar",
@@ -549,6 +589,7 @@ export const stack = [
       "Front Controller",
       "Service Locator",
       "Singleton",
+      "Object Pooling",
       "Observer",
       "DTO / DAO",
       "Factory / Abstract Factory",
@@ -558,26 +599,7 @@ export const stack = [
   },
 ] as const;
 
-export const education = [
-  {
-    degree: "B.E. (Information Technology)",
-    school: "Rajasthan University",
-    period: "2003 – 2007",
-    detail: "Graduated with 66% aggregate.",
-  },
-  {
-    degree: "Senior Secondary (10+2)",
-    school: "Modi Sr. Secondary School, Kota",
-    period: "2002",
-    detail: "Completed with 66%.",
-  },
-  {
-    degree: "Secondary (10th)",
-    school: "Saint John's Sr. Secondary School, Kota",
-    period: "",
-    detail: "Completed with 70%.",
-  },
-] as const;
+export const certifications: { name: string; issuer: string; year?: string }[] = [];
 
 export const languages = [
   { name: "English", level: "Professional working proficiency" },

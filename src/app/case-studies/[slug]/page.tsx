@@ -148,7 +148,7 @@ export default async function CaseStudyPage({ params }: Props) {
           {study.flow?.length ? (
             <section className="mt-10">
               <h2 className="font-serif text-2xl text-ink">Architecture sketch</h2>
-              <p className="mt-2 text-sm text-muted">Simplified, with names removed.</p>
+              <p className="mt-2 text-sm text-muted">Simplified.</p>
               <ol className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                 {study.flow.map((step, i) => (
                   <li key={step} className="flex items-center gap-2">

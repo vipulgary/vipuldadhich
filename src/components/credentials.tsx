@@ -1,4 +1,4 @@
-import { competencies, education, languages, softSkills } from "@/lib/content";
+import { certifications, competencies, languages, softSkills } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
 export function Credentials() {
@@ -47,25 +47,26 @@ export function Credentials() {
           </Reveal>
 
           <div className="grid gap-4">
-            <Reveal delay={60}>
-              <article className="rounded-3xl border border-line bg-card p-6">
-                <p className="text-sm font-medium uppercase tracking-[0.16em] text-cyan">
-                  Education
-                </p>
-                <ul className="mt-5 space-y-4">
-                  {education.map((item) => (
-                    <li key={item.degree} className="border-t border-line pt-4 first:border-t-0 first:pt-0">
-                      <p className="font-medium text-ink">{item.degree}</p>
-                      <p className="mt-1 text-sm text-ink-soft">
-                        {item.school}
-                        {item.period ? ` · ${item.period}` : ""}
-                      </p>
-                      <p className="mt-1 text-sm text-muted">{item.detail}</p>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
+            {certifications.length > 0 && (
+              <Reveal delay={60}>
+                <article className="rounded-3xl border border-line bg-card p-6">
+                  <p className="text-sm font-medium uppercase tracking-[0.16em] text-cyan">
+                    Certifications
+                  </p>
+                  <ul className="mt-5 space-y-4">
+                    {certifications.map((item) => (
+                      <li key={item.name} className="border-t border-line pt-4 first:border-t-0 first:pt-0">
+                        <p className="font-medium text-ink">{item.name}</p>
+                        <p className="mt-1 text-sm text-ink-soft">
+                          {item.issuer}
+                          {item.year ? ` · ${item.year}` : ""}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            )}
             <Reveal delay={120}>
               <article className="rounded-3xl border border-line bg-card p-6">
                 <p className="text-sm font-medium uppercase tracking-[0.16em] text-cyan">
