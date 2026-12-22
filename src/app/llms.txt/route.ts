@@ -1,4 +1,5 @@
 import { caseStudies } from "@/lib/case-studies";
+import { communities, lastVerified } from "@/lib/community";
 import { bio, metrics, proofPoints, roles, site, specialties } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
@@ -23,6 +24,7 @@ export function GET() {
     `- [Case studies](${absoluteUrl("/case-studies/")}): ${caseStudies.length} case studies`,
     `- [Projects](${absoluteUrl("/projects/")}): named projects with stack and size`,
     `- [Whitepapers](${absoluteUrl("/whitepapers/")}): ${whitepapers.length} whitepapers`,
+    `- [Community](${absoluteUrl("/community/")}): curated, verified map of ${communities.length} AI and blockchain engineering communities (last verified ${lastVerified})`,
     `- [Sitemap](${absoluteUrl("/sitemap.xml")})`,
     `- [RSS feed](${absoluteUrl("/feed.xml")})`,
     "",

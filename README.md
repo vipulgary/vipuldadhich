@@ -61,6 +61,14 @@ Connect this repository. Framework preset: Next.js. Build command: `npm run buil
 
 Point the custom domain `vipuldadhich.com` at the host after the first successful deploy.
 
+## Community page
+
+`/community/` is a curated map of AI and blockchain engineering communities. It is self-contained: data in `src/lib/community.ts`, components in `src/components/community/`, route in `src/app/community/`.
+
+- Add or change entries only in `src/lib/community.ts`. Link only to official sources, and do not add member counts.
+- Leave `status` unset unless it is true (`following`, `member` or `host`); the badge renders only when it is set.
+- After re-checking every link, update `lastVerified` and `lastVerifiedLabel`. The hero, JSON-LD `dateModified`, the sitemap `lastmod` and `llms.txt` all read from them.
+
 ## SEO
 
 Every page has its own title, description, canonical URL, Open Graph and Twitter cards, and JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `Article`/`TechArticle`, `CollectionPage` with `ItemList`). Page metadata is built by `pageMetadata()` in `src/lib/seo.ts`. `sitemap.xml`, `robots.txt`, an RSS feed at `feed.xml`, and `llms.txt` are generated from the content files. URLs resolve to the GitHub Pages address when `GITHUB_PAGES=true` and to `https://vipuldadhich.com` otherwise (`src/lib/seo.ts`).
