@@ -1,5 +1,5 @@
 import { caseStudies } from "@/lib/case-studies";
-import { communities, lastVerified } from "@/lib/community";
+import { communities, communityProject, lastVerified } from "@/lib/community";
 import { bio, metrics, proofPoints, roles, site, specialties } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
@@ -25,6 +25,7 @@ export function GET() {
     `- [Projects](${absoluteUrl("/projects/")}): named projects with stack and size`,
     `- [Whitepapers](${absoluteUrl("/whitepapers/")}): ${whitepapers.length} whitepapers`,
     `- [Community](${absoluteUrl("/community/")}): curated, verified map of ${communities.length} AI and blockchain engineering communities (last verified ${lastVerified})`,
+    `- [Community project: ${communityProject.name}](${absoluteUrl("/community/")}#community-project): ${communityProject.tagline}. Saved Reels to guides and action items works today; the later stages are planned`,
     `- [Sitemap](${absoluteUrl("/sitemap.xml")})`,
     `- [RSS feed](${absoluteUrl("/feed.xml")})`,
     "",

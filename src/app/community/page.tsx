@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityDirectory } from "@/components/community/community-directory";
 import { CommunityHero } from "@/components/community/community-hero";
+import { CommunityProject } from "@/components/community/community-project";
 import { GrowingSection } from "@/components/community/growing-section";
 import { SafetyNote } from "@/components/community/safety-note";
 import { StartHere } from "@/components/community/start-here";
@@ -9,7 +10,7 @@ import { SuggestCommunity } from "@/components/community/suggest-community";
 import { breadcrumbs, personId, StructuredData, websiteId } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { communities, lastVerified } from "@/lib/community";
+import { communities, communityProject } from "@/lib/community";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 const description =
@@ -40,7 +41,7 @@ export default function CommunityPage() {
           name: "AI & Blockchain Engineering Communities",
           description,
           url: absoluteUrl("/community/"),
-          dateModified: lastVerified,
+          dateModified: communityProject.updated,
           isPartOf: { "@id": websiteId },
           author: { "@id": personId },
           mainEntity: {
@@ -70,6 +71,8 @@ export default function CommunityPage() {
           <div className="mt-8">
             <CommunityHero />
           </div>
+
+          <CommunityProject />
 
           <StartHere />
 

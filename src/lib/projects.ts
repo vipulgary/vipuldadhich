@@ -37,11 +37,13 @@ export type Project = {
   stack: string[];
   url?: string;
   caseStudy?: string;
+  /** A page on this site about the project. */
+  page?: string;
   brands?: BrandId[];
 };
 
 /** Update when projects are added or edited; drives the sitemap lastmod for /projects/. */
-export const projectsUpdated = "2026-12-22";
+export const projectsUpdated = "2026-12-23";
 
 export const projects: Project[] = [
   {
@@ -629,11 +631,12 @@ export const projects: Project[] = [
     size: "small",
     brands: ["instagram"],
     client: "Creators & marketers",
-    org: "Automation tool",
+    org: "Community project",
     categories: ["trading-ai"],
     summary:
-      "Saved Instagram Reels in, categorised guides and actionable items out. Reads all four channels a reel carries — narration, burned-in text, caption, and silence — applies per-kind extraction playbooks, and runs a grounding check that flags any figure the reel never stated.",
+      "Saved Instagram Reels in, categorised guides and actionable items out. Reads all four channels a reel carries — narration, burned-in text, caption, and silence — applies per-kind extraction playbooks, and runs a grounding check that flags any figure the reel never stated. Next, as a community project: Reel to idea, project, and business.",
     stack: ["Python", "Anthropic Claude", "Whisper speech-to-text", "Tesseract OCR", "Grounding checks"],
+    page: "/community/#community-project",
   },
   {
     name: "LinkedIn Automations",

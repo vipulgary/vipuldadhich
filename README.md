@@ -66,6 +66,7 @@ Point the custom domain `vipuldadhich.com` at the host after the first successfu
 `/community/` is a curated map of AI and blockchain engineering communities. It is self-contained: data in `src/lib/community.ts`, components in `src/components/community/`, route in `src/app/community/`.
 
 - Add or change entries only in `src/lib/community.ts`. Link only to official sources, and do not add member counts.
+- The community project section reads from `communityProject` in the same file. Mark a stage `Working today` only once it is, and update its `updated` date when you edit it.
 - Leave `status` unset unless it is true (`following`, `member` or `host`); the badge renders only when it is set.
 - After re-checking every link, update `lastVerified` and `lastVerifiedLabel`. The hero, JSON-LD `dateModified`, the sitemap `lastmod` and `llms.txt` all read from them.
 

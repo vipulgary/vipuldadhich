@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
+import { communityProject } from "@/lib/community";
 import { additionalEngagements, projects } from "@/lib/projects";
 
 const featuredNames = [
@@ -33,7 +34,27 @@ export function FeaturedProjects() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-10">
+          <Link
+            href="/community/#community-project"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-cyan/40 bg-card p-6 transition hover:border-cyan"
+          >
+            <span>
+              <span className="block text-[11px] uppercase tracking-[0.2em] text-amber">
+                Community project
+              </span>
+              <span className="mt-2 block font-serif text-2xl tracking-tight text-ink">
+                {communityProject.name}
+              </span>
+              <span className="mt-1 block font-mono text-sm text-cyan">
+                {communityProject.tagline}
+              </span>
+            </span>
+            <span className="text-sm font-medium text-ink-soft">See the project →</span>
+          </Link>
+        </Reveal>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((project, index) => (
             <Reveal key={project.name} delay={index * 50}>
               <ProjectCard project={project} />

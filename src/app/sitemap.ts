@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/case-studies";
-import { lastVerified as communityVerified } from "@/lib/community";
+import { communityProject, lastVerified as communityVerified } from "@/lib/community";
 import { site } from "@/lib/content";
 import { newestFirst } from "@/lib/dates";
 import { projectsUpdated } from "@/lib/projects";
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/community/"),
-      lastModified: communityVerified,
+      lastModified: latest(communityVerified, communityProject.updated),
       changeFrequency: "monthly",
       priority: 0.8,
     },

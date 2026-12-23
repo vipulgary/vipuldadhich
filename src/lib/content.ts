@@ -2,7 +2,7 @@ export const site = {
   name: "Vipul Dadhich",
   location: "Dubai, United Arab Emirates",
   /** Update when profile copy changes; drives the sitemap lastmod for the home page. */
-  updated: "2026-12-22",
+  updated: "2026-12-23",
   headline: "Serial Entrepreneur – C-Suite – Experience as CEO, CTO, CIO",
   scale: [
     "2× VC-funded ($1M each)",

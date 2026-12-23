@@ -61,6 +61,44 @@ export type CommunityEntry = {
 export const lastVerified = "2026-12-22";
 export const lastVerifiedLabel = "December 2026";
 
+export const communityProject: {
+  name: string;
+  tagline: string;
+  summary: string;
+  /** Drives the sitemap lastmod together with `lastVerified`. */
+  updated: string;
+  /** Mark a stage "Working today" only once it really is. */
+  stages: { title: string; status: "Working today" | "Planned"; body: string }[];
+} = {
+  name: "Instagram Reel Organizer",
+  tagline: "Reel → Idea → Project → Business",
+  summary:
+    "A community project by Vipul Dadhich. Most saved Reels are never opened again. The aim is to turn the good ones into ideas, the ideas into projects, and the projects that prove useful into businesses.",
+  updated: "2026-12-23",
+  stages: [
+    {
+      title: "Reel",
+      status: "Working today",
+      body: "Saved Reels go in and categorised guides and action items come out, with a check that flags any figure the reel never stated.",
+    },
+    {
+      title: "Idea",
+      status: "Planned",
+      body: "Shape the action items into a short idea: the problem, who has it and why it is worth solving.",
+    },
+    {
+      title: "Project",
+      status: "Planned",
+      body: "Scope the ideas worth building into a project with tasks, a stack and a first working version.",
+    },
+    {
+      title: "Business",
+      status: "Planned",
+      body: "Put the project in front of real users and take it forward as a business if they want it.",
+    },
+  ],
+};
+
 export const communityCategories: CommunityCategory[] = [
   {
     id: "ai-engineering",

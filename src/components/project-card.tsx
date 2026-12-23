@@ -42,8 +42,13 @@ export function ProjectCard({
           </span>
         ))}
       </div>
-      {project.caseStudy || project.url ? (
+      {project.caseStudy || project.url || project.page ? (
         <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+          {project.page ? (
+            <Link href={project.page} className="text-cyan hover:underline">
+              Project page →
+            </Link>
+          ) : null}
           {project.caseStudy ? (
             <Link
               href={`/case-studies/${project.caseStudy}/`}
