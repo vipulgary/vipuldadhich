@@ -77,3 +77,6 @@ Every page has its own title, description, canonical URL, Open Graph and Twitter
 - Each case study and whitepaper needs a `metaTitle` (at most 44 characters; " | Vipul Dadhich" is appended) and a `metaDescription` (at most 160 characters).
 - Sitemap `lastmod` uses each item's `published` date. Update `projectsUpdated` in `src/lib/projects.ts` when projects change and `site.updated` in `src/lib/content.ts` when profile copy changes.
 - Search engine verification: set the GitHub repository variables `GOOGLE_SITE_VERIFICATION` (the `content` value of Google's meta tag) and `BING_SITE_VERIFICATION` (the `msvalidate.01` value), then re-run the Pages workflow. Alternatively, put the verification HTML file from Google or Bing in `public/`.
+- Bing, Yandex, Naver, Seznam and Yep: every Pages deploy submits the sitemap URLs through IndexNow (`scripts/indexnow.mjs`, key file in `public/`).
+- Google does not use IndexNow; submit `sitemap.xml` in Google Search Console.
+- Crawlers read `robots.txt` only at the root of a host. The `vipulgary/vipulgary.github.io` repository serves the root one, which points to this site's sitemap. It is not needed once a custom domain is in use.
