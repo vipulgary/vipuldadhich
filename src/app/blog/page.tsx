@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { blogPosts } from "@/lib/blog";
 import { formatDate, newestFirst } from "@/lib/dates";
-import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata, sitePath } from "@/lib/seo";
 
 const description =
   "Blog by Vipul Dadhich: practical notes on building real-time systems, team tools, integrations and AI products, written from hands-on engineering work.";
@@ -54,7 +54,18 @@ export default function BlogPage() {
           <ul className="mt-10 space-y-4">
             {posts.map((post) => (
               <li key={post.slug}>
-                <article className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+                <article className="overflow-hidden rounded-3xl border border-line bg-card">
+                  <Link href={`/blog/${post.slug}/`} tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={sitePath(post.cover.src)}
+                      width={1920}
+                      height={1080}
+                      alt=""
+                      className="h-auto w-full border-b border-line"
+                    />
+                  </Link>
+                  <div className="p-6 sm:p-8">
                   <p className="text-sm text-muted">
                     <time dateTime={post.published}>{formatDate(post.published)}</time> ·{" "}
                     {post.readingMinutes} min read
@@ -66,6 +77,7 @@ export default function BlogPage() {
                   </h2>
                   <p className="mt-3 text-base leading-7 text-ink-soft">{post.subtitle}</p>
                   <p className="mt-4 text-sm text-muted">{post.tags.join(" · ")}</p>
+                  </div>
                 </article>
               </li>
             ))}

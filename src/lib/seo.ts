@@ -38,6 +38,8 @@ type PageMetadataInput = {
   path: string;
   keywords?: string[];
   absoluteTitle?: boolean;
+  /** Replaces the site-wide link preview; must be 1200x630. */
+  image?: { src: string; alt: string };
 } & (
   | { kind?: "website" }
   | { kind: "profile" }
@@ -51,13 +53,16 @@ type PageMetadataInput = {
 export function pageMetadata(input: PageMetadataInput): Metadata {
   const fullTitle = input.absoluteTitle ? input.title : `${input.title} | ${site.name}`;
   const url = absoluteUrl(input.path);
+  const image = input.image
+    ? { ...shareImage, url: sitePath(input.image.src), alt: input.image.alt }
+    : shareImage;
   const common = {
     url,
     title: fullTitle,
     description: input.description,
     siteName: site.name,
     locale: "en_US",
-    images: [shareImage],
+    images: [image],
   };
 
   let openGraph: Metadata["openGraph"];
@@ -85,7 +90,7 @@ export function pageMetadata(input: PageMetadataInput): Metadata {
       card: "summary_large_image",
       title: fullTitle,
       description: input.description,
-      images: [shareImage.url],
+      images: [image.url],
     },
   };
 }

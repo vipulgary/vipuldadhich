@@ -1,5 +1,5 @@
 import type { BlogSection as Section } from "@/lib/blog";
-import { sitePath } from "@/lib/seo";
+import { BlogMediaGrid } from "@/components/blog/blog-figure";
 
 const text = "mt-4 text-base leading-8 text-ink-soft";
 
@@ -12,30 +12,6 @@ export function BlogSection({ section }: { section: Section }) {
           {paragraph}
         </p>
       ))}
-      {section.image ? (
-        <figure className="mt-6 lg:-mx-32">
-          <a
-            href={sitePath(section.image.src)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block overflow-hidden rounded-2xl border border-line-strong"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={sitePath(section.image.src)}
-              width={section.image.width}
-              height={section.image.height}
-              alt={section.image.alt}
-              loading="lazy"
-              className="h-auto w-full"
-            />
-            <span className="sr-only"> (opens the full-size image in a new tab)</span>
-          </a>
-          <figcaption className="mt-3 text-center text-xs leading-5 text-muted">
-            {section.image.caption} Select the image to see it full size.
-          </figcaption>
-        </figure>
-      ) : null}
       {section.table ? (
         <div
           className="mt-6 overflow-x-auto rounded-2xl border border-line"
@@ -81,6 +57,7 @@ export function BlogSection({ section }: { section: Section }) {
         </ul>
       ) : null}
       {section.closing ? <p className={text}>{section.closing}</p> : null}
+      {section.media ? <BlogMediaGrid media={section.media} /> : null}
     </section>
   );
 }

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BlogMediaGrid } from "@/components/blog/blog-figure";
 import { BlogSection } from "@/components/blog/blog-section";
-import { VirtualOfficeDemo } from "@/components/blog/virtual-office-demo";
 import { article, breadcrumbs, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { blogPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/dates";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: post.tags,
     publishedTime: post.published,
     tags: post.tags,
+    image: post.shareImage,
   });
 }
 
@@ -40,6 +41,22 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const path = `/blog/${post.slug}/`;
+  const media = [post.cover, ...post.sections.flatMap((section) => section.media ?? [])];
+  const videos = media.flatMap((item) =>
+    item.video
+      ? [
+          {
+            "@type": "VideoObject",
+            name: item.caption,
+            description: item.alt,
+            contentUrl: absoluteUrl(item.src),
+            thumbnailUrl: absoluteUrl(item.video.poster),
+            uploadDate: `${post.published}T00:00:00+04:00`,
+            duration: `PT${item.video.seconds}S`,
+          },
+        ]
+      : [],
+  );
 
   return (
     <>
@@ -52,7 +69,11 @@ export default async function BlogPostPage({ params }: Props) {
           published: post.published,
           section: "Blog",
           keywords: post.tags,
-          extra: { timeRequired: `PT${post.readingMinutes}M` },
+          extra: {
+            timeRequired: `PT${post.readingMinutes}M`,
+            image: media.filter((item) => !item.video).map((item) => absoluteUrl(item.src)),
+            ...(videos.length > 0 && { video: videos }),
+          },
         })}
       />
       <StructuredData
@@ -90,7 +111,7 @@ export default async function BlogPostPage({ params }: Props) {
               </p>
             ))}
           </div>
-          {post.demo === "virtual-office" ? <VirtualOfficeDemo /> : null}
+          <BlogMediaGrid media={[post.cover]} priority />
 
           {post.sections.map((section) => (
             <BlogSection key={section.heading} section={section} />

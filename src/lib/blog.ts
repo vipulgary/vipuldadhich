@@ -1,9 +1,20 @@
+/** Every picture and video is 1920x1080. */
+export type BlogMedia = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** Present on videos only. */
+  video?: { poster: string; seconds: number };
+  /** Two halves sit side by side on wide screens. */
+  half?: boolean;
+};
+
 export type BlogSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
   table?: { head: string[]; rows: string[][] };
-  image?: { src: string; width: number; height: number; alt: string; caption: string };
+  media?: BlogMedia[];
   closing?: string;
 };
 
@@ -19,142 +30,231 @@ export type BlogPost = {
   readingMinutes: number;
   tags: string[];
   intro: string[];
-  /** Interactive figure shown after the introduction. */
-  demo?: "virtual-office";
+  /** Shown after the introduction and on the blog index. */
+  cover: BlogMedia;
+  /** 1200x630 image for link previews. */
+  shareImage: { src: string; alt: string };
   sections: BlogSection[];
   sources: { label: string; url: string }[];
   related: { label: string; path: string }[];
 };
 
+const office = "/blog/virtual-office";
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "virtual-office-jira-microsoft-teams",
     title: "Building a Virtual Office Backed by Jira and Microsoft Teams",
-    subtitle: "How I turned a Jira board into a living 3D office, with no backend of its own",
+    subtitle: "We turned our project board into a living 3D office",
     metaTitle: "Building a Virtual Office with Jira & Teams",
     metaDescription:
-      "How I turned a Jira board into a living 3D office with Three.js, Jira and Microsoft Teams: polling instead of push, delegated access and no backend.",
+      "We turned our project board into a living 3D office. See every person, ticket and blocker from Jira, Outlook and Teams, with full HD videos and screens.",
     published: "2026-12-26",
-    readingMinutes: 5,
+    readingMinutes: 7,
     tags: ["Jira", "Microsoft Teams", "Three.js", "Software architecture", "Engineering leadership"],
+    cover: {
+      src: `${office}/office-floor.webp`,
+      alt: "The 3D office: four people at desks with their current tickets on panels in front of them, a leader's desk behind, milestones along the top and counts of blocked, in progress and in review work on the right.",
+      caption:
+        "The office floor, shown with a made-up grocery app. All companies, people and tickets in this article are invented.",
+    },
+    shareImage: { src: `${office}/share.jpg`, alt: "A 3D virtual office showing each person's current ticket" },
     intro: [
-      "In a physical office you can look up and see who is busy, who is stuck and which meeting is running late. A remote team loses that. The information still exists, but it is spread across a Jira board, a Teams calendar and a pull request list, and somebody has to go and ask.",
-      "So I turned our Jira board into a living 3D office. Every person has a desk, every desk shows a ticket, and the room changes when the work does. Jira supplies the work, and Outlook and Teams supply the meetings.",
-      "Here is a small version to try. Every name, ticket and date in it is made up.",
+      "Every team I have worked with has the same problem. The work is written down, but nobody can see it. It sits in tickets, calendars and chat messages. So we ask each other \"what's the status?\" all day long.",
+      "I wanted a screen on the wall that answers that question by itself. So we built one: a small 3D office where every person on the project has a desk, and the desk shows what they are working on right now.",
     ],
-    demo: "virtual-office",
     sections: [
       {
-        heading: "The full floor: the war room",
+        heading: "What you see on the screen",
         paragraphs: [
-          "The full office puts more on one screen. This is the war room theme, inspired by tactical shooters. Milestones run along the top, a yellow banner announces the latest handover, and each person sits behind the ticket they are working on.",
-        ],
-        image: {
-          src: "/blog/virtual-office-war-room.webp",
-          width: 2160,
-          height: 1233,
-          alt: "Virtual office in its war room theme: five people at desks in a desert camp, each with a sample ticket. Ben's desk is red because DEMO-14 is blocked. Milestones and a handover banner run along the top; status counts and a list of tickets needing help are on the right.",
-          caption:
-            "The war room theme, recreated for this article. All people, tickets, dates and counts are invented.",
-        },
-        closing:
-          "The panel on the right matters most. It counts work by stage and lists what needs a hand: tickets that are blocked, unassigned or waiting for review. Other views open the meeting room, pull requests, epics and test cases.",
-      },
-      {
-        heading: "Start with the questions, not the 3D",
-        paragraphs: [
-          "The 3D floor gets the attention, but it is only useful if it answers what a delivery lead asks every morning. Each of those questions has a fixed place in the room.",
-        ],
-        table: {
-          head: ["Question", "Where it shows", "Source"],
-          rows: [
-            ["Who is working on what?", "A ticket on each desk", "Jira assignee and status"],
-            ["Who is blocked, and for how long?", "A red desk with a timer", "Jira status history"],
-            ["What just changed?", "A ticker and a handover banner", "Recent Jira changes"],
-            ["Is anyone in a meeting?", "The meeting room", "Outlook and Teams"],
-            ["Will we make the date?", "Milestones and a countdown", "Jira epics and due dates"],
-          ],
-        },
-        closing:
-          "If something in the room does not answer a question, it is decoration. A little decoration is fine, and ours says Merry Christmas in December.",
-      },
-      {
-        heading: "One page, no backend",
-        paragraphs: [
-          "The whole office is a single web page with no server of its own. It runs as a Claude artifact and reads Jira, Confluence, Outlook, Teams and SharePoint through MCP connectors, using the sign-ins of whoever is viewing it. What it needs to keep goes into the artifact's built-in database, with access rules on each document.",
-          "There is no framework either: plain JavaScript, HTML and CSS in 20 small modules, about 1,400 dense lines.",
-        ],
-        table: {
-          head: ["Layer", "Technology"],
-          rows: [
-            ["App", "Plain JavaScript, HTML and CSS"],
-            ["3D", "Three.js 0.147 on WebGL, with OrbitControls and GLTFLoader"],
-            ["Animation", "Motion 12 for camera moves and transitions"],
-            ["Characters", "Built in code: low-poly, a 20-bone skeleton and a small pose engine"],
-            ["Textures and props", "Free CC0 models and scans from Poly Haven, about 1.5 MB"],
-            ["Screens inside the rooms", "Canvas 2D, drawn as textures"],
-            ["Sound", "Web Audio API: calm music generated live, with no audio files"],
-            ["Fonts", "Red Hat Display and Red Hat Text"],
-            ["Hosting", "Claude artifact, with libraries from the jsDelivr CDN"],
-            ["Build and test", "Small Python and Node scripts; Playwright with headless Chrome"],
-          ],
-        },
-      },
-      {
-        heading: "Jira holds the truth, the floor is a view",
-        paragraphs: [
-          "Jira stays the source of truth. The floor is a read model: it can be thrown away and rebuilt from Jira at any time, so there is no second copy of the plan to keep up to date by hand.",
+          "Nobody fills in an extra report. The team keeps Jira up to date, and the office does the rest.",
         ],
         bullets: [
-          "Ask: the page queries Jira for changes with JQL every 1 to 5 minutes, and checks Teams every 45 seconds.",
-          "Combine: the answers become one picture of people, tickets and blockers.",
-          "Draw: the 3D office, the boards and the countdown are all drawn from that picture.",
+          "A desk for each person on the project. Their current ticket is on a panel in front of them.",
+          "Work that moves. When a ticket is finished in Jira, the office shows it. When work is handed over, one person walks to the other.",
+          "Blockers you can't miss. If someone is stuck, a red card appears above their desk. It says what they need, who can help and how long they have waited.",
+          "A clear limit on waiting. Up to one hour is fine. After that it is critical. After two hours it goes to the person who can sort it out.",
+          "One room for the leader. Eight live screens show blockers, late work, milestones, the team, reviews, tests, meetings and the latest changes.",
         ],
-        closing:
-          "Each team space runs on the same code with its own settings record. Adding a team is configuration, not another build.",
-      },
-      {
-        heading: "Polling, not push",
-        paragraphs: [
-          "Asking on a timer is the less glamorous choice. Webhooks would be quicker, but they need a server to receive them, and this office has none. Polling keeps it simple to run. The price is that the room can lag behind Jira by a minute or more.",
-          "That is acceptable for seeing who is stuck, as long as nobody mistakes it for instant. The header shows when Jira was last synced, so you know how far to trust what you see.",
-        ],
-      },
-      {
-        heading: "Your accounts, your view",
-        paragraphs: [
-          "Access is delegated. The office has no powerful service account of its own: each viewer sees only what their own accounts already allow.",
-          "It also asks for as little as it can. Outlook and Teams are read-only. The one thing it can write outside the page is a Jira comment, and only when you press Post. The page itself is locked.",
+        media: [
+          {
+            src: `${office}/office.mp4`,
+            alt: "Office theme video: a ticket is finished, a person becomes blocked and gets help, then the leader's wall and the milestones",
+            caption: "The office theme in motion.",
+            video: { poster: `${office}/office-cover.jpg`, seconds: 24 },
+          },
         ],
       },
       {
-        heading: "How it was made",
+        heading: "The floor: who is working on what",
         paragraphs: [
-          "I directed the product and its rules. The office is tested with Playwright in headless Chrome against saved Jira data, so a change can be checked without waiting for real tickets to move.",
-          "A 3D room also has to cope with ordinary laptops, so picture quality drops automatically on slower machines.",
+          "Why it matters to me: I can understand the project before I speak to anyone. A developer, a tester and a director can look at the same screen and agree on where things stand.",
+          "It also makes meetings shorter. Nobody needs to read out a status that everybody can already see, so the time can go to the problems.",
+        ],
+        media: [
+          {
+            src: `${office}/war-room-floor.webp`,
+            alt: "War room floor: a desert camp with four desks, a mission map, a countdown and each person's current ticket",
+            caption: "The same floor in the war room theme, for a made-up online store.",
+          },
         ],
       },
       {
-        heading: "What I would tell you before you start",
+        heading: "Blocked: the clock I watch most",
         paragraphs: [
-          "Get the picture right before you make it 3D. If a plain table of people, tickets and blockers does not help your team, a room will not either.",
+          "Why it matters to me: most delays are not slow work. They are work that is waiting for somebody, and sometimes that somebody is me.",
+          "When the waiting is on the wall with a clock next to it, it is hard to ignore. The card names the person who can help, so the next step is clear.",
         ],
+        media: [
+          {
+            src: `${office}/office-blocked.webp`,
+            alt: "Office floor with a blocked person: the desk panel is red and reads Blocked, and a red card above it names who can help and how long the ticket has waited",
+            caption: "A blocked desk turns red, and the card above it says who is needed.",
+          },
+        ],
+      },
+      {
+        heading: "The leader's wall: everything in one room",
+        paragraphs: [
+          "Why it matters to me: this is the view I would open first in the morning. Eight screens answer the questions a CTO usually has to chase: what is blocked, what is late, what is waiting for review, whether the checks passed and what changed.",
+          "The list on the right is the important one. It shows what is waiting on me.",
+        ],
+        media: [
+          {
+            src: `${office}/war-room-leader-wall.webp`,
+            alt: "Leader's wall with eight screens: blocked, late and due today, milestones, team, in review, checks, meetings and latest changes, with a list of tickets waiting on the leader",
+            caption: "The leader's wall, with eight live screens.",
+          },
+        ],
+      },
+      {
+        heading: "Milestones: will we make the date?",
+        paragraphs: [
+          "Why it matters to me: a deadline should not be a surprise. Each milestone shows its date, its tickets and how much is done, and a live countdown shows how much is left.",
+          "If one milestone is falling behind, I can see it while there is still time to move people or cut scope.",
+        ],
+        media: [
+          {
+            src: `${office}/office-milestones.webp`,
+            alt: "Milestones view: a card for each milestone with its date, progress bar and tickets",
+            caption: "Every milestone, with its date and progress.",
+          },
+        ],
+      },
+      {
+        heading: "Who needs help, never who is slow",
+        paragraphs: [
+          "There is one rule I care about. This screen asks \"who needs help?\", never \"who is slow?\". If people feel watched, they stop being honest with the board, and then the screen is worthless.",
+        ],
+      },
+      {
+        heading: "War room: the last mile as a mission",
+        paragraphs: [
+          "Deadlines are stressful, so we added themes. The data stays the same. Only the mood changes. War room turns the project into a mission, with a score, a map and a clock.",
+        ],
+        media: [
+          {
+            src: `${office}/war-room.mp4`,
+            alt: "War room theme video: an online store team prepares its biggest sale, clears a blocker and checks its milestones",
+            caption: "The war room theme, shown with a made-up online store getting ready for its biggest sale.",
+            video: { poster: `${office}/war-room-cover.jpg`, seconds: 24 },
+          },
+          {
+            src: `${office}/war-room-blocked.webp`,
+            alt: "War room floor with a blocked person, a red card above the desk and the countdown at the top",
+            caption: "A blocker in the war room.",
+            half: true,
+          },
+          {
+            src: `${office}/war-room-milestones.webp`,
+            alt: "War room milestones: six cards from stock ready to go live, each with its tickets",
+            caption: "The sale, milestone by milestone.",
+            half: true,
+          },
+        ],
+      },
+      {
+        heading: "Year-end push: finish together",
+        paragraphs: [
+          "Year-end push has a finish line, city lights and fireworks for the last days of December. There is also calm music, created live in the browser, because a tense week does not need more noise.",
+        ],
+        media: [
+          {
+            src: `${office}/year-end.mp4`,
+            alt: "Year-end push theme video: a hotel team works towards opening on 31 December under city lights",
+            caption: "The year-end theme, shown with a made-up hotel opening on 31 December.",
+            video: { poster: `${office}/year-end-cover.jpg`, seconds: 24 },
+          },
+          {
+            src: `${office}/year-end-floor.webp`,
+            alt: "Year-end floor at night with balloons, a finish line, a countdown and each person's ticket",
+            caption: "The finish line is part of the room.",
+          },
+          {
+            src: `${office}/year-end-leader-wall.webp`,
+            alt: "Year-end leader's wall with eight screens, including inspections passed",
+            caption: "The leader's wall for the hotel opening.",
+            half: true,
+          },
+          {
+            src: `${office}/year-end-milestones.webp`,
+            alt: "Year-end milestones: guest rooms, safety checks, restaurant, hiring and training, bookings and opening night",
+            caption: "Six milestones to opening night.",
+            half: true,
+          },
+        ],
+      },
+      {
+        heading: "How it is built",
+        paragraphs: [
+          "It is one web page with no backend of its own. It asks Jira for changes every 1 to 5 minutes and checks Teams every 45 seconds, so the room can be a minute or more behind. The header shows when Jira was last synced.",
+        ],
+        table: {
+          head: ["Part", "Technology"],
+          rows: [
+            ["3D office", "Three.js, running on WebGL"],
+            ["Movement", "The Motion animation library"],
+            ["Characters", "Made entirely in code, with a simple skeleton and a set of poses"],
+            ["Sound", "The browser's Web Audio API, with no audio files"],
+            ["Data", "Jira, Outlook and Teams, read through each viewer's own sign-in"],
+            ["Code", "Plain JavaScript, HTML and CSS, with no framework"],
+            ["Models and textures", "Free CC0 assets from Poly Haven"],
+          ],
+        },
         bullets: [
-          "Fix your Jira workflow first. The office shows whatever is there, including tickets nobody has moved in weeks.",
-          "Make blocked the loudest thing in the room.",
-          "Show the work, not the worker. Once a floor like this feels like surveillance, people start working for the screen.",
-          "Think about who can see the wall. A screen in reception should not display customer names.",
-          "Offer a calm mode. Sound and motion are fun for a day and tiring after that.",
+          "Jira stays the source of truth. The office is only a view of it, what architects call a projection. If the page disappeared tomorrow, no information would be lost.",
+          "People see only what they are allowed to see. Each viewer uses their own access. There is no shared master account behind the screen.",
+          "Settings, not copies. A new project gets its own settings and uses the same code, so one fix helps every team.",
         ],
-        closing:
-          "The point is not a prettier dashboard. It is being able to look up, see that a colleague is stuck, and go and help.",
+        closing: "I set the direction, the rules and the design.",
+      },
+      {
+        heading: "It is not only for software teams",
+        paragraphs: ["A \"ticket\" can be anything that has an owner and a date."],
+        table: {
+          head: ["Business", "A ticket is", "Blocked means"],
+          rows: [
+            ["Construction", "A task on site", "Waiting for a permit or material"],
+            ["Hotels and events", "A room or a setup job", "Not ready for guests"],
+            ["Online shops", "A campaign or stock task", "Out of stock"],
+            ["Customer support", "A customer case", "Waiting too long for a reply"],
+            ["Factories", "A production order", "The machine has stopped"],
+            ["Recruitment", "A candidate", "Waiting for feedback"],
+          ],
+        },
+      },
+      {
+        heading: "What I learned",
+        paragraphs: [
+          "The 3D office gets people to look. The timer next to a blocked ticket gets them to act.",
+          "If you want to try the idea without any 3D, start there. Put your blocked work on a wall, write down who can unblock it, and add a clock. Then compare how long work waits before and after. That one number will tell you if it is working.",
+        ],
       },
     ],
     sources: [
       { label: "Three.js", url: "https://threejs.org/" },
       { label: "Motion", url: "https://motion.dev/" },
       { label: "Poly Haven (CC0 assets)", url: "https://polyhaven.com/license" },
-      { label: "Model Context Protocol", url: "https://modelcontextprotocol.io/" },
     ],
     related: [
       { label: "Kafka event streaming for low-latency pipelines", path: "/case-studies/kafka-low-latency-throughput/" },
