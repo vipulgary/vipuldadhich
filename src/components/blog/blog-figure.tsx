@@ -1,3 +1,4 @@
+import { BlogVideo } from "@/components/blog/blog-video";
 import type { BlogMedia } from "@/lib/blog";
 import { sitePath } from "@/lib/seo";
 
@@ -5,18 +6,12 @@ export function BlogFigure({ media, priority = false }: { media: BlogMedia; prio
   return (
     <figure className={media.half ? "" : "md:col-span-2"}>
       {media.video ? (
-        <video
-          controls
-          playsInline
-          preload="metadata"
+        <BlogVideo
+          src={sitePath(media.src)}
           poster={sitePath(media.video.poster)}
-          width={1920}
-          height={1080}
-          aria-label={media.alt}
-          className="h-auto w-full rounded-2xl border border-line-strong bg-black"
-        >
-          <source src={sitePath(media.src)} type="video/mp4" />
-        </video>
+          alt={media.alt}
+          seconds={media.video.seconds}
+        />
       ) : (
         <a
           href={sitePath(media.src)}
@@ -45,7 +40,7 @@ export function BlogFigure({ media, priority = false }: { media: BlogMedia; prio
 
 export function BlogMediaGrid({ media, priority }: { media: BlogMedia[]; priority?: boolean }) {
   return (
-    <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-6 lg:-mx-32 xl:-mx-56">
+    <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-6">
       {media.map((item) => (
         <BlogFigure key={item.src} media={item} priority={priority} />
       ))}

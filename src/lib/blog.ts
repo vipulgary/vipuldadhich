@@ -30,8 +30,10 @@ export type BlogPost = {
   readingMinutes: number;
   tags: string[];
   intro: string[];
-  /** Shown after the introduction and on the blog index. */
+  /** Shown on the blog index card. */
   cover: BlogMedia;
+  /** Shown immediately after the introduction on the post page. */
+  leadMedia?: BlogMedia;
   /** 1200x630 image for link previews. */
   shareImage: { src: string; alt: string };
   sections: BlogSection[];
@@ -58,6 +60,13 @@ export const blogPosts: BlogPost[] = [
       caption:
         "The office floor, shown with a made-up grocery app. All companies, people and tickets in this article are invented.",
     },
+    leadMedia: {
+      src: `${office}/office.mp4`,
+      alt: "Office theme video: a ticket is finished, a person becomes blocked and gets help, then the leader's wall and the milestones",
+      caption:
+        "The office theme in motion, shown with a made-up grocery app. All companies, people and tickets in these videos are invented.",
+      video: { poster: `${office}/office-cover.jpg`, seconds: 24 },
+    },
     shareImage: { src: `${office}/share.jpg`, alt: "A 3D virtual office showing each person's current ticket" },
     intro: [
       "Every team I have worked with has the same problem. The work is written down, but nobody can see it. It sits in tickets, calendars and chat messages. So we ask each other \"what's the status?\" all day long.",
@@ -76,14 +85,6 @@ export const blogPosts: BlogPost[] = [
           "A clear limit on waiting. Up to one hour is fine. After that it is critical. After two hours it goes to the person who can sort it out.",
           "One room for the leader. Eight live screens show blockers, late work, milestones, the team, reviews, tests, meetings and the latest changes.",
         ],
-        media: [
-          {
-            src: `${office}/office.mp4`,
-            alt: "Office theme video: a ticket is finished, a person becomes blocked and gets help, then the leader's wall and the milestones",
-            caption: "The office theme in motion.",
-            video: { poster: `${office}/office-cover.jpg`, seconds: 24 },
-          },
-        ],
       },
       {
         heading: "The floor: who is working on what",
@@ -92,6 +93,11 @@ export const blogPosts: BlogPost[] = [
           "It also makes meetings shorter. Nobody needs to read out a status that everybody can already see, so the time can go to the problems.",
         ],
         media: [
+          {
+            src: `${office}/office-floor.webp`,
+            alt: "The 3D office: four people at desks with their current tickets on panels in front of them, a leader's desk behind, milestones along the top and counts of blocked, in progress and in review work on the right.",
+            caption: "The office floor, shown with a made-up grocery app.",
+          },
           {
             src: `${office}/war-room-floor.webp`,
             alt: "War room floor: a desert camp with four desks, a mission map, a countdown and each person's current ticket",

@@ -41,7 +41,12 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const path = `/blog/${post.slug}/`;
-  const media = [post.cover, ...post.sections.flatMap((section) => section.media ?? [])];
+  const lead = post.leadMedia ?? post.cover;
+  const media = [
+    ...(post.leadMedia ? [post.leadMedia] : []),
+    post.cover,
+    ...post.sections.flatMap((section) => section.media ?? []),
+  ].filter((item, index, list) => list.findIndex((other) => other.src === item.src) === index);
   const videos = media.flatMap((item) =>
     item.video
       ? [
@@ -111,7 +116,7 @@ export default async function BlogPostPage({ params }: Props) {
               </p>
             ))}
           </div>
-          <BlogMediaGrid media={[post.cover]} priority />
+          <BlogMediaGrid media={[lead]} priority />
 
           {post.sections.map((section) => (
             <BlogSection key={section.heading} section={section} />
