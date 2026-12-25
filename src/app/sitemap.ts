@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog";
 import { caseStudies } from "@/lib/case-studies";
 import { communityProject, lastVerified as communityVerified } from "@/lib/community";
 import { site } from "@/lib/content";
@@ -39,11 +40,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: absoluteUrl("/blog/"),
+      lastModified: newestFirst(blogPosts)[0].published,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: absoluteUrl("/community/"),
       lastModified: latest(communityVerified, communityProject.updated),
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...newestFirst(blogPosts).map((post) => ({
+      url: absoluteUrl(`/blog/${post.slug}/`),
+      lastModified: post.published,
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
+    })),
     ...newestFirst(whitepapers).map((paper) => ({
       url: absoluteUrl(`/whitepapers/${paper.slug}/`),
       lastModified: paper.published,

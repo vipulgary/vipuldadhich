@@ -16,7 +16,7 @@ export const websiteId = `${absoluteUrl("/")}#website`;
 const author = { "@type": "Person", "@id": personId, name: site.name, url: absoluteUrl("/") };
 
 export function article(input: {
-  type: "Article" | "TechArticle";
+  type: "Article" | "TechArticle" | "BlogPosting";
   headline: string;
   description: string;
   path: string;

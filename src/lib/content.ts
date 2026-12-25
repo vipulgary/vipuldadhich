@@ -633,6 +633,7 @@ export const nav = [
   { href: "/case-studies/", label: "Case Studies" },
   { href: "/projects/", label: "Projects" },
   { href: "/whitepapers/", label: "Whitepapers" },
+  { href: "/blog/", label: "Blog" },
   { href: "/community/", label: "Community" },
   { href: "/#stack", label: "Stack" },
   { href: "/#contact", label: "Contact" },

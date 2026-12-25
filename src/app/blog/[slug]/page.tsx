@@ -1,0 +1,139 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BlogSection } from "@/components/blog/blog-section";
+import { VirtualOfficeDemo } from "@/components/blog/virtual-office-demo";
+import { article, breadcrumbs, StructuredData } from "@/components/json-ld";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { blogPosts } from "@/lib/blog";
+import { formatDate } from "@/lib/dates";
+import { pageMetadata } from "@/lib/seo";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = blogPosts.find((item) => item.slug === slug);
+  if (!post) return { title: "Blog" };
+
+  return pageMetadata({
+    kind: "article",
+    title: post.metaTitle,
+    description: post.metaDescription,
+    path: `/blog/${post.slug}/`,
+    keywords: post.tags,
+    publishedTime: post.published,
+    tags: post.tags,
+  });
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = blogPosts.find((item) => item.slug === slug);
+  if (!post) notFound();
+
+  const path = `/blog/${post.slug}/`;
+
+  return (
+    <>
+      <StructuredData
+        data={article({
+          type: "BlogPosting",
+          headline: post.title,
+          description: post.metaDescription,
+          path,
+          published: post.published,
+          section: "Blog",
+          keywords: post.tags,
+          extra: { timeRequired: `PT${post.readingMinutes}M` },
+        })}
+      />
+      <StructuredData
+        data={breadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog/" },
+          { name: post.title, path },
+        ])}
+      />
+      <SiteHeader />
+      <main id="main" className="border-b border-line">
+        <article className="mx-auto max-w-3xl px-5 py-14 sm:px-8 lg:py-20">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            <Link href="/" className="hover:text-ink">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <Link href="/blog/" className="text-cyan hover:underline">
+              Blog
+            </Link>
+          </nav>
+          <h1 className="mt-8 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+            {post.title}
+          </h1>
+          <p className="mt-4 text-xl leading-8 text-ink-soft">{post.subtitle}</p>
+          <p className="mt-5 text-sm text-muted">
+            By Vipul Dadhich · <time dateTime={post.published}>{formatDate(post.published)}</time> ·{" "}
+            {post.readingMinutes} min read
+          </p>
+
+          <div className="mt-8">
+            {post.intro.map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-base leading-8 text-ink-soft">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          {post.demo === "virtual-office" ? <VirtualOfficeDemo /> : null}
+
+          {post.sections.map((section) => (
+            <BlogSection key={section.heading} section={section} />
+          ))}
+
+          <section className="mt-14 border-t border-line pt-8">
+            <h2 className="font-serif text-2xl text-ink">Tools and links</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {post.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-cyan hover:underline"
+                  >
+                    {source.label}
+                    <span aria-hidden="true"> ↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <h2 className="mt-10 font-serif text-2xl text-ink">Related reading</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {post.related.map((item) => (
+                <li key={item.path}>
+                  <Link href={item.path} className="text-cyan hover:underline">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/#contact"
+              className="mt-10 inline-flex h-11 items-center justify-center rounded-full bg-ink px-5 text-sm font-medium text-bg"
+            >
+              Discuss this topic with Vipul
+            </Link>
+          </section>
+        </article>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

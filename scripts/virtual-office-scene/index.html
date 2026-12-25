@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Source of public/blog/virtual-office-war-room.webp (1440x822 viewport at 1.5x). All people, tickets and dates are invented. -->
+<html lang="en"><head><meta charset="utf-8"><title>Virtual office scene</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:822px;overflow:hidden;background:#15130f;color:#f6f1e6;font:500 13px/1.35 Figtree,Inter,"Helvetica Neue",Arial,sans-serif}
+.row{display:flex;align-items:center}.m{color:#aaa292;font-weight:400}.o{color:#ffb03b}
+header{height:62px;padding:0 20px;gap:15px;background:#191611;white-space:nowrap}
+.brand{font-size:21px;font-weight:800;line-height:1.05;color:#ffb03b}.brand small{display:block;font-size:11px;color:#ff6a5c;margin-top:4px}
+.sel{border:1.5px solid #ffb03b;border-radius:8px;padding:8px 13px;font-weight:700;background:#26221a}
+.bar{width:110px;height:8px;border-radius:9px;background:#5a5243;overflow:hidden}.bar i{display:block;height:100%;width:25%;background:#7fd18b}
+.ic{width:30px;height:30px;border-radius:8px;background:#2c271e;display:grid;place-items:center}
+.dot{display:inline-block;width:8px;height:8px;border-radius:9px;margin-right:8px;background:#58b77b}
+.miles{height:84px;background:#211d16;border-top:1px solid #383226;border-bottom:4px solid #4c4637}
+.miles>div{flex:1;height:100%;padding:12px 18px;border-left:1px solid #383226;position:relative}.miles>div:first-child{flex:.62;border:0}
+.miles b{font-size:18px;display:block}.miles em{position:absolute;right:14px;top:10px;font-style:normal;font-size:11px;font-weight:700;border-radius:9px;padding:2px 9px;background:#4b4536}.miles em.d{background:#ffb03b;color:#201a10}
+.hand{height:36px;background:#f8c945;color:#1d180e;padding:0 20px;gap:16px;font-size:18px;font-weight:800}.hand span{font-size:13px;font-weight:500}
+main{display:flex;height:640px}#stage{position:relative;width:1200px;height:640px;overflow:hidden}canvas{display:block}
+aside{width:240px;padding:12px 16px;background:#1b1812}aside h3{font-size:16px}aside .r{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #322c21}aside .r b{font-size:19px}
+aside .sq{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:10px}
+.three{display:flex;gap:7px;margin:8px 0 12px}.three div{flex:1;border:1px solid #4a4334;border-radius:4px;text-align:center;padding:6px 2px;font-size:11px}.three b{display:block;font-size:20px}
+.need{border-left:3px solid #e98d59;background:#25211a;padding:5px 9px;margin-top:6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.need.x{border-color:#ff5348}
+.p{position:absolute;background:#211d16ee;border-radius:7px}
+.tabs{left:16px;top:14px;padding:5px;gap:2px}.tabs span{padding:8px 12px;border-radius:5px;font-weight:700}.tabs .on{background:#ffb03b;color:#1d180e}
+.stat{left:430px;top:65px;border-radius:4px}.stat div{padding:6px 24px;text-align:center;border-left:1px solid #494231;border-bottom:3px solid #ffb03b;font-size:12px}.stat b{display:block;font-size:24px;line-height:1.1}
+.tag{position:absolute;transform:translate(-50%,-100%);background:#211d16ee;border-radius:5px;padding:6px 10px;white-space:nowrap;font-size:12px}.tag b{font-size:14px}.tag i{font-style:normal;font-size:10.500px;font-weight:700;border-radius:8px;padding:1px 7px;margin-left:5px;background:#6c6656}
+.tag i.due{background:none;border:1px solid #7fd18b;color:#9be3a6}.tag i.go{background:#3f7de0}.tag i.rev{background:#f1c445;color:#201a10}.tag i.bl{background:#e8463d}
+.foot{left:16px;right:16px;bottom:12px;padding:10px 14px;gap:12px}.foot>div{flex:1;display:flex;gap:8px;font-size:12px;white-space:nowrap}.foot u{text-decoration:none;border:1.5px solid #cfc7b5;width:21px;height:21px;display:grid;place-items:center;font-weight:800;font-size:12px;border-radius:3px}
+.log{right:14px;padding:5px 10px;font-size:12px}
+</style></head><body>
+<header class="row"><div class="brand">Demo Shop<small>Happy holidays</small></div><div class="sel">Space: Demo Shop&nbsp; ▾</div><b style="font-size:19px">Demo Shop v1 (sample data)</b><div class="bar"><i></i></div><span class="m">6 of 24 done · 9 in flight · 9 to do</span><span class="m" style="margin-left:auto"><span class="dot"></span>Jira synced 10:23</span><b style="font-size:25px">10:24</b><span class="ic" style="background:#ffb03b;color:#201a10">♪</span><span class="ic">⚙</span><b>Maya [CTO]</b></header>
+<div class="miles row"><div><b>Sprint 1</b><span class="m">Day 3 of 10 · ends 20 Jan</span></div>
+<div><span class="m">Basket and Checkout</span><em class="d">due today</em><b>Wed 13 Jan</b><span class="m">4 of 5 done</span></div><div><span class="m">Delivery Rates</span><em>tomorrow</em><b>Thu 14 Jan</b><span class="m">2 of 5 done</span></div><div><span class="m">Gift Cards</span><em>in 5 days</em><b>Mon 18 Jan</b><span class="m">0 of 4 done</span></div><div><span class="m">Order Emails</span><em>in 6 days</em><b>Tue 19 Jan</b><span class="m">0 of 3 done</span></div></div>
+<div class="hand row">DEMO-15 handed over · Leo → Tara <span>Frontend · Delivery options page · 10:12</span></div>
+<main><div id="stage">
+<div class="p tabs row"><span class="on">Floor</span><span>Meeting room</span><span>CTO room</span><span>Blocked</span><span>Pull requests</span><span>Epics</span><span>Test cases</span><span class="on">Auto</span></div>
+<div class="p tabs row" style="left:705px"><span style="border:1.5px solid #ffb03b">War room&nbsp; ▾</span><span class="o">Calm sound</span></div>
+<div class="p tabs row" style="left:auto;right:14px"><span>Tour</span><span>From above</span><span>Reset</span></div>
+<div class="p stat row"><div><b style="color:#69c5ea">6</b>delivered</div><div>Time left<b>7d 07:35:12</b></div><div><b style="color:#ff9c62">18</b>to deliver</div></div>
+<div class="p log" style="top:66px"><b>Leo <span class="o">DEMO-15</span></b> to Tara <span class="m">10:12</span></div><div class="p log" style="top:98px"><b>Nora <span class="o">DEMO-17</span></b> to Ben <span class="m">09:46</span></div>
+<div class="p foot row"><div><u>A</u><p><b>Basket and Checkout</b><br><span class="m">13 Jan</span></p></div><div><u>B</u><p><b>Delivery Rates</b><br><span class="m">14 Jan</span></p></div><div><u>C</u><p><b>Gift Cards</b><br><span class="m">18 Jan</span></p></div><div><u>D</u><p><b>Order Emails</b><br><span class="m">19 Jan</span></p></div><div><u>E</u><p><b>Returns Page</b><br><span class="m">19 Jan</span></p></div><div><u>F</u><p><b>Search Filters</b><br><span class="m">20 Jan</span></p></div><div><u>G</u><p><b>Launch Checks</b><br><span class="m">20 Jan</span></p></div><div style="justify-content:flex-end;text-align:right"><p><b style="font-size:20px">18</b><br><span class="m">to deliver by 20 Jan</span></p></div></div>
+</div><aside><h3>Flow right now</h3><p class="m" style="font-size:12px">Each desk shows its current ticket.</p>
+<div class="r"><span><i class="sq" style="background:#ff5348"></i>Blocked</span><b>1</b></div><div class="r"><span><i class="sq" style="background:#4a8cf5"></i>In progress</span><b>5</b></div><div class="r"><span><i class="sq" style="background:#f1c445"></i>In review</span><b>3</b></div><div class="r"><span><i class="sq" style="background:#a39b87"></i>To do</span><b>9</b></div>
+<h3 style="margin-top:12px">Today</h3><div class="three"><div><b>2</b>done</div><div><b>2</b>handovers</div><div><b>7</b>moves</div></div>
+<h3>Needs a hand</h3><p class="m" style="font-size:12px">Blocked, unassigned or waiting in review.</p>
+<div class="need x"><b>DEMO-14 · Blocked 2h 10m</b><br><span class="m">Ben · Waiting for email template</span></div><div class="need"><b>DEMO-11 · Due today</b><br><span class="m">Nora · Basket page review</span></div><div class="need"><b>DEMO-10 · In review</b><br><span class="m">Maya · Agree the launch plan</span></div><div class="need"><b>DEMO-19 · No owner named</b><br><span class="m">Returns page wording</span></div></aside></main>
+<script type="module">
+import * as T from "three";
+const W=1200,H=640,stage=document.getElementById("stage");
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(devicePixelRatio);R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;stage.prepend(R.domElement);
+const S=new T.Scene();S.background=new T.Color("#ecd6a8");S.fog=new T.Fog("#ecd0a0",24,62);
+const cam=new T.PerspectiveCamera(37,W/H,.1,100);cam.position.set(0,4.5,14);cam.lookAt(0,1.950,0);
+S.add(new T.HemisphereLight("#fff3d8","#a77b49",1.7));
+const sun=new T.DirectionalLight("#ffe0a8",3.2);sun.position.set(-9,14,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:14,bottom:-10});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;S.add(sun);
+const mat=(c,x={})=>new T.MeshStandardMaterial({color:c,roughness:.85,...x});
+const put=(g,m,x,y,z,p=S)=>{const o=new T.Mesh(g,typeof m==="string"?mat(m):m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(w,h,d,c,x,y,z,p)=>put(new T.BoxGeometry(w,h,d),c,x,y,z,p);
+const cyl=(a,b,h,c,x,y,z,p)=>put(new T.CylinderGeometry(a,b,h,24),c,x,y,z,p);
+const ball=(r,c,x,y,z,p)=>put(new T.SphereGeometry(r,28,20),c,x,y,z,p);
+const tex=(w,h,draw)=>{const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return new T.MeshBasicMaterial({map:t,toneMapped:false,transparent:true})};
+const panel=(w,h,m,x,y,z,p=S)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);p.add(o);return o};
+const font=(s,b=800)=>`${b} ${s}px Figtree,Inter,Arial,sans-serif`;
+const ground=put(new T.PlaneGeometry(120,90),"#d9b57c",0,0,0);ground.rotation.x=-Math.PI/2;
+for(let i=0;i<9;i++){const p=put(new T.CircleGeometry(1.1+i%3*.6,24),"#cda66c",-10+i*2.6,.01,2.5-(i*37%5));p.rotation.x=-Math.PI/2;p.scale.y=.4}
+box(30,4.2,.6,"#dbb981",0,2.1,-5.5);box(30.3,.22,.8,"#c39b63",0,4.3,-5.5);
+[[-14,6,5],[-9,7.6,4.5],[-4,6.3,4],[1.500,7.8,5],[7,6.6,4.500],[12.500,8,5.500]].forEach(([x,h,w],i)=>{box(w,h,4,["#e3c48f","#d5b27a","#e8cc9b"][i%3],x,h/2,-13);box(w+.2,.2,4.2,"#bf9861",x,h,-13);for(let j=0;j<3;j++)box(.55,.85,.1,"#6f5637",x-w/3+j*w/3,h-1.25,-10.97)});
+cyl(.8,.9,1.600,"#c98f55",-9.500,8.1,-14);ball(1.5,"#e0b878",7,6.7,-14);
+box(1.55,3,.15,"#396d6b",-5,1.5,-5.12);box(1.8,.18,.25,"#6d5131",-5,3.08,-5.1);ball(.07,"#d9b451",-4.500,1.5,-4.98);
+panel(1.7,.38,tex(340,76,(g,w,h)=>{g.fillStyle="#26211a";g.fillRect(0,0,w,h);g.fillStyle="#ffb03b";g.font=font(34);g.textAlign="center";g.fillText("Meeting room",w/2,50)}),-5.2,3.62,-5.1);
+box(5,2.65,.15,"#332d22",-1.1,3.15,-5.1);
+panel(4.8,2.45,tex(960,490,(g,w,h)=>{g.fillStyle="#1d1a15";g.fillRect(0,0,w,h);g.fillStyle="#fff6e3";g.font=font(46);g.fillText("Demo Shop v1 (sample data)",36,68);g.font=font(24,500);g.fillStyle="#b9b09c";g.fillText("6 of 24 done · 9 in flight · 9 to do",36,110);[["Blocked",1,"#ff5348"],["In progress",5,"#4a8cf5"],["In review",3,"#f1c445"],["To do",9,"#a39b87"]].forEach(([n,v,c],i)=>{const y=180+i*76;g.fillStyle="#e4dccb";g.font=font(28,600);g.fillText(n,36,y);g.fillStyle=c;g.fillRect(230,y-25,v*66,30);g.fillStyle="#fff";g.fillText(v,246+v*66,y)})}),-1.1,3.15,-5.01);
+const stencil=(x,l,t)=>panel(1.7,1.9,tex(340,380,(g)=>{g.strokeStyle=g.fillStyle="#b4552e";g.globalAlpha=.75;g.lineWidth=14;g.beginPath();g.arc(170,150,112,0,7);g.stroke();g.textAlign="center";g.font=font(140);g.fillText(l,170,200);g.font=font(34);g.fillText(t,170,325)}),x,2.35,-5.18);stencil(-7.4,"A","BASKET");stencil(2.75,"B","DELIVERY");
+const awning=(x,y,z,w)=>{const n=Math.round(w/.42);for(let i=0;i<n;i++){const o=box(w/n,.07,1.5,i%2?"#f3ead6":"#55a3a5",x-w/2+(i+.5)*w/n,y,z);o.rotation.x=.38}};awning(-5.2,4.250,-4.550,3.400);
+box(5.4,.45,3.6,"#a77c49",6.9,.22,-3);box(5.2,3.2,.15,"#332d22",6.9,2.5,-4.75);awning(6.9,4.6,-4.0,5.8);[4.2,9.6].forEach(x=>cyl(.07,.07,4.3,"#33716f",x,2.15,-3.4));
+panel(5,3,tex(1000,600,(g,w,h)=>{g.fillStyle="#1d1a15";g.fillRect(0,0,w,h);[["Blocked",1,"#ff5348"],["In review",3,"#f1c445"],["In progress",5,"#4a8cf5"],["To do",9,"#a39b87"],["Tests passed",12,"#58b77b"],["Done",6,"#69c5ea"]].forEach(([n,v,c],i)=>{const x=22+i%3*324,y=22+(i>2)*286;g.fillStyle="#2b261e";g.fillRect(x,y,308,268);g.fillStyle=c;g.fillRect(x,y,308,14);g.font=font(32,600);g.fillStyle="#e4dccb";g.fillText(n,x+20,y+62);g.font=font(120);g.fillStyle="#fff";g.fillText(v,x+20,y+190)})}),6.9,2.5,-4.66);
+for(let r=0;r<2;r++)for(let i=0;i<7-r;i++){const o=put(new T.CapsuleGeometry(.19,.4,6,14),r?"#cdb27c":"#bfa26c",4.500+i*.76+r*.38,.19+r*.33,-.85);o.rotation.z=Math.PI/2}
+[[-9.2,.6,-3.2,1.2],[-8.1,.5,-3.6,1],[-9.1,1.65,-3.3,.9]].forEach(([x,y,z,s])=>{box(s,s,s,"#94693a",x,y,z);[-.42,.42].forEach(k=>box(s*1.03,s*.1,s*1.03,"#6d4a26",x,y+k*s,z))});[-7.1,-6.55].forEach((x,i)=>{cyl(.36,.36,1.05,i?"#5d6b41":"#3f6a72",x,.53,-3.5+i*.6);cyl(.38,.38,.06,"#2f3a2a",x,.75,-3.5+i*.6)});
+const seg=(a,b,r,c,p)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),o=put(new T.CapsuleGeometry(r,d.length(),6,14),c,...A.clone().add(B).multiplyScalar(.5).toArray(),p);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o};
+function desk({x,y=0,z,id,task,color,skin,hair,look="helmet",beard,s=1}){
+ const g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(s);S.add(g);
+ box(2.55,.11,1.05,"#dda964",0,1.32,0,g);[-1.05,1.05].forEach(k=>{box(.14,1.25,.14,"#3c4431",k,.65,0,g);box(.2,.09,1,"#3c4431",k,.05,0,g)});
+ box(1.75,1.12,.06,"#20262b",0,.72,.54,g);
+ panel(1.65,1.02,tex(660,408,(c,w,h)=>{c.fillStyle="#122632";c.fillRect(0,0,w,h);c.fillStyle=color;c.fillRect(0,0,w,92);c.fillStyle="#10151a";c.font=font(56);c.fillText(id,24,66);c.fillStyle="#e8f1f4";c.font=font(38,600);c.fillText(task,24,150);c.strokeStyle="#294655";c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(24,200+i*52);c.lineTo(636,200+i*52);c.stroke()}c.strokeStyle=color;c.lineWidth=8;c.lineJoin="round";c.beginPath();[330,270,300,235,280,215,255,200].forEach((v,i)=>c[i?"lineTo":"moveTo"](30+i*85,v+(id.charCodeAt(6)*i*7%35)));c.stroke()}),0,.72,.575,g);
+ const mon=new T.Group();mon.position.set(.86,1.37,.03);mon.rotation.y=-.55;g.add(mon);box(.72,.48,.05,"#22272a",0,.42,0,mon);box(.07,.2,.07,"#22272a",0,.1,0,mon);box(.32,.03,.2,"#22272a",0,.02,0,mon);
+ box(.36,.26,.2,"#5a6440",-.95,1.51,.1,g);cyl(.012,.012,.5,"#22241c",-1.07,1.85,.1,g);cyl(.04,.04,.02,"#cfae58",-.88,1.53,.21,g).rotation.x=Math.PI/2;box(.5,.03,.18,"#34383a",0,1.39,.2,g);cyl(.065,.055,.15,"#e8e4d8",.46,1.45,.34,g);
+ const p=new T.Group();p.position.set(0,0,-.72);g.add(p);const shirt="#a08d5c",vest="#58603c";
+ const t=put(new T.CapsuleGeometry(.33,.5,8,20),shirt,0,1.55,0,p);t.scale.z=.72;box(.56,.62,.48,vest,0,1.55,.02,p);[-.16,.02,.18].forEach(k=>box(.13,.17,.07,"#474e30",k,1.5,.29,p));[-.18,.18].forEach(k=>box(.09,.25,.5,"#474e30",k,1.9,.02,p));
+ [-1,1].forEach(k=>{seg([k*.4,1.82,0],[k*.52,1.48,.28],.115,shirt,p);seg([k*.52,1.48,.28],[k*.18,1.47,.8],.09,skin,p);ball(.1,skin,k*.18,1.47,.86,p)});
+ cyl(.11,.12,.2,skin,0,2.08,0,p);const f=ball(.29,skin,0,2.36,0,p);f.scale.set(.93,1.08,.95);[-.27,.27].forEach(k=>ball(.06,skin,k,2.34,0,p));
+ [-.1,.1].forEach(k=>{ball(.032,"#241a13",k,2.38,.255,p);box(.1,.022,.03,hair,k,2.465,.262,p)});ball(.038,skin,0,2.32,.29,p);
+ const mouth=put(new T.TorusGeometry(.065,.011,8,16,Math.PI),"#7d3f30",0,2.245,.262,p);mouth.rotation.z=Math.PI;
+ if(beard){const b=put(new T.SphereGeometry(.285,24,16,0,7,Math.PI*.62,Math.PI*.38),hair,0,2.36,.02,p);b.scale.set(.98,1.13,1)}
+ if(look==="helmet"){const h=put(new T.SphereGeometry(.345,28,16,0,7,0,Math.PI/2),"#68703f",0,2.42,-.01,p);h.scale.y=.93;const r=put(new T.TorusGeometry(.338,.03,10,32),"#4c532f",0,2.43,-.01,p);r.rotation.x=Math.PI/2}
+ else{cyl(.33,.3,.14,"#8f3030",0,2.66,-.02,p);cyl(.38,.34,.09,"#a23a38",0,2.76,-.02,p);const v=cyl(.27,.27,.03,"#231c18",0,2.57,.17,p);v.scale.z=.7;ball(.04,"#f0c04a",0,2.67,.3,p)}
+ return g}
+const people=[
+ {n:"Nora",x:-6.05,z:1.35,id:"DEMO-11",task:"Basket page",color:"#f1c445",skin:"#c98f63",hair:"#2b1c14",t:'<i class="due">Due today</i><i class="rev">In review</i>',d:"3/6"},
+ {n:"Leo",x:-2.850,z:1.1,id:"DEMO-12",task:"Delivery rates",color:"#6fa5f7",skin:"#e3b189",hair:"#5b3a22",t:'<i class="go">In progress</i>',d:"1/5"},
+ {n:"Tara",x:.35,z:1.1,id:"DEMO-13",task:"Gift cards",color:"#6fa5f7",skin:"#a86f48",hair:"#1f1512",t:'<i class="go">In progress</i>',d:"2/5"},
+ {n:"Ben",x:3.600,z:1.35,id:"DEMO-14",task:"Order emails",color:"#ff6a5f",skin:"#dba67c",hair:"#3a2518",beard:true,t:'<i class="bl">Blocked 2h 10m</i>',d:"0/4"},
+ {n:"Maya",x:8.1,y:.45,z:-2.5,id:"DEMO-10",task:"Launch plan",color:"#f1c445",skin:"#bd8459",hair:"#201511",look:"cap",t:'<i class="rev">In review</i>',d:"0/4"}];
+people.forEach(desk);R.render(S,cam);
+people.forEach(p=>{const v=new T.Vector3(p.x,(p.y||0)+2.98,p.z-.72).project(cam),e=document.createElement("div");e.className="tag";e.innerHTML=`<b>${p.n}</b> <span class="dot" style="margin:0 0 0 4px"></span><br><b class="o" style="font-size:12px">${p.id}</b>${p.t}<br><span class="m">${p.d} delivered</span>`;e.style.left=(v.x+1)/2*W+"px";e.style.top=(1-v.y)/2*H+"px";stage.append(e)});
+document.body.dataset.ready="1";
+</script></body></html>

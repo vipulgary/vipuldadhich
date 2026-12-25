@@ -24,7 +24,7 @@ export const shareImage = {
   alt: "Vipul Dadhich — Serial Entrepreneur, C-Suite: CEO, CTO, CIO · Dubai",
 };
 
-export const feedTitle = `${site.name} — Whitepapers & Case Studies`;
+export const feedTitle = `${site.name} — Blog, Whitepapers & Case Studies`;
 
 export const feedAlternate = {
   "application/rss+xml": [{ url: sitePath("/feed.xml"), title: feedTitle }],

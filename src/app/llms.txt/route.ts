@@ -1,3 +1,4 @@
+import { blogPosts } from "@/lib/blog";
 import { caseStudies } from "@/lib/case-studies";
 import { communities, communityProject, lastVerified } from "@/lib/community";
 import { bio, metrics, proofPoints, roles, site, specialties } from "@/lib/content";
@@ -34,6 +35,11 @@ export function GET() {
     "",
     "## Experience",
     ...roles.map((role) => `- ${role.org} — ${role.title} (${role.period}): ${role.summary}`),
+    "",
+    "## Blog",
+    ...blogPosts.map(
+      (post) => `- [${post.title}](${absoluteUrl(`/blog/${post.slug}/`)}): ${post.metaDescription}`,
+    ),
     "",
     "## Whitepapers",
     ...whitepapers.map(

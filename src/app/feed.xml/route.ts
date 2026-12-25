@@ -1,3 +1,4 @@
+import { blogPosts } from "@/lib/blog";
 import { caseStudies } from "@/lib/case-studies";
 import { site } from "@/lib/content";
 import { newestFirst } from "@/lib/dates";
@@ -16,6 +17,13 @@ function escape(value: string) {
 
 export function GET() {
   const items = newestFirst([
+    ...blogPosts.map((post) => ({
+      title: post.title,
+      link: absoluteUrl(`/blog/${post.slug}/`),
+      description: post.metaDescription,
+      category: "Blog",
+      published: post.published,
+    })),
     ...whitepapers.map((paper) => ({
       title: `${paper.title}: ${paper.subtitle}`,
       link: absoluteUrl(`/whitepapers/${paper.slug}/`),

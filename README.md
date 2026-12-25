@@ -70,6 +70,10 @@ Point the custom domain `vipuldadhich.com` at the host after the first successfu
 - Leave `status` unset unless it is true (`following`, `member` or `host`); the badge renders only when it is set.
 - After re-checking every link, update `lastVerified` and `lastVerifiedLabel`. The hero, JSON-LD `dateModified`, the sitemap `lastmod` and `llms.txt` all read from them.
 
+## Blog
+
+Posts live in `src/lib/blog.ts`; `/blog/`, the sitemap, RSS feed and `llms.txt` are generated from it. Use invented names, tickets and projects in examples, never real ones.
+
 ## SEO
 
 Every page has its own title, description, canonical URL, Open Graph and Twitter cards, and JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `Article`/`TechArticle`, `CollectionPage` with `ItemList`). Page metadata is built by `pageMetadata()` in `src/lib/seo.ts`. `sitemap.xml`, `robots.txt`, an RSS feed at `feed.xml`, and `llms.txt` are generated from the content files. URLs resolve to the GitHub Pages address when `GITHUB_PAGES=true` and to `https://vipuldadhich.com` otherwise (`src/lib/seo.ts`).
