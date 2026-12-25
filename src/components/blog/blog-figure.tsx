@@ -8,7 +8,7 @@ export function BlogFigure({ media, priority = false }: { media: BlogMedia; prio
         <video
           controls
           playsInline
-          preload="none"
+          preload="metadata"
           poster={sitePath(media.video.poster)}
           width={1920}
           height={1080}
