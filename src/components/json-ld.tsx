@@ -73,7 +73,11 @@ export function JsonLd() {
         image: absoluteUrl("/opengraph-image.png"),
         jobTitle: site.headline,
         description: site.description,
-        worksFor: { "@type": "Organization", name: "ZentoEra Technology" },
+        mainEntityOfPage: absoluteUrl("/about/"),
+        worksFor: [
+          { "@type": "Organization", name: "ZentoEra Technology" },
+          { "@type": "Organization", name: "Prompts Company" },
+        ],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Dubai",

@@ -1,7 +1,6 @@
+import Link from "next/link";
 import { communityProject } from "@/lib/community";
-import { site } from "@/lib/content";
-
-const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Community project: ${communityProject.name}`)}`;
+import { contactPath } from "@/lib/contact";
 
 export function CommunityProject() {
   return (
@@ -45,12 +44,12 @@ export function CommunityProject() {
         })}
       </ol>
 
-      <a
-        href={mailto}
+      <Link
+        href={contactPath("community")}
         className="mt-6 inline-flex rounded-full border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90"
       >
-        Email Vipul to get involved
-      </a>
+        Message Vipul to get involved
+      </Link>
     </section>
   );
 }

@@ -58,9 +58,10 @@ export default function BlogPage() {
                   <Link href={`/blog/${post.slug}/`} tabIndex={-1} aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={sitePath(post.cover.src)}
-                      width={1920}
-                      height={1080}
+                      src={sitePath(post.cardImage)}
+                      width={1536}
+                      height={864}
+                      fetchPriority="high"
                       alt=""
                       className="h-auto w-full border-b border-line"
                     />

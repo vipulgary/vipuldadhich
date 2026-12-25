@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { blogPosts } from "@/lib/blog";
+import { blogMedia, blogPosts } from "@/lib/blog";
 import { caseStudies } from "@/lib/case-studies";
 import { communityProject, lastVerified as communityVerified } from "@/lib/community";
 import { site } from "@/lib/content";
@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: absoluteUrl("/"), lastModified: homeUpdated, changeFrequency: "monthly", priority: 1 },
+    { url: absoluteUrl("/about/"), lastModified: site.updated, changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/contact/"), lastModified: site.updated, changeFrequency: "yearly", priority: 0.6 },
     {
       url: absoluteUrl("/case-studies/"),
       lastModified: caseStudiesUpdated,
@@ -56,6 +58,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.published,
       changeFrequency: "yearly" as const,
       priority: 0.8,
+      images: blogMedia(post)
+        .filter((item) => !item.video)
+        .map((item) => absoluteUrl(item.src)),
+      videos: blogMedia(post).flatMap((item) =>
+        item.video
+          ? [
+              {
+                title: item.caption,
+                description: item.alt,
+                thumbnail_loc: absoluteUrl(item.video.poster),
+                content_loc: absoluteUrl(item.src),
+                duration: item.video.seconds,
+              },
+            ]
+          : [],
+      ),
     })),
     ...newestFirst(whitepapers).map((paper) => ({
       url: absoluteUrl(`/whitepapers/${paper.slug}/`),

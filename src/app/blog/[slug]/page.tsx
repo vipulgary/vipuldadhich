@@ -6,7 +6,7 @@ import { BlogSection } from "@/components/blog/blog-section";
 import { article, breadcrumbs, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { blogPosts } from "@/lib/blog";
+import { blogMedia, blogPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/dates";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -42,11 +42,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const path = `/blog/${post.slug}/`;
   const lead = post.leadMedia ?? post.cover;
-  const media = [
-    ...(post.leadMedia ? [post.leadMedia] : []),
-    post.cover,
-    ...post.sections.flatMap((section) => section.media ?? []),
-  ].filter((item, index, list) => list.findIndex((other) => other.src === item.src) === index);
+  const media = blogMedia(post);
   const videos = media.flatMap((item) =>
     item.video
       ? [
@@ -151,7 +147,7 @@ export default async function BlogPostPage({ params }: Props) {
               ))}
             </ul>
             <Link
-              href="/#contact"
+              href="/contact/"
               className="mt-10 inline-flex h-11 items-center justify-center rounded-full bg-ink px-5 text-sm font-medium text-bg"
             >
               Discuss this topic with Vipul

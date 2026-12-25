@@ -32,6 +32,8 @@ export type BlogPost = {
   intro: string[];
   /** Shown on the blog index card. */
   cover: BlogMedia;
+  /** 1536x864 copy of the cover for cards, small enough to load quickly. */
+  cardImage: string;
   /** Shown immediately after the introduction on the post page. */
   leadMedia?: BlogMedia;
   /** 1200x630 image for link previews. */
@@ -60,6 +62,7 @@ export const blogPosts: BlogPost[] = [
       caption:
         "The office floor, shown with a made-up grocery app. All companies, people and tickets in this article are invented.",
     },
+    cardImage: `${office}/card.webp`,
     leadMedia: {
       src: `${office}/office.mp4`,
       alt: "Office theme video: a ticket is finished, a person becomes blocked and gets help, then the leader's wall and the milestones",
@@ -268,3 +271,13 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+/** Every distinct picture and video in a post, for structured data and the sitemap. */
+export function blogMedia(post: BlogPost): BlogMedia[] {
+  const all = [
+    ...(post.leadMedia ? [post.leadMedia] : []),
+    post.cover,
+    ...post.sections.flatMap((section) => section.media ?? []),
+  ];
+  return all.filter((item, index) => all.findIndex((other) => other.src === item.src) === index);
+}

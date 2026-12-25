@@ -1,5 +1,5 @@
-import { advisory, site } from "@/lib/content";
-import { CopyEmail } from "@/components/copy-email";
+import { advisory } from "@/lib/content";
+import { ContactPanel } from "@/components/contact-panel";
 import { Reveal } from "@/components/reveal";
 
 export function Contact() {
@@ -32,40 +32,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal className="mt-10">
-          <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
-            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <p className="text-sm text-muted">Direct contact</p>
-                <div className="mt-3">
-                  <CopyEmail />
-                </div>
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={`mailto:${site.email}`}
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-bg"
-                >
-                  Email Vipul
-                </a>
-                <a
-                  href={site.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-medium text-ink hover:border-cyan hover:text-cyan"
-                >
-                  LinkedIn profile
-                </a>
-                <a
-                  href={site.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-medium text-ink hover:border-cyan hover:text-cyan"
-                >
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </div>
+          <ContactPanel />
         </Reveal>
       </div>
     </section>

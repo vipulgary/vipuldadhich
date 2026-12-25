@@ -8,6 +8,7 @@ import { Experience } from "@/components/experience";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { Hero } from "@/components/hero";
 import { personId, StructuredData, websiteId } from "@/components/json-ld";
+import { LatestPosts } from "@/components/latest-posts";
 import { Profile } from "@/components/profile";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -49,6 +50,7 @@ export default function Home() {
         <Experience />
         <CaseStudies />
         <FeaturedProjects />
+        <LatestPosts />
         <Whitepapers />
         <Stack />
         <Credentials />

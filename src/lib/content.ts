@@ -2,7 +2,7 @@ export const site = {
   name: "Vipul Dadhich",
   location: "Dubai, United Arab Emirates",
   /** Update when profile copy changes; drives the sitemap lastmod for the home page. */
-  updated: "2026-12-23",
+  updated: "2026-12-26",
   headline: "Serial Entrepreneur – C-Suite – Experience as CEO, CTO, CIO",
   scale: [
     "2× VC-funded ($1M each)",
@@ -628,7 +628,7 @@ export const advisory = {
 } as const;
 
 export const nav = [
-  { href: "/#profile", label: "Profile" },
+  { href: "/about/", label: "About" },
   { href: "/#experience", label: "Experience" },
   { href: "/case-studies/", label: "Case Studies" },
   { href: "/projects/", label: "Projects" },
@@ -636,5 +636,5 @@ export const nav = [
   { href: "/blog/", label: "Blog" },
   { href: "/community/", label: "Community" },
   { href: "/#stack", label: "Stack" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact/", label: "Contact" },
 ] as const;

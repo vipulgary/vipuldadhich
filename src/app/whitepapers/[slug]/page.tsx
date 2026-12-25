@@ -172,7 +172,7 @@ export default async function WhitepaperPage({ params }: Props) {
               ))}
             </ul>
             <Link
-              href="/#contact"
+              href="/contact/"
               className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-ink px-5 text-sm font-medium text-bg"
             >
               Discuss this topic with Vipul

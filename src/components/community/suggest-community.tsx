@@ -1,8 +1,6 @@
+import Link from "next/link";
+import { contactPath } from "@/lib/contact";
 import { site } from "@/lib/content";
-
-const subject = "Community page suggestion";
-const body = "Community name:\nOfficial link:\nWhy it is worth listing:\n";
-const mailto = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 const external = [
   { label: "Vipul on LinkedIn", url: site.linkedin },
@@ -21,12 +19,12 @@ export function SuggestCommunity() {
         against the official source before anything is added.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <a
-          href={mailto}
+        <Link
+          href={contactPath("community")}
           className="rounded-full border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90"
         >
-          Email a suggestion
-        </a>
+          Send a suggestion
+        </Link>
         {external.map((link) => (
           <a
             key={link.url}

@@ -72,7 +72,11 @@ Point the custom domain `vipuldadhich.com` at the host after the first successfu
 
 ## Blog
 
-Posts live in `src/lib/blog.ts`; `/blog/`, the sitemap, RSS feed and `llms.txt` are generated from it. Use invented names, tickets and projects in examples, never real ones.
+Posts live in `src/lib/blog.ts`; `/blog/`, the sitemap, RSS feed `llms.txt` and `llms-full.txt` are generated from it. Use invented names, tickets and projects in examples, never real ones.
+
+## Contact form
+
+`/contact/` posts to [FormSubmit](https://formsubmit.co), which emails each message to `site.email`. The first submission sends an activation link to that address; nothing is delivered until it is clicked. After activation, FormSubmit offers a random alias that can replace the address in `src/lib/contact.ts`.
 
 ## SEO
 

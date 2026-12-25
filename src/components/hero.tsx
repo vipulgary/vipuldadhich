@@ -13,7 +13,7 @@ export function Hero() {
       />
       <div className="site-grid pointer-events-none absolute inset-0 opacity-60" />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
-        <Reveal>
+        <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
             {site.location}
@@ -59,12 +59,12 @@ export function Hero() {
             and Unilever programs to 0→1 organizations.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a
-              href="#contact"
+            <Link
+              href="/contact/"
               className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-bg transition hover:opacity-90"
             >
               Discuss a mandate
-            </a>
+            </Link>
             <Link
               href="/case-studies/"
               className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-medium text-ink transition hover:border-cyan hover:text-cyan"
@@ -78,7 +78,7 @@ export function Hero() {
               Read: Automation Market Intelligence
             </Link>
           </div>
-        </Reveal>
+        </div>
 
         <Reveal delay={120}>
           <aside className="rounded-3xl border border-line bg-card/80 p-6 shadow-panel backdrop-blur">

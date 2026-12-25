@@ -46,7 +46,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href="/#contact"
+            href="/contact/"
             className="hidden h-10 items-center rounded-full bg-ink px-4 text-sm font-medium text-bg transition hover:opacity-90 sm:inline-flex"
           >
             Contact

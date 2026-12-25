@@ -50,7 +50,7 @@ export function BlogVideo({ src, poster, alt, seconds }: Props) {
         <button
           type="button"
           onClick={handlePlay}
-          aria-label={`Play video: ${alt}`}
+          aria-label={`Play video ${formatDuration(seconds)}: ${alt}`}
           className="group absolute inset-0 flex cursor-pointer items-center justify-center bg-black/35 transition hover:bg-black/45 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber"
         >
           <span className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/80 px-5 py-3 text-sm font-medium text-white shadow-lg backdrop-blur-sm transition group-hover:scale-105 group-hover:bg-black/90">
