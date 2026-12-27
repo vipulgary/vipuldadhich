@@ -1,0 +1,36 @@
+---
+description: Write in a clear structure and keep SEO and internet visibility up to date on every change
+alwaysApply: true
+---
+
+# Write structurally
+
+- Lead with the point, then group related detail under short, descriptive headings.
+- One idea per paragraph. Use lists for parallel items and tables for comparisons.
+- Each page has one `h1`; section headings follow in order (`h2`, then `h3`).
+- Use plain English. Reply to the owner in the same structured way.
+
+# Keep SEO and visibility growing
+
+Every change to content or pages also updates what search engines and AI assistants read:
+
+- `src/lib/content.ts`: keep copy here and bump `site.updated`.
+- Page metadata through `pageMetadata()`: title up to 44 characters, description up to 160.
+- Structured data in `src/components/json-ld.tsx` (`knowsAbout`, page and breadcrumb schema).
+- `src/app/sitemap.ts` for new pages, images and videos.
+- `src/app/llms.txt/route.ts` and `src/app/llms-full.txt/route.ts` for AI assistants.
+- `src/lib/about.ts`: add a short question and answer for each new skill or role.
+- Internal links to every new page, and descriptive `alt` text on every image.
+- After deploying, confirm IndexNow ran and the changed pages return 200.
+
+Suggest one next step that would improve visibility when you finish.
+
+# Keep it truthful and private
+
+- Do not invent certifications, testimonials, awards, press logos or metrics.
+- Do not publish phone numbers, date of birth, or confidential employer or client details.
+- Do not add `mailto:` links; contact goes through `/contact/`.
+
+# Before publishing
+
+Run `npm run lint`, `npx tsc --noEmit` and `npm run build`.

@@ -1,7 +1,16 @@
 import { blogPosts } from "@/lib/blog";
 import { caseStudies } from "@/lib/case-studies";
 import { communities, communityProject, lastVerified } from "@/lib/community";
-import { bio, metrics, proofPoints, roles, site, specialties } from "@/lib/content";
+import {
+  bio,
+  capabilities,
+  leadership,
+  metrics,
+  proofPoints,
+  roles,
+  site,
+  specialties,
+} from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
 import { whitepapers } from "@/lib/whitepapers";
@@ -32,6 +41,12 @@ export function GET() {
     `- [Community project: ${communityProject.name}](${absoluteUrl("/community/")}#community-project): ${communityProject.tagline}. Saved Reels to guides and action items works today; the later stages are planned`,
     `- [Sitemap](${absoluteUrl("/sitemap.xml")})`,
     `- [RSS feed](${absoluteUrl("/feed.xml")})`,
+    "",
+    "## How he leads",
+    ...leadership.map((item) => `- ${item.title}: ${item.body}`),
+    "",
+    "## Capabilities",
+    ...capabilities.map((item) => `- ${item.title}: ${item.body}`),
     "",
     "## Headline metrics",
     ...[...metrics, ...proofPoints].map((m) => `- ${m.value} — ${m.label}: ${m.detail}`),

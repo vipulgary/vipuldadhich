@@ -104,6 +104,13 @@ export function JsonLd() {
           { "@type": "Occupation", name: "Serial Entrepreneur" },
         ],
         knowsAbout: [
+          "Forward Deployed Engineer coordination",
+          "LangChain",
+          "LangGraph",
+          "High-fidelity low-latency architectures",
+          "Production-grade financial applications",
+          "Standard operating procedures",
+          "Business strategy",
           "Market intelligence",
           "Crypto",
           "Trading systems",

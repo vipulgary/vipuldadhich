@@ -18,7 +18,7 @@ export function Capabilities() {
               <article className="h-full rounded-3xl border border-line bg-card p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-4">
                   <span className="font-mono text-xs tracking-[0.18em] text-cyan">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="h-px flex-1 bg-line" />
                 </div>

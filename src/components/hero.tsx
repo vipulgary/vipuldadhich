@@ -87,6 +87,7 @@ export function Hero() {
             </p>
             <ul className="mt-5 space-y-4">
               {[
+                ["FDE coordination", "Forward Deployed Engineers: priorities, unblocking, delivery"],
                 ["CEO / CTO / CIO", "Greenfield orgs, gap analysis, SOPs, business continuity"],
                 ["Low-latency & high-frequency", "Delivery networks and execution systems"],
                 ["Commerce & ERP", "Adobe Commerce, Shopify, BigCommerce, SAP, Oracle NetSuite"],

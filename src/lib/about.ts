@@ -1,4 +1,4 @@
-import { advisory, proofPoints } from "@/lib/content";
+import { advisory, leadership, proofPoints } from "@/lib/content";
 
 /** Short, self-contained answers that search engines and AI assistants can quote. */
 export const questions: {
@@ -19,9 +19,21 @@ export const questions: {
     links: [{ label: "Full experience", path: "/#experience" }],
   },
   {
+    question: "How does Vipul Dadhich lead teams?",
+    answer:
+      "He coordinates Forward Deployed Engineers (FDEs), makes decisions quickly, unblocks the team and handles many projects together.",
+    points: leadership.map((item) => `${item.title}: ${item.body}`),
+  },
+  {
+    question: "Does he work with LangChain and LangGraph?",
+    answer:
+      "Yes. He uses LangChain to connect language models with prompts, tools and retrieval, and LangGraph to run stateful, multi-step agent workflows with branching, retries, checkpoints and human approval.",
+    links: [{ label: "All capabilities", path: "/#capabilities" }],
+  },
+  {
     question: "What is his experience in crypto and trading systems?",
     answer:
-      "He works on market-data research, funding-rate arbitrage and screener architecture, order-book depth analysis and multi-leg order and execution management systems (OEMS). He has also built his own automated crypto trading strategies in Python and Rust, with exchange connections over WebSocket, REST and FIX.",
+      "He works on market-data research, funding-rate arbitrage and screener architecture, order-book depth analysis and multi-leg order and execution management systems (OEMS). He has also built his own automated crypto trading strategies in Python and Rust, with exchange connections over WebSocket, REST and FIX. His skills include high-fidelity, low-latency architectures and production-grade financial applications.",
     links: [
       { label: "Arbitrage scanner reality check", path: "/case-studies/arbitrage-scanner-reality-check/" },
       { label: "Automation market intelligence whitepaper", path: "/whitepapers/automation-market-intelligence/" },

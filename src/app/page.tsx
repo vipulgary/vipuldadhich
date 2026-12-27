@@ -9,6 +9,7 @@ import { FeaturedProjects } from "@/components/featured-projects";
 import { Hero } from "@/components/hero";
 import { personId, StructuredData, websiteId } from "@/components/json-ld";
 import { LatestPosts } from "@/components/latest-posts";
+import { Leadership } from "@/components/leadership";
 import { Profile } from "@/components/profile";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -46,6 +47,7 @@ export default function Home() {
         <Hero />
         <BrandWall />
         <Profile />
+        <Leadership />
         <Capabilities />
         <Experience />
         <CaseStudies />

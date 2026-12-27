@@ -2,7 +2,7 @@ export const site = {
   name: "Vipul Dadhich",
   location: "Dubai, United Arab Emirates",
   /** Update when profile copy changes; drives the sitemap lastmod for the home page. */
-  updated: "2026-12-26",
+  updated: "2026-12-27",
   headline: "Serial Entrepreneur – C-Suite – Experience as CEO, CTO, CIO",
   scale: [
     "2× VC-funded ($1M each)",
@@ -10,6 +10,9 @@ export const site = {
     "10 years in the USA",
   ],
   strengths: [
+    "FDE Coordinator",
+    "Quick Decision Maker",
+    "Team Unblocker",
     "Gap Analyzer",
     "Business Continuity",
     "Solution-Oriented Thinker",
@@ -23,7 +26,7 @@ export const site = {
   metaDescription:
     "Vipul Dadhich, Dubai serial entrepreneur with C-suite experience as CEO, CTO and CIO: AI agent architecture, crypto trading systems and Adobe Commerce.",
   description:
-    "Vipul Dadhich is a Dubai-based serial entrepreneur with C-suite experience as CEO, CTO, and CIO — 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Crypto expert and quant developer across market intelligence, trading systems, algorithmic trading, auto-execution tools, and funding-arbitrage strategy. Gap analyzer and business-continuity leader for low-latency delivery networks and high-frequency execution, with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
+    "Vipul Dadhich is a Dubai-based serial entrepreneur with C-suite experience as CEO, CTO, and CIO — 2× VC-funded ($1M each), 15+ years of engineering leadership, and 10 years in the USA. Crypto expert and quant developer across market intelligence, trading systems, algorithmic trading, auto-execution tools, and funding-arbitrage strategy. Gap analyzer and business-continuity leader for low-latency delivery networks and high-frequency execution, with 1,200+ delivered projects across Adobe Commerce (Magento), Shopify, BigCommerce, Salesforce, SAP, Oracle NetSuite, EDI, payments, trading systems, and AI. FDE coordinator and LangChain / LangGraph agent builder for production-grade financial applications. Case studies, projects, and whitepapers from HP, Electronic Arts, NEJM, Unilever, FedEx Cross Border, JB Hi-Fi, and global retail programs.",
 } as const;
 
 export const metrics = [
@@ -96,6 +99,10 @@ export const proofPoints = [
 ] as const;
 
 export const specialties = [
+  "FDE Coordination",
+  "LangChain & LangGraph",
+  "High-Fidelity, Low-Latency Architectures",
+  "Production-Grade Financial Applications",
   "Market Intelligence",
   "Crypto Expert",
   "Fast-Deployed AI Architecture Implementor",
@@ -113,12 +120,48 @@ export const specialties = [
 ] as const;
 
 export const bio =
-  "Serial entrepreneur and technology executive with C-suite experience — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A crypto expert and quant developer who builds market intelligence, trading systems, algorithmic trading and auto-execution tools, funding-arbitrage strategies, crypto chain analysis, and custodial solutions across Binance, OKX, Coinbase, Bybit, Deribit, Hyperliquid, and more, and a fast-deployed AI architecture implementor who ships LLM applications, agentic workflows, and grounded AI pipelines. He designs compliance and regulatory engineering for regulated digital-asset platforms — Travel Rule and VASP controls, jurisdiction policy engines, withdrawal security, and audit trails — and runs cloud reliability with Terraform, zero-downtime autoscaling, and production incident handbooks. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
+  "Serial entrepreneur and technology executive with C-suite experience — 2× VC-funded at $1M each, with 15+ years of engineering leadership and 10 years in the USA — operating across CEO, CTO, and CIO mandates. A crypto expert and quant developer who builds market intelligence, trading systems, algorithmic trading and auto-execution tools, funding-arbitrage strategies, crypto chain analysis, and custodial solutions across Binance, OKX, Coinbase, Bybit, Deribit, Hyperliquid, and more, and a fast-deployed AI architecture implementor who ships LLM applications, agentic workflows, and grounded AI pipelines. He designs compliance and regulatory engineering for regulated digital-asset platforms — Travel Rule and VASP controls, jurisdiction policy engines, withdrawal security, and audit trails — and runs cloud reliability with Terraform, zero-downtime autoscaling, and production incident handbooks. He coordinates Forward Deployed Engineers (FDEs), decides quickly, unblocks teams and runs many projects in parallel, and builds LLM agents with LangChain and LangGraph. A business thinker who spots opportunities, writes business SOPs and finds gaps. A gap analyzer and solution-oriented thinker who builds for business continuity, low-latency delivery networks, and high-frequency execution, with 14+ years across Magento, React PWA, and mobile architecture behind high-performance, secure, omnichannel commerce and enterprise systems. Directed $50M+ multi-year commerce transformation programs supporting digital ecosystems that generate over $100M in annual revenue. Expert in Adobe Commerce (Magento 2) back-end architecture, ReactJS and PWA Studio front ends, React Native mobile, Shopify (Liquid, Online Store 2.0, Hydrogen), BigCommerce, Salesforce (Financial Services Cloud, Service Cloud, Data Cloud), SAP, Oracle NetSuite, ANSI EDI, MuleSoft, and API-first ecosystems on AWS, GCP, and Adobe Cloud. Today in Dubai he leads greenfield CTO work, fintech and crypto trading systems, and AI architecture — while bringing a career of presales, bidding and RFQ proposals, vendor management, budget control, accessibility leadership, and zero-defect launches to every mandate.";
 
 export const innovation = {
   title: "Registered software patent",
   body: "Systems and methods for executing eCommerce cloud as a service — work that later evolved alongside modern cloud computing.",
 } as const;
+
+export const leadership = [
+  {
+    title: "FDE Coordinator",
+    body: "Coordinates Forward Deployed Engineers (FDEs): sets priorities across customer and product work, removes blockers and ties engineering to the business outcome.",
+    featured: true,
+  },
+  {
+    title: "Quick Decision Maker",
+    body: "Makes the call early with the facts available, states the trade-off and changes course when the evidence does.",
+  },
+  {
+    title: "Unblocks the Team",
+    body: "Treats waiting as the real delay: names who can help, clears the dependency and keeps work moving.",
+  },
+  {
+    title: "Many Projects in Parallel",
+    body: "Handles several projects together with clear owners, milestones and one view of what is late or blocked.",
+  },
+  {
+    title: "Business Thinker",
+    body: "Starts from revenue, cost and risk, then chooses the technology.",
+  },
+  {
+    title: "Business Opportunity Creator",
+    body: "Spots where a product, an automation or a process change can open a new line of business.",
+  },
+  {
+    title: "Business SOP Creator",
+    body: "Writes standard operating procedures and governance, so work runs the same way every time.",
+  },
+  {
+    title: "Gap Puller",
+    body: "Pulls out the gaps in process, architecture and ownership, then closes them.",
+  },
+] as const;
 
 export const capabilities = [
   {
@@ -166,9 +209,32 @@ export const capabilities = [
     title: "Quality, Release & Delivery Governance",
     body: "Playwright end-to-end automation, dev / QA / UAT / production environments, release management, ticket-to-commit traceability, time tracking, single-channel client communication, and faster deployment pipelines.",
   },
+  {
+    id: "agents",
+    title: "LangChain & LangGraph Agent Engineering",
+    body: "LangChain to connect models, prompts, tools and retrieval. LangGraph to run stateful, multi-step agent workflows with branching, retries, checkpoints and human approval.",
+  },
+  {
+    id: "financial",
+    title: "Production-Grade Financial Applications",
+    body: "High-fidelity, low-latency architectures for money and market data: accurate records, idempotent processing, audit trails, failure recovery and monitoring.",
+  },
+  {
+    id: "business",
+    title: "Business Strategy, SOPs & Gap Analysis",
+    body: "Business thinking and opportunity creation, standard operating procedures, gap analysis across process and architecture, and turning findings into an owned plan.",
+  },
 ] as const;
 
 export const competencies = [
+  "FDE coordination",
+  "Parallel project delivery",
+  "Team unblocking",
+  "Gap analysis",
+  "Business opportunity creation",
+  "Business SOP creation",
+  "High-fidelity, low-latency architectures",
+  "Production-grade financial applications",
   "Project management & execution",
   "Business development",
   "Presales, bidding & RFQ proposals",
@@ -190,7 +256,8 @@ export const softSkills = [
   "Analytical thinking",
   "Communication",
   "Ethics & trustworthiness",
-  "Decision making",
+  "Quick decision making",
+  "Business thinking",
   "Flexibility & adaptability",
 ] as const;
 
@@ -539,6 +606,8 @@ export const stack = [
     group: "AI Concepts & Applied AI",
     items: [
       "LLM application architecture",
+      "LangChain",
+      "LangGraph",
       "Prompt engineering",
       "Agentic workflows & tool calling",
       "Multimodal pipelines (speech, OCR, vision)",
@@ -585,6 +654,8 @@ export const stack = [
   {
     group: "Design Patterns & Architecture",
     items: [
+      "High-fidelity, low-latency architectures",
+      "Production-grade financial applications",
       "MVC",
       "SOA / microservices",
       "Session Façade",
