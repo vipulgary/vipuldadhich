@@ -30,6 +30,7 @@ export type BlogPost = {
   published: string;
   readingMinutes: number;
   tags: string[];
+  category: "Engineering" | "Leadership" | "Marketing";
   intro: string[];
   /** Shown on the blog index card. */
   cover: BlogMedia;
@@ -46,6 +47,7 @@ export type BlogPost = {
 
 const office = "/blog/virtual-office";
 const fde = "/blog/fde-coordination";
+const pr = "/blog/pr-for-product-launches";
 
 export const blogPosts: BlogPost[] = [
   {
@@ -57,6 +59,7 @@ export const blogPosts: BlogPost[] = [
       "How to coordinate Forward Deployed Engineers (FDEs) on many projects: what they do, one owner per project, unblocking, fast decisions and SOPs.",
     published: "2026-12-28",
     readingMinutes: 3,
+    category: "Leadership",
     tags: ["Forward Deployed Engineers", "FDE", "Engineering leadership", "AI agents", "LangGraph", "Delivery"],
     cover: {
       src: `${fde}/forward-deployed-engineer-coordination.webp`,
@@ -193,6 +196,7 @@ export const blogPosts: BlogPost[] = [
       "We turned our project board into a living 3D office. See every person, ticket and blocker from Jira, Outlook and Teams, with full HD videos and screens.",
     published: "2026-12-26",
     readingMinutes: 7,
+    category: "Engineering",
     tags: ["Jira", "Microsoft Teams", "Three.js", "Software architecture", "Engineering leadership"],
     cover: {
       src: `${office}/office-floor.webp`,
@@ -407,6 +411,162 @@ export const blogPosts: BlogPost[] = [
       { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },
       { label: "Kafka event streaming for low-latency pipelines", path: "/case-studies/kafka-low-latency-throughput/" },
       { label: "Investigating a compounding Kafka and Redis failure", path: "/case-studies/kafka-redis-incident-handbook/" },
+    ],
+  },
+  {
+    slug: "pr-for-product-launches-ai-search",
+    title: "PR for Product Launches: How to Get Found by AI Search",
+    subtitle: "Why a new product should not skip press releases, and what AI tools actually read",
+    metaTitle: "PR for Product Launches and AI Search",
+    metaDescription:
+      "Why a product launch needs PR, which platforms to use, how AI tools read and cite releases, and how to make your product easy for AI agents to find.",
+    published: "2026-06-28",
+    readingMinutes: 6,
+    category: "Marketing",
+    tags: ["Marketing", "Product launch", "Press releases", "AI search", "GEO"],
+    cover: {
+      src: `${pr}/ai-answer-sources.webp`,
+      alt: "Sources listed in one AI conversation about Tavus Phoenix: Business Wire, tavus.io, docs.tavus.io, Silicon UK, MarkTechPost, MarTech Series and Learn Prompting",
+      caption: "The sources listed in one AI conversation about Tavus Phoenix.",
+    },
+    cardImage: `${pr}/card.webp`,
+    shareImage: { src: `${pr}/share.jpg`, alt: "The sources one AI answer listed for a product question" },
+    intro: [
+      "When people are lost and ask an AI tool what to choose, the tool does not only rely on memory. It often searches the web, reads a few pages and answers from them.",
+      "The image below is a real example: the sources listed in one AI conversation about Phoenix, a video model from Tavus. Three entries are from Business Wire, one is a press release page on Silicon UK, two are Tavus's own site and docs, two are trade publications and one is a learning site.",
+      "It is one conversation, not a law of AI. But it shows the point of this post: when you launch a product, do not skip PR.",
+    ],
+    sections: [
+      {
+        heading: "Why does a product launch need PR?",
+        paragraphs: ["A new product has no history. AI tools and search engines can only describe what they can find and check. PR gives them:"],
+        bullets: [
+          "A dated, official record of what you launched, when and for whom.",
+          "The same facts repeated on independent sites, which is easier to trust than your own claim.",
+          "The words buyers use, so your product matches their questions.",
+          "Something journalists, partners and investors can quote without guessing.",
+        ],
+      },
+      {
+        heading: "Which platforms should you announce on?",
+        paragraphs: ["Publishing can be paid or free. A paid wire buys distribution. It does not buy coverage."],
+        table: {
+          head: ["Channel", "Examples", "Paid or free"],
+          rows: [
+            ["Global press release wires", "Business Wire, PR Newswire, GlobeNewswire", "Paid"],
+            ["Middle East distribution", "AETOSWire, Zawya press releases", "Check their terms"],
+            ["Trade and tech media", "MarkTechPost, MarTech Series, TechCrunch", "Editorial coverage is earned; sponsored posts are paid"],
+            ["Launch communities", "Product Hunt, Show HN on Hacker News", "Free to post"],
+            ["Your own channels", "Product page, blog, docs, LinkedIn, GitHub", "Free"],
+          ],
+        },
+        closing: "Start with your own page. Every other channel should point to one clear, public description of the product.",
+      },
+      {
+        heading: "How does PR help AI and the internet know you exist?",
+        paragraphs: [
+          "Search engines and AI search tools crawl the web. A release creates readable pages that agree on your name, category and features. When someone asks about your product, those pages are there to find.",
+          "Be realistic about it. Muck Rack studied more than 25 million links cited by ChatGPT, Claude and Gemini. In its May 2026 report, press releases were 1.1% of citations and paid content 0.3%, while about 84% came from earned media such as journalism, research and third-party sites.",
+          "So publishing a release helps AI find and understand your product, but it does not guarantee a mention. Its bigger job is to start the coverage, reviews and discussion that get cited.",
+          "If you pay for placement, mark the links as sponsored or nofollow. Google lists paid articles with links that pass ranking credit, and releases stuffed with keyword links, as link spam.",
+        ],
+      },
+      {
+        heading: "How do you make your product easy for AI agents to read and use?",
+        paragraphs: ["An AI agent is software that reads pages and takes steps for a user. Help it understand, try and connect your product:"],
+        bullets: [
+          "One public page that says what it is, who it is for, the price and how to start, in real text and not only images or video.",
+          "Public documentation with a quickstart and working examples.",
+          "An OpenAPI description if you have an API, and an MCP server if agents should act inside your product.",
+          "A robots.txt that allows the search bots you want, such as OAI-SearchBot, Claude-SearchBot and PerplexityBot.",
+          "Structured data for your organization, product and articles.",
+          "An llms.txt summary as a small extra. Google Search ignores it, but Chrome's Lighthouse checks for agents look for it.",
+          "Simple sign-up and checkout with clearly labelled fields and buttons, so an agent can finish a task.",
+        ],
+      },
+      {
+        heading: "How do AI companies use what they read?",
+        paragraphs: ["There are different routes, and they are controlled separately."],
+        table: {
+          head: ["Route", "Examples", "What it does"],
+          rows: [
+            ["Model training", "GPTBot, ClaudeBot", "Collects public pages that may be used to train models"],
+            ["Search indexes", "OAI-SearchBot, Claude-SearchBot, PerplexityBot", "Finds pages to show and link in answers"],
+            ["Live reading", "ChatGPT-User, Claude-User, Perplexity-User", "Opens a page because a user asked"],
+            ["Licensed content", "Publisher agreements", "Some AI companies pay publishers for access"],
+          ],
+        },
+        closing: "This means you can allow AI search and still block training. OpenAI, for example, treats the two settings independently.",
+      },
+      {
+        heading: "Which AI search tools lead, and how do they choose?",
+        paragraphs: ["It depends on what you count. These are the figures for May 2026."],
+        table: {
+          head: ["Tool", "Visits to AI websites (Similarweb)", "Clicks sent to websites (StatCounter)"],
+          rows: [
+            ["ChatGPT", "52.7%", "79.05%"],
+            ["Gemini", "27.3%", "7.04%"],
+            ["Claude", "8.9%", "2.99%"],
+            ["Perplexity", "1.3%", "7.67%"],
+          ],
+        },
+        closing:
+          "No company publishes its full ranking formula. In general, these tools search an index, often run several related searches (Google calls this query fan-out), read the strongest pages and write an answer with links. Google says its AI features rest on its core Search ranking systems.",
+      },
+      {
+        heading: "How do you optimize for AI search today?",
+        paragraphs: [
+          "Google's guidance from May 2026 is that optimizing for its AI features is still SEO. A research paper on generative engine optimization (GEO) found that adding statistics, quotations and cited sources improved visibility in its tests by up to 40%. Your results will differ by topic and tool.",
+        ],
+        bullets: [
+          "Use real questions as headings and answer them first.",
+          "Give numbers, dates and sources that can be checked.",
+          "Publish something only you know: your data, method or lesson.",
+          "Use one product name and description everywhere.",
+          "Keep pages indexable, fast and up to date.",
+          "Every month, ask AI tools your buyers' questions and note which sources they cite.",
+        ],
+      },
+      {
+        heading: "Do not skip PR when you launch",
+        paragraphs: ["Plan PR together with the product, not after it."],
+        bullets: [
+          "Before launch: publish the product page, documentation and common questions.",
+          "Launch day: send the release, post in launch communities and share on LinkedIn.",
+          "After launch: pitch trade writers, ask for reviews and update the page with real results.",
+        ],
+        faq: [
+          {
+            question: "Is a paid press release enough?",
+            answer: "No. It gives you distribution and an official record. Coverage and reviews still have to be earned.",
+          },
+          {
+            question: "Can I announce a product for free?",
+            answer: "Yes. Your own site, launch communities and social channels cost nothing, and editors may cover a useful story without payment.",
+          },
+          {
+            question: "Will AI tools definitely mention my product?",
+            answer: "No one can promise that. Clear, consistent sources raise the chance that a tool finds correct information about you.",
+          },
+        ],
+      },
+    ],
+    sources: [
+      { label: "Muck Rack: What Is AI Reading? (May 2026)", url: "https://media.muckrack.com/documents/What_Is_AI_Reading__May_2026.pdf" },
+      { label: "Tavus Phoenix-4 release on Business Wire", url: "https://www.businesswire.com/news/home/20260218278213/en/Tavus-Launches-Phoenix-4-the-First-Real-Time-Human-Rendering-Model-with-Emotional-Intelligence" },
+      { label: "Google: optimizing for generative AI features", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" },
+      { label: "Google: spam policies on paid links", url: "https://developers.google.com/search/docs/essentials/spam-policies" },
+      { label: "OpenAI crawlers", url: "https://developers.openai.com/api/docs/bots" },
+      { label: "Anthropic crawlers", url: "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" },
+      { label: "Perplexity crawlers", url: "https://docs.perplexity.ai/docs/resources/perplexity-crawlers" },
+      { label: "Chrome Lighthouse llms.txt check (Search Engine Land)", url: "https://searchengineland.com/google-llms-txt-chrome-lighthouse-478246" },
+      { label: "Similarweb May 2026 shares (OfficeChai)", url: "https://officechai.com/ai/chatgpt-just-about-clings-on-to-50-market-share-in-may-data-gemini-claude-gain/" },
+      { label: "StatCounter AI chatbot market share", url: "https://gs.statcounter.com/ai-chatbot-market-share" },
+      { label: "GEO: Generative Engine Optimization (research paper)", url: "https://arxiv.org/abs/2311.09735" },
+    ],
+    related: [
+      { label: "AI-Accelerated Engineering Organizations", path: "/whitepapers/ai-accelerated-engineering-organizations/" },
+      { label: "AI and blockchain engineering communities", path: "/community/" },
     ],
   },
 ];

@@ -68,6 +68,7 @@ export default function BlogPage() {
                   </Link>
                   <div className="p-6 sm:p-8">
                   <p className="text-sm text-muted">
+                    <span className="font-medium text-cyan">{post.category}</span> ·{" "}
                     <time dateTime={post.published}>{formatDate(post.published)}</time> ·{" "}
                     {post.readingMinutes} min read
                   </p>

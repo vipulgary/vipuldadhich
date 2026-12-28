@@ -63,7 +63,7 @@ export const questions: {
   {
     question: "What has Vipul Dadhich written?",
     answer:
-      "He publishes whitepapers, case studies and a blog on trading systems, compliance engineering, commerce, AI and engineering leadership. Recent posts explain how he coordinates Forward Deployed Engineers across many projects, and how he turned a Jira board into a live 3D office.",
+      "He publishes whitepapers, case studies and a blog on trading systems, compliance engineering, commerce, AI and engineering leadership. Recent posts explain how he coordinates Forward Deployed Engineers across many projects, and how he turned a Jira board into a live 3D office. He also writes about product launch marketing and AI search.",
     links: [
       { label: "Blog", path: "/blog/" },
       { label: "Whitepapers", path: "/whitepapers/" },

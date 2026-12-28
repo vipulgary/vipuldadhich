@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: Props) {
           description: post.metaDescription,
           path,
           published: post.published,
-          section: "Blog",
+          section: post.category,
           keywords: post.tags,
           extra: {
             timeRequired: `PT${post.readingMinutes}M`,
@@ -96,7 +96,8 @@ export default async function BlogPostPage({ params }: Props) {
               Blog
             </Link>
           </nav>
-          <h1 className="mt-8 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+          <p className="mt-8 text-[11px] uppercase tracking-[0.2em] text-amber">{post.category}</p>
+          <h1 className="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
             {post.title}
           </h1>
           <p className="mt-4 text-xl leading-8 text-ink-soft">{post.subtitle}</p>

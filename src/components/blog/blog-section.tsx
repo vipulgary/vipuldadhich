@@ -12,12 +12,6 @@ export function BlogSection({ section }: { section: Section }) {
           {paragraph}
         </p>
       ))}
-      {section.faq?.map((item) => (
-        <div key={item.question} className="mt-7">
-          <h3 className="font-serif text-xl text-ink">{item.question}</h3>
-          <p className="mt-2 text-base leading-8 text-ink-soft">{item.answer}</p>
-        </div>
-      ))}
       {section.table ? (
         <div
           className="mt-6 overflow-x-auto rounded-2xl border border-line"
@@ -63,6 +57,12 @@ export function BlogSection({ section }: { section: Section }) {
         </ul>
       ) : null}
       {section.closing ? <p className={text}>{section.closing}</p> : null}
+      {section.faq?.map((item) => (
+        <div key={item.question} className="mt-7">
+          <h3 className="font-serif text-xl text-ink">{item.question}</h3>
+          <p className="mt-2 text-base leading-8 text-ink-soft">{item.answer}</p>
+        </div>
+      ))}
       {section.media ? <BlogMediaGrid media={section.media} /> : null}
     </section>
   );
