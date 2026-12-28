@@ -49,8 +49,9 @@ export const questions: {
   {
     question: "What has he built with AI?",
     answer:
-      "He has shipped 6+ AI systems, including recommendation, dynamic pricing, inventory prediction, ad automation, chatbots and agentic workflows. One recent example turns saved Instagram Reels into guides and action items, with a check that flags invented figures.",
+      "He has shipped 6+ AI systems, including recommendation, dynamic pricing, inventory prediction, ad automation, chatbots and agentic workflows. One recent example turns saved Instagram Reels into guides and action items, with a check that flags invented figures. Another is Ema, a talking AI agent he built in one four-hour evening, starting from a simple cartoon version.",
     links: [
+      { label: "How he built Ema in 4 hours", path: "/blog/building-ema-ai-agent-in-four-hours/" },
       { label: "Projects", path: "/projects/" },
       { label: "Instagram Reel Organizer", path: "/community/#community-project" },
     ],
@@ -69,7 +70,7 @@ export const questions: {
   {
     question: "What has Vipul Dadhich written?",
     answer:
-      "He publishes whitepapers, case studies and a blog on trading systems, compliance engineering, commerce, AI and engineering leadership. Recent posts explain how he coordinates Forward Deployed Engineers across many projects, and how he turned a Jira board into a live 3D office. He also writes about product launch marketing and AI search.",
+      "He publishes whitepapers, case studies and a blog on trading systems, compliance engineering, commerce, AI and engineering leadership. Recent posts explain how he built an AI agent in four hours, how he coordinates Forward Deployed Engineers across many projects, and how he turned a Jira board into a live 3D office. He also writes about product launch marketing and AI search.",
     links: [
       { label: "Blog", path: "/blog/" },
       { label: "Whitepapers", path: "/whitepapers/" },

@@ -1,4 +1,4 @@
-/** Every picture and video is 1920x1080. */
+/** 1920x1080 unless width and height say otherwise. */
 export type BlogMedia = {
   src: string;
   alt: string;
@@ -7,6 +7,8 @@ export type BlogMedia = {
   video?: { poster: string; seconds: number };
   /** Two halves sit side by side on wide screens. */
   half?: boolean;
+  width?: number;
+  height?: number;
 };
 
 export type BlogSection = {
@@ -49,11 +51,273 @@ export type BlogPost = {
   related: { label: string; path: string }[];
 };
 
+const ema = "/blog/ema-ai-agent";
 const office = "/blog/virtual-office";
 const fde = "/blog/fde-coordination";
 const pr = "/blog/pr-for-product-launches";
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "building-ema-ai-agent-in-four-hours",
+    title: "How I Built Ema, My AI Agent, in 4 Hours",
+    subtitle: "From a thought to a working agent in my day, at the unreal speed of building with AI",
+    metaTitle: "How I Built an AI Agent in 4 Hours",
+    metaDescription:
+      "How I built Ema, a talking AI agent, in one four-hour evening: the timeline, what AI did, the mistakes, the tests and the safety rules for daily work.",
+    published: "2026-12-28",
+    readingMinutes: 6,
+    category: "Engineering",
+    tags: ["AI agents", "AI-assisted development", "Voice assistant", "Rapid prototyping", "Human in the loop"],
+    cover: {
+      src: `${ema}/ema-evolution.webp`,
+      alt: "Five versions of Ema side by side: a cartoon that morning, a 3D face at about 7:00 PM, a voice light at 7:40 PM, a talking photo at 8:55 PM and the final Ema at 10:35 PM",
+      caption: "Five of Ema's eleven versions. Ema is an invented person, and her face was made with AI tools.",
+    },
+    cardImage: `${ema}/card.webp`,
+    shareImage: { src: `${ema}/share.jpg`, alt: "Five versions of Ema, from a cartoon to a realistic AI agent" },
+    intro: [
+      "At about 7:00 PM, Ema was a 3D face that I did not enjoy talking to. By 10:50 PM she could brief me, answer my questions, show the right expression for the news and make a change when I allowed it.",
+      "That is about four hours. To be exact, a simple cartoon version already existed that morning. The four hours are the evening that turned it into an agent I want to work with.",
+      "Here is how it went, including the parts that went wrong.",
+    ],
+    sections: [
+      {
+        heading: "The thought: someone to talk to, not another screen to read",
+        paragraphs: [
+          "My work reaches me as lists, boards and messages. I wanted to ask a question out loud and hear a straight answer.",
+          "My first idea was to give her a famous actor's face. I dropped it early, because a real person's face is not mine to use. I chose someone who does not exist, and that also left me free to shape her.",
+        ],
+        media: [
+          {
+            src: `${ema}/11-final.mp4`,
+            alt: "Silent film of the final Ema speaking, then listening, then thinking",
+            caption: "Ema now: speaking, listening and thinking. All films here are silent.",
+            video: { poster: `${ema}/11-final.jpg`, seconds: 15 },
+            width: 1092,
+            height: 1504,
+          },
+        ],
+      },
+      {
+        heading: "The four-hour timeline",
+        paragraphs: ["The times come from the saved copy of each version, so they are approximate."],
+        table: {
+          head: ["Time", "Version", "What I learned"],
+          rows: [
+            ["That morning", "A cartoon with a robotic voice", "Sound matters before looks"],
+            ["7:00 PM", "A 3D face", "Almost human feels worse than a cartoon"],
+            ["7:40 PM", "A light that moves with her voice", "Calm, but it has no expression"],
+            ["8:20 PM", "A five-second AI film, on a loop", "A beautiful video is not a conversation"],
+            ["8:55 PM", "One photo that can speak", "No more loop, but no emotion either"],
+            ["9:00 PM", "Stronger expressions", "Her face swelled when she spoke, so we locked its outline"],
+            ["9:25 PM", "A 22,000-word pronunciation dictionary", "Lips must follow sounds, not spelling"],
+            ["9:30 PM", "Four rounds of self-review", "Film it, check each frame, correct, repeat"],
+            ["9:40 to 10:30 PM", "Ten portraits and spoken coaching", "Real expressions beat one bent photo"],
+            ["10:35 PM", "A real blink and a name", "Small details make her believable"],
+            ["10:50 PM", "A switch that lets her make changes", "Trust comes last"],
+          ],
+        },
+        media: [
+          {
+            src: `${ema}/1-cartoon.mp4`,
+            alt: "Silent film of the first Ema, a cartoon figure waving her arms in an office",
+            caption: "That morning: the cartoon.",
+            video: { poster: `${ema}/1-cartoon.jpg`, seconds: 8 },
+            half: true,
+            width: 546,
+            height: 752,
+          },
+          {
+            src: `${ema}/2-3d-face.mp4`,
+            alt: "Silent film of the 3D version of Ema with a teal blazer and moving lips",
+            caption: "About 7:00 PM: the 3D face.",
+            video: { poster: `${ema}/2-3d-face.jpg`, seconds: 5 },
+            half: true,
+            width: 546,
+            height: 752,
+          },
+          {
+            src: `${ema}/3-voice-light.mp4`,
+            alt: "Silent film of a teal light that pulses as Ema speaks",
+            caption: "About 7:40 PM: the voice light.",
+            video: { poster: `${ema}/3-voice-light.jpg`, seconds: 9 },
+            half: true,
+            width: 546,
+            height: 752,
+          },
+          {
+            src: `${ema}/5-talking-photo.mp4`,
+            alt: "Silent film of a single photo of Ema with moving lips and little expression",
+            caption: "About 8:55 PM: one photo learns to speak.",
+            video: { poster: `${ema}/5-talking-photo.jpg`, seconds: 9 },
+            half: true,
+            width: 546,
+            height: 752,
+          },
+        ],
+      },
+      {
+        heading: "What made this speed possible?",
+        paragraphs: [
+          "I did not train an AI model from scratch. I worked with an AI assistant the way you coach a presenter: watch, say what is wrong and watch again. Each comment became a new picture, a new rule or a new measurement.",
+        ],
+        table: {
+          head: ["My part", "The AI's part"],
+          rows: [
+            ["Decide what she is for", "Write and change the code"],
+            ["Say what looks or sounds wrong", "Find a cause and try a fix"],
+            ["Supply the portraits and film clip", "Turn them into a face that moves"],
+            ["Set the limits on what she may do", "Build the limits and test them"],
+          ],
+        },
+        bullets: [
+          "Say what you see, not how to fix it. \"Your face swells up when you speak\" was more useful than a technical note.",
+          "Save every version. I asked for smoother skin, it looked artificial, and undoing it took minutes.",
+          "Ask the AI to check itself. She was filmed, checked frame by frame and corrected in four rounds.",
+        ],
+        closing: "The AI made each attempt quick. The judgement about what was good enough stayed with me.",
+      },
+      {
+        heading: "The hardest part was a blink",
+        paragraphs: [
+          "You hardly notice a good blink. You notice a bad one at once.",
+          "The first attempt stretched the skin over the eye. The second painted a lid, which looked like a doll's. The third used a portrait of the same face with her eyes closed, and that one worked.",
+        ],
+        media: [
+          {
+            src: `${ema}/blink-1-stretched.mp4`,
+            alt: "Slow-motion film of the first blink, with stretched skin and smeared lashes",
+            caption: "First attempt: stretched skin, five times slower than life.",
+            video: { poster: `${ema}/blink-1-stretched.jpg`, seconds: 4 },
+            half: true,
+            width: 640,
+            height: 276,
+          },
+          {
+            src: `${ema}/blink-3-photographed.mp4`,
+            alt: "Slow-motion film of the final blink, using a real closed eyelid from a portrait",
+            caption: "Final version: a real closed eyelid, at the same slow speed.",
+            video: { poster: `${ema}/blink-3-photographed.jpg`, seconds: 4 },
+            half: true,
+            width: 640,
+            height: 276,
+          },
+        ],
+      },
+      {
+        heading: "Does Ema have feelings?",
+        paragraphs: [
+          "No. She reads the meaning of the sentence she is about to say and picks the expression that fits. Good news gets a smile. A delay gets a worried brow. Bad news no longer arrives with a grin.",
+        ],
+        media: [
+          {
+            src: `${ema}/face-happy.jpg`,
+            alt: "Ema with a small, warm smile for good news",
+            caption: "Good news.",
+            half: true,
+            width: 720,
+            height: 718,
+          },
+          {
+            src: `${ema}/face-concern.jpg`,
+            alt: "Ema with her brows drawn together and no smile, for worrying news",
+            caption: "Something is late.",
+            half: true,
+            width: 720,
+            height: 718,
+          },
+          {
+            src: `${ema}/10-portraits.jpg`,
+            alt: "Ten portraits of the same invented woman with different expressions, from delighted to worried",
+            caption: "The ten portraits behind her expressions.",
+            width: 2000,
+            height: 800,
+          },
+        ],
+      },
+      {
+        heading: "How do you make a four-hour build safe to use?",
+        paragraphs: [
+          "A demo has to look good. A tool I use at work has to be predictable, so these are the rules she works under:",
+        ],
+        bullets: [
+          "She can only read by default. An amber switch lets her make changes, and it turns itself off after fifteen quiet minutes.",
+          "She shows me exactly what she will do. I press Apply or say \"confirm\". A plain \"yes\" is not enough.",
+          "She never deletes anything.",
+          "If she can't reach a source, she says so.",
+        ],
+        media: [
+          {
+            src: `${ema}/update-switch.jpg`,
+            alt: "Ema's panel with the amber Can update switch on and the note: Update mode is on. Nothing goes to Jira until you confirm it.",
+            caption: "Amber means she may make a change, but only after I confirm it.",
+            width: 1092,
+            height: 1504,
+          },
+        ],
+      },
+      {
+        heading: "What did the tests show?",
+        paragraphs: ["\"She looks better\" is not a measurement. She spoke forty everyday sentences, and her mouth was checked against a pronunciation dictionary."],
+        table: {
+          head: ["Check", "Result"],
+          rows: [
+            ["Lips closed on m, b and p", "77 of 77"],
+            ["Lips rounded on \"oo\" and \"w\"", "48 of 49"],
+            ["Lips spread on \"ee\"", "48 of 51"],
+            ["Mouth wide open on \"ah\"", "55 of 67"],
+            ["Spoken coaching notes understood, applied and saved", "5 of 5"],
+            ["Safety tests on making changes, after fixes", "14 of 14"],
+          ],
+        },
+        closing:
+          "These numbers have limits. The safety tests ran on a simulated system, not over a long day of real use. The mouth tests do not measure how well her lips match the voice as it plays, so I judge that by eye. She is still weakest on wide-open vowels.",
+      },
+      {
+        heading: "How Ema fits into my working day",
+        paragraphs: ["These are the jobs I give her. I keep the final say:"],
+        bullets: [
+          "Brief me. One press, and she tells me what matters today.",
+          "Answer me. I ask out loud, she looks it up at that moment, and I can interrupt her.",
+          "Act for me, with permission. She proposes an update, and I confirm it.",
+          "Learn from me. I tell her what to correct, and she saves the note for next time.",
+        ],
+        closing: "Next, I want to give her more mouth shapes for the vowels she finds hard. The real test is full working days.",
+      },
+      {
+        heading: "What I would tell anyone building an AI agent",
+        paragraphs: ["Four hours is enough to go from a rough idea to something you can use. It is not enough to prove it will never fail. So move fast on the parts you can undo, and slowly on the parts you can't."],
+        bullets: [
+          "Start with one job you do every day.",
+          "Put a rough version in front of yourself early, then react to it.",
+          "Measure what you can, and say what you did not measure.",
+          "Give the agent permission to act last, and keep a person on every change.",
+        ],
+        faq: [
+          {
+            question: "Can you really build an AI agent in four hours?",
+            answer:
+              "Yes, if the job is narrow and you can judge the result yourself. I went from a 3D face to a talking agent with safety limits in one evening, starting from a simple cartoon version.",
+          },
+          {
+            question: "Is Ema a real person?",
+            answer: "No. Her face was made with AI image and video tools, and her voice is synthetic.",
+          },
+          {
+            question: "Can Ema change things without asking?",
+            answer: "No. She is read-only until I turn the switch on, and then she still needs my confirmation for each change.",
+          },
+        ],
+      },
+    ],
+    sources: [],
+    related: [
+      { label: "Building a virtual office backed by Jira and Microsoft Teams", path: "/blog/virtual-office-jira-microsoft-teams/" },
+      { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },
+      { label: "AI-Accelerated Engineering Organizations", path: "/whitepapers/ai-accelerated-engineering-organizations/" },
+      { label: "Instagram Reel Organizer, an AI community project", path: "/community/#community-project" },
+    ],
+  },
   {
     slug: "coordinating-forward-deployed-engineers",
     title: "How I Coordinate Forward Deployed Engineers Across Many Projects",
@@ -193,6 +457,7 @@ export const blogPosts: BlogPost[] = [
       { label: "LangGraph interrupts", url: "https://docs.langchain.com/oss/python/langgraph/interrupts" },
     ],
     related: [
+      { label: "How I built Ema, my AI agent, in 4 hours", path: "/blog/building-ema-ai-agent-in-four-hours/" },
       { label: "Building a virtual office backed by Jira and Microsoft Teams", path: "/blog/virtual-office-jira-microsoft-teams/" },
       { label: "PR for product launches and AI search", path: "/blog/pr-for-product-launches-ai-search/" },
       { label: "The Company Operating System", path: "/whitepapers/company-operating-system/" },
@@ -419,6 +684,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Poly Haven (CC0 assets)", url: "https://polyhaven.com/license" },
     ],
     related: [
+      { label: "How I built Ema, my AI agent, in 4 hours", path: "/blog/building-ema-ai-agent-in-four-hours/" },
       { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },
       { label: "PR for product launches and AI search", path: "/blog/pr-for-product-launches-ai-search/" },
       { label: "Kafka event streaming for low-latency pipelines", path: "/case-studies/kafka-low-latency-throughput/" },
@@ -613,6 +879,7 @@ export const blogPosts: BlogPost[] = [
       { label: "GEO: Generative Engine Optimization (research paper)", url: "https://arxiv.org/abs/2311.09735" },
     ],
     related: [
+      { label: "How I built Ema, my AI agent, in 4 hours", path: "/blog/building-ema-ai-agent-in-four-hours/" },
       { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },
       { label: "Building a virtual office backed by Jira and Microsoft Teams", path: "/blog/virtual-office-jira-microsoft-teams/" },
       { label: "AI-Accelerated Engineering Organizations", path: "/whitepapers/ai-accelerated-engineering-organizations/" },

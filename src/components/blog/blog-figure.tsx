@@ -3,14 +3,18 @@ import type { BlogMedia } from "@/lib/blog";
 import { sitePath } from "@/lib/seo";
 
 export function BlogFigure({ media, priority = false }: { media: BlogMedia; priority?: boolean }) {
+  const { width = 1920, height = 1080 } = media;
+  const layout = media.half ? "" : height > width ? "mx-auto w-full max-w-md md:col-span-2" : "md:col-span-2";
   return (
-    <figure className={media.half ? "" : "md:col-span-2"}>
+    <figure className={layout}>
       {media.video ? (
         <BlogVideo
           src={sitePath(media.src)}
           poster={sitePath(media.video.poster)}
           alt={media.alt}
           seconds={media.video.seconds}
+          width={width}
+          height={height}
         />
       ) : (
         <a
@@ -23,8 +27,8 @@ export function BlogFigure({ media, priority = false }: { media: BlogMedia; prio
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={sitePath(media.src)}
-            width={1920}
-            height={1080}
+            width={width}
+            height={height}
             alt={media.alt}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}

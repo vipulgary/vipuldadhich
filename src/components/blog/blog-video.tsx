@@ -7,6 +7,8 @@ type Props = {
   poster: string;
   alt: string;
   seconds: number;
+  width: number;
+  height: number;
 };
 
 function formatDuration(seconds: number) {
@@ -15,7 +17,7 @@ function formatDuration(seconds: number) {
   return `${mins}:${secs}`;
 }
 
-export function BlogVideo({ src, poster, alt, seconds }: Props) {
+export function BlogVideo({ src, poster, alt, seconds, width, height }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 
@@ -36,8 +38,8 @@ export function BlogVideo({ src, poster, alt, seconds }: Props) {
         playsInline
         preload="metadata"
         poster={poster}
-        width={1920}
-        height={1080}
+        width={width}
+        height={height}
         aria-label={alt}
         onPlay={() => setStarted(true)}
         onEnded={() => setStarted(false)}

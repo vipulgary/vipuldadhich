@@ -19,7 +19,7 @@ export function BlogSection({ section }: { section: Section }) {
           aria-label={`Table: ${section.heading}`}
           tabIndex={0}
         >
-          <table className="w-full min-w-[28rem] text-left text-sm leading-6">
+          <table className={`w-full text-left text-sm leading-6 ${section.table.head.length > 2 ? "min-w-[28rem]" : ""}`}>
             <thead className="bg-elevated text-ink">
               <tr>
                 {section.table.head.map((cell) => (

@@ -73,7 +73,9 @@ export default async function BlogPostPage({ params }: Props) {
           section: post.category,
           keywords: post.tags,
           extra: {
-            citation: post.sources.map((source) => ({ "@type": "CreativeWork", name: source.label, url: source.url })),
+            ...(post.sources.length > 0 && {
+              citation: post.sources.map((source) => ({ "@type": "CreativeWork", name: source.label, url: source.url })),
+            }),
             timeRequired: `PT${post.readingMinutes}M`,
             image: media.filter((item) => !item.video).map((item) => absoluteUrl(item.src)),
             ...(videos.length > 0 && { video: videos }),
@@ -132,24 +134,28 @@ export default async function BlogPostPage({ params }: Props) {
           ))}
 
           <section className="mt-14 border-t border-line pt-8">
-            <h2 className="font-serif text-2xl text-ink">Tools and links</h2>
-            <ul className="mt-4 space-y-2 text-sm">
-              {post.sources.map((source) => (
-                <li key={source.url}>
-                  <a
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-cyan hover:underline"
-                  >
-                    {source.label}
-                    <span aria-hidden="true"> ↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <h2 className="mt-10 font-serif text-2xl text-ink">Related reading</h2>
+            {post.sources.length > 0 ? (
+              <div className="mb-10">
+                <h2 className="font-serif text-2xl text-ink">Tools and links</h2>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {post.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-cyan hover:underline"
+                      >
+                        {source.label}
+                        <span aria-hidden="true"> ↗</span>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <h2 className="font-serif text-2xl text-ink">Related reading</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {post.related.map((item) => (
                 <li key={item.path}>

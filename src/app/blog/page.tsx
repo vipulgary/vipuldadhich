@@ -8,7 +8,7 @@ import { formatDate, newestFirst } from "@/lib/dates";
 import { absoluteUrl, pageMetadata, sitePath } from "@/lib/seo";
 
 const description =
-  "Blog by Vipul Dadhich on AI search, product launch PR, coordinating Forward Deployed Engineers, team tools and real-time systems, with sources you can check.";
+  "Blog by Vipul Dadhich on building AI agents, AI search, product launch PR, coordinating Forward Deployed Engineers, team tools and real-time systems.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Blog: AI, Engineering Leadership & PR",
