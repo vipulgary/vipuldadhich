@@ -44,8 +44,119 @@ export type BlogPost = {
 };
 
 const office = "/blog/virtual-office";
+const fde = "/blog/fde-coordination";
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "coordinating-forward-deployed-engineers",
+    title: "How I Coordinate Forward Deployed Engineers Across Many Projects",
+    subtitle: "One owner per project, a clock on blocked work, and fast decisions",
+    metaTitle: "Coordinating Forward Deployed Engineers",
+    metaDescription:
+      "How to coordinate Forward Deployed Engineers across many projects: clear owners, a clock on blocked work, fast written decisions and fixes turned into SOPs.",
+    published: "2026-12-28",
+    readingMinutes: 3,
+    tags: ["Forward Deployed Engineers", "Engineering leadership", "AI agents", "LangGraph", "Delivery"],
+    cover: {
+      src: `${fde}/cover.webp`,
+      alt: "A loop of four steps for coordinating Forward Deployed Engineers: one owner, unblock, decide, write the SOP",
+      caption: "The coordination loop I use.",
+    },
+    cardImage: `${fde}/card.webp`,
+    shareImage: { src: `${fde}/share.jpg`, alt: "Coordinating Forward Deployed Engineers: own, unblock, decide, write it down" },
+    intro: [
+      "A Forward Deployed Engineer (FDE) works close to the customer. They fit a product into the way a business really works, and they stay until it runs.",
+      "One FDE on one project is simple to manage. Several FDEs on several projects is a coordination job: every customer is urgent, every blocker is local, and the same problem can be solved twice without anyone noticing.",
+      "The role is growing fast. Revelio Labs reports that new FDE job postings grew more than 60-fold since the start of 2025, so more teams are about to meet this problem. This is how I approach it.",
+    ],
+    sections: [
+      {
+        heading: "What an FDE does",
+        paragraphs: ["The title sounds new. The work is practical."],
+        bullets: [
+          "Learns how the customer works before writing code.",
+          "Builds the integration, agent or workflow.",
+          "Proves it with real data and real users.",
+          "Brings what the product is missing back to the core team.",
+        ],
+      },
+      {
+        heading: "Where coordination goes wrong",
+        paragraphs: ["The problems are rarely about code."],
+        bullets: [
+          "Every request is treated as urgent.",
+          "Blocked work waits quietly because nobody outside the project sees it.",
+          "Two engineers build the same fix.",
+          "Knowledge stays in one person's head.",
+        ],
+      },
+      {
+        heading: "One owner, one outcome",
+        paragraphs: [
+          "Each project has one named FDE and one sentence that says what done means for the customer. If we cannot write that sentence, we are not ready to build.",
+          "Across projects, I keep one view with four things for each: the owner, the outcome, the next date and what is blocked.",
+        ],
+      },
+      {
+        heading: "Put a clock on blocked work",
+        paragraphs: [
+          "Most delays are not slow work. They are work waiting for somebody. My rule is short:",
+        ],
+        bullets: [
+          "Up to one hour of waiting is fine.",
+          "After one hour it is critical.",
+          "After two hours it goes to the person who can sort it out.",
+        ],
+        closing: "The question is always who needs help, never who is slow.",
+      },
+      {
+        heading: "Decide fast, and write it down",
+        paragraphs: [
+          "When two customers need the same engineer, waiting is also a decision, and usually the worst one. Decide with the facts you have and write three lines:",
+        ],
+        bullets: ["What we decided.", "What we are giving up.", "What would make us change our mind."],
+      },
+      {
+        heading: "Keep a person on the risky steps",
+        paragraphs: [
+          "Much FDE work now involves AI agents. When a step moves money, changes customer records or sends a message, the workflow should stop and ask a person. LangGraph, for example, can pause a run and resume it after someone approves.",
+        ],
+      },
+      {
+        heading: "Turn repeated fixes into SOPs",
+        paragraphs: ["The second time something happens, write a standard operating procedure:"],
+        bullets: [
+          "The problem and how to spot it.",
+          "The steps that worked.",
+          "Who to call.",
+          "Whether the fix belongs in the product.",
+        ],
+      },
+      {
+        heading: "A simple rhythm",
+        paragraphs: ["Four questions keep many projects moving."],
+        table: {
+          head: ["When", "Question", "Result"],
+          rows: [
+            ["Daily", "What is blocked?", "A named helper"],
+            ["Weekly", "Which date is at risk?", "Move people or cut scope"],
+            ["Weekly", "What did we solve twice?", "An SOP or a product request"],
+            ["Monthly", "What do customers need that we lack?", "Input to the roadmap"],
+          ],
+        },
+        closing:
+          "If you start tomorrow, start with one shared list of projects, owners, dates and blockers. Add the clock. Do that before buying any tool.",
+      },
+    ],
+    sources: [
+      { label: "Revelio Labs: forward deployed engineer job postings", url: "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary" },
+      { label: "LangGraph interrupts", url: "https://docs.langchain.com/oss/python/langgraph/interrupts" },
+    ],
+    related: [
+      { label: "Building a virtual office backed by Jira and Microsoft Teams", path: "/blog/virtual-office-jira-microsoft-teams/" },
+      { label: "The Company Operating System", path: "/whitepapers/company-operating-system/" },
+    ],
+  },
   {
     slug: "virtual-office-jira-microsoft-teams",
     title: "Building a Virtual Office Backed by Jira and Microsoft Teams",
