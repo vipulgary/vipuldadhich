@@ -216,6 +216,11 @@ export const capabilities = [
     body: "LangChain to connect models, prompts, tools and retrieval. LangGraph to run stateful, multi-step agent workflows with branching, retries, checkpoints and human approval.",
   },
   {
+    id: "languages",
+    title: "Python, Rust, Arduino & Raspberry Pi",
+    body: "Python and Rust for automated trading strategies, execution scripts and risk tooling, with exchange connections over WebSocket, REST and FIX. Hands-on with Arduino Uno and Raspberry Pi boards.",
+  },
+  {
     id: "financial",
     title: "Production-Grade Financial Applications",
     body: "High-fidelity, low-latency architectures for money and market data: accurate records, idempotent processing, audit trails, failure recovery and monitoring.",
@@ -478,9 +483,10 @@ export const stack = [
   {
     group: "Languages & Front End",
     items: [
+      "Python",
+      "Rust",
       "PHP 4–8",
       "Node.js",
-      "Python",
       "Java",
       "TypeScript",
       "ReactJS",
@@ -497,9 +503,12 @@ export const stack = [
       "Kotlin (Android)",
       "Swift / Xcode (iOS)",
       "Ionic",
-      "Rust",
       "C++",
     ],
+  },
+  {
+    group: "Hardware & Embedded",
+    items: ["Arduino Uno", "Raspberry Pi"],
   },
   {
     group: "Commerce Platforms",

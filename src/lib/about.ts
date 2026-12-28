@@ -32,6 +32,12 @@ export const questions: {
     links: [{ label: "All capabilities", path: "/#capabilities" }],
   },
   {
+    question: "Which programming languages and hardware does he work with?",
+    answer:
+      "He works with Python and Rust, including automated trading strategies, execution scripts and risk tooling, and with Arduino Uno and Raspberry Pi boards. His wider stack includes TypeScript, Node.js, PHP, Java and C++.",
+    links: [{ label: "Full technical stack", path: "/#stack" }],
+  },
+  {
     question: "What is his experience in crypto and trading systems?",
     answer:
       "He works on market-data research, funding-rate arbitrage and screener architecture, order-book depth analysis and multi-leg order and execution management systems (OEMS). He has also built his own automated crypto trading strategies in Python and Rust, with exchange connections over WebSocket, REST and FIX. His skills include high-fidelity, low-latency architectures and production-grade financial applications.",
