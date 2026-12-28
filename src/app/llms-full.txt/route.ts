@@ -11,6 +11,7 @@ type Section = {
   paragraphs: string[];
   bullets?: string[];
   closing?: string;
+  faq?: { question: string; answer: string }[];
 };
 
 function sectionText(section: Section) {
@@ -19,6 +20,7 @@ function sectionText(section: Section) {
     ...section.paragraphs,
     ...(section.bullets ?? []).map((bullet) => `- ${bullet}`),
     ...(section.closing ? [section.closing] : []),
+    ...(section.faq ?? []).flatMap((item) => [`#### ${item.question}`, item.answer]),
   ];
 }
 

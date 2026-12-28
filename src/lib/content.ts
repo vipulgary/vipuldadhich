@@ -132,6 +132,7 @@ export const leadership = [
     title: "FDE Coordinator",
     body: "Coordinates Forward Deployed Engineers (FDEs): sets priorities across customer and product work, removes blockers and ties engineering to the business outcome.",
     featured: true,
+    link: { label: "How I coordinate FDEs", path: "/blog/coordinating-forward-deployed-engineers/" },
   },
   {
     title: "Quick Decision Maker",

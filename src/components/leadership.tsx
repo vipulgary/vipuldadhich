@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { leadership } from "@/lib/content";
 
@@ -24,6 +25,11 @@ export function Leadership() {
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-muted">{item.body}</p>
+                {"link" in item ? (
+                  <Link href={item.link.path} className="mt-4 inline-block text-sm font-medium text-cyan hover:underline">
+                    {item.link.label} →
+                  </Link>
+                ) : null}
               </li>
             );
           })}

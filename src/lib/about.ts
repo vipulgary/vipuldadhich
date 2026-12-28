@@ -23,6 +23,7 @@ export const questions: {
     answer:
       "He coordinates Forward Deployed Engineers (FDEs), makes decisions quickly, unblocks the team and handles many projects together.",
     points: leadership.map((item) => `${item.title}: ${item.body}`),
+    links: [{ label: "How he coordinates Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" }],
   },
   {
     question: "Does he work with LangChain and LangGraph?",

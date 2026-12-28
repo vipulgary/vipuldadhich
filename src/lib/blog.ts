@@ -16,6 +16,7 @@ export type BlogSection = {
   table?: { head: string[]; rows: string[][] };
   media?: BlogMedia[];
   closing?: string;
+  faq?: { question: string; answer: string }[];
 };
 
 export type BlogPost = {
@@ -51,14 +52,14 @@ export const blogPosts: BlogPost[] = [
     slug: "coordinating-forward-deployed-engineers",
     title: "How I Coordinate Forward Deployed Engineers Across Many Projects",
     subtitle: "One owner per project, a clock on blocked work, and fast decisions",
-    metaTitle: "Coordinating Forward Deployed Engineers",
+    metaTitle: "How to Coordinate Forward Deployed Engineers",
     metaDescription:
-      "How to coordinate Forward Deployed Engineers across many projects: clear owners, a clock on blocked work, fast written decisions and fixes turned into SOPs.",
+      "How to coordinate Forward Deployed Engineers (FDEs) on many projects: what they do, one owner per project, unblocking, fast decisions and SOPs.",
     published: "2026-12-28",
     readingMinutes: 3,
-    tags: ["Forward Deployed Engineers", "Engineering leadership", "AI agents", "LangGraph", "Delivery"],
+    tags: ["Forward Deployed Engineers", "FDE", "Engineering leadership", "AI agents", "LangGraph", "Delivery"],
     cover: {
-      src: `${fde}/cover.webp`,
+      src: `${fde}/forward-deployed-engineer-coordination.webp`,
       alt: "A loop of four steps for coordinating Forward Deployed Engineers: one owner, unblock, decide, write the SOP",
       caption: "The coordination loop I use.",
     },
@@ -71,7 +72,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       {
-        heading: "What an FDE does",
+        heading: "What does a Forward Deployed Engineer do?",
         paragraphs: ["The title sounds new. The work is practical."],
         bullets: [
           "Learns how the customer works before writing code.",
@@ -81,7 +82,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        heading: "Where coordination goes wrong",
+        heading: "Why coordinating several FDEs goes wrong",
         paragraphs: ["The problems are rarely about code."],
         bullets: [
           "Every request is treated as urgent.",
@@ -91,7 +92,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        heading: "One owner, one outcome",
+        heading: "How to coordinate FDEs: one owner, one outcome",
         paragraphs: [
           "Each project has one named FDE and one sentence that says what done means for the customer. If we cannot write that sentence, we are not ready to build.",
           "Across projects, I keep one view with four things for each: the owner, the outcome, the next date and what is blocked.",
@@ -146,6 +147,32 @@ export const blogPosts: BlogPost[] = [
         },
         closing:
           "If you start tomorrow, start with one shared list of projects, owners, dates and blockers. Add the clock. Do that before buying any tool.",
+      },
+      {
+        heading: "Common questions about Forward Deployed Engineers",
+        paragraphs: [],
+        faq: [
+          {
+            question: "What is a Forward Deployed Engineer?",
+            answer:
+              "An engineer who works with a customer's team to fit a product into the way that business works, and who is responsible for getting it running.",
+          },
+          {
+            question: "How is an FDE different from a software engineer?",
+            answer:
+              "The engineering skills overlap. The difference is the customer: Revelio Labs found that FDE job postings mention customer-facing work and AI expertise more often than postings for similar engineering roles.",
+          },
+          {
+            question: "What skills does an FDE need?",
+            answer:
+              "Solid software engineering, the ability to connect AI models to real systems, and the habit of agreeing with the customer what done means before building.",
+          },
+          {
+            question: "How do you manage several FDEs at once?",
+            answer:
+              "Give each project one owner, keep one view of outcomes, dates and blockers, set a time limit on waiting and turn repeated fixes into SOPs.",
+          },
+        ],
       },
     ],
     sources: [
@@ -377,6 +404,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Poly Haven (CC0 assets)", url: "https://polyhaven.com/license" },
     ],
     related: [
+      { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },
       { label: "Kafka event streaming for low-latency pipelines", path: "/case-studies/kafka-low-latency-throughput/" },
       { label: "Investigating a compounding Kafka and Redis failure", path: "/case-studies/kafka-redis-incident-handbook/" },
     ],
