@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${post.slug}/`,
     keywords: post.tags,
     publishedTime: post.published,
+    modifiedTime: post.updated,
     tags: post.tags,
     image: post.shareImage,
   });
@@ -68,9 +69,11 @@ export default async function BlogPostPage({ params }: Props) {
           description: post.metaDescription,
           path,
           published: post.published,
+          modified: post.updated,
           section: post.category,
           keywords: post.tags,
           extra: {
+            citation: post.sources.map((source) => ({ "@type": "CreativeWork", name: source.label, url: source.url })),
             timeRequired: `PT${post.readingMinutes}M`,
             image: media.filter((item) => !item.video).map((item) => absoluteUrl(item.src)),
             ...(videos.length > 0 && { video: videos }),
@@ -102,7 +105,16 @@ export default async function BlogPostPage({ params }: Props) {
           </h1>
           <p className="mt-4 text-xl leading-8 text-ink-soft">{post.subtitle}</p>
           <p className="mt-5 text-sm text-muted">
-            By Vipul Dadhich · <time dateTime={post.published}>{formatDate(post.published)}</time> ·{" "}
+            By{" "}
+            <Link href="/about/" rel="author" className="text-cyan hover:underline">
+              Vipul Dadhich
+            </Link>{" "}
+            · <time dateTime={post.published}>{formatDate(post.published)}</time> ·{" "}
+            {post.updated ? (
+              <>
+                Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time> ·{" "}
+              </>
+            ) : null}
             {post.readingMinutes} min read
           </p>
 

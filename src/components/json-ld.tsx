@@ -21,6 +21,7 @@ export function article(input: {
   description: string;
   path: string;
   published: string;
+  modified?: string;
   section: string;
   keywords: string[];
   extra?: Record<string, unknown>;
@@ -36,7 +37,7 @@ export function article(input: {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     isPartOf: { "@id": websiteId },
     datePublished: input.published,
-    dateModified: input.published,
+    dateModified: input.modified ?? input.published,
     inLanguage: "en",
     articleSection: input.section,
     keywords: input.keywords.join(", "),

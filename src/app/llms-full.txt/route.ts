@@ -12,6 +12,7 @@ type Section = {
   bullets?: string[];
   closing?: string;
   faq?: { question: string; answer: string }[];
+  references?: { label: string; url: string }[];
 };
 
 function sectionText(section: Section) {
@@ -21,6 +22,7 @@ function sectionText(section: Section) {
     ...(section.bullets ?? []).map((bullet) => `- ${bullet}`),
     ...(section.closing ? [section.closing] : []),
     ...(section.faq ?? []).flatMap((item) => [`#### ${item.question}`, item.answer]),
+    ...(section.references ? [`Sources: ${section.references.map((item) => `[${item.label}](${item.url})`).join(", ")}`] : []),
   ];
 }
 

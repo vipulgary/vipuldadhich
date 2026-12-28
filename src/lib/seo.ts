@@ -43,7 +43,7 @@ type PageMetadataInput = {
 } & (
   | { kind?: "website" }
   | { kind: "profile" }
-  | { kind: "article"; publishedTime: string; tags: string[] }
+  | { kind: "article"; publishedTime: string; modifiedTime?: string; tags: string[] }
 );
 
 /**
@@ -71,7 +71,8 @@ export function pageMetadata(input: PageMetadataInput): Metadata {
       ...common,
       type: "article",
       publishedTime: input.publishedTime,
-      authors: [absoluteUrl("/")],
+      modifiedTime: input.modifiedTime ?? input.publishedTime,
+      authors: [absoluteUrl("/about/")],
       tags: input.tags,
     };
   } else if (input.kind === "profile") {

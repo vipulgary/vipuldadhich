@@ -17,6 +17,8 @@ export type BlogSection = {
   media?: BlogMedia[];
   closing?: string;
   faq?: { question: string; answer: string }[];
+  /** Sources for the claims in this section, shown directly below it. */
+  references?: { label: string; url: string }[];
 };
 
 export type BlogPost = {
@@ -28,6 +30,8 @@ export type BlogPost = {
   /** At most 160 characters. */
   metaDescription: string;
   published: string;
+  /** Set only after a meaningful change to the text. */
+  updated?: string;
   readingMinutes: number;
   tags: string[];
   category: "Engineering" | "Leadership" | "Marketing";
@@ -76,6 +80,9 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         heading: "What does a Forward Deployed Engineer do?",
+        references: [
+          { label: "Revelio Labs", url: "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary" },
+        ],
         paragraphs: ["The title sounds new. The work is practical."],
         bullets: [
           "Learns how the customer works before writing code.",
@@ -122,6 +129,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Keep a person on the risky steps",
+        references: [
+          { label: "LangGraph interrupts", url: "https://docs.langchain.com/oss/python/langgraph/interrupts" },
+        ],
         paragraphs: [
           "Much FDE work now involves AI agents. When a step moves money, changes customer records or sends a message, the workflow should stop and ask a person. LangGraph, for example, can pause a run and resume it after someone approves.",
         ],
@@ -184,6 +194,7 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { label: "Building a virtual office backed by Jira and Microsoft Teams", path: "/blog/virtual-office-jira-microsoft-teams/" },
+      { label: "PR for product launches and AI search", path: "/blog/pr-for-product-launches-ai-search/" },
       { label: "The Company Operating System", path: "/whitepapers/company-operating-system/" },
     ],
   },
@@ -409,6 +420,7 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },
+      { label: "PR for product launches and AI search", path: "/blog/pr-for-product-launches-ai-search/" },
       { label: "Kafka event streaming for low-latency pipelines", path: "/case-studies/kafka-low-latency-throughput/" },
       { label: "Investigating a compounding Kafka and Redis failure", path: "/case-studies/kafka-redis-incident-handbook/" },
     ],
@@ -421,6 +433,7 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "Why a product launch needs PR, which platforms to use, how AI tools read and cite releases, and how to make your product easy for AI agents to find.",
     published: "2026-06-28",
+    updated: "2026-12-28",
     readingMinutes: 6,
     category: "Marketing",
     tags: ["Marketing", "Product launch", "Press releases", "AI search", "GEO"],
@@ -464,6 +477,10 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "How does PR help AI and the internet know you exist?",
+        references: [
+          { label: "Muck Rack, May 2026", url: "https://media.muckrack.com/documents/What_Is_AI_Reading__May_2026.pdf" },
+          { label: "Google spam policies", url: "https://developers.google.com/search/docs/essentials/spam-policies" },
+        ],
         paragraphs: [
           "Search engines and AI search tools crawl the web. A release creates readable pages that agree on your name, category and features. When someone asks about your product, those pages are there to find.",
           "Be realistic about it. Muck Rack studied more than 25 million links cited by ChatGPT, Claude and Gemini. In its May 2026 report, press releases were 1.1% of citations and paid content 0.3%, while about 84% came from earned media such as journalism, research and third-party sites.",
@@ -486,6 +503,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "How do AI companies use what they read?",
+        references: [
+          { label: "OpenAI", url: "https://developers.openai.com/api/docs/bots" },
+          { label: "Anthropic", url: "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" },
+          { label: "Perplexity", url: "https://docs.perplexity.ai/docs/resources/perplexity-crawlers" },
+        ],
         paragraphs: ["There are different routes, and they are controlled separately."],
         table: {
           head: ["Route", "Examples", "What it does"],
@@ -500,6 +522,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Which AI search tools lead, and how do they choose?",
+        references: [
+          { label: "Similarweb figures via OfficeChai", url: "https://officechai.com/ai/chatgpt-just-about-clings-on-to-50-market-share-in-may-data-gemini-claude-gain/" },
+          { label: "StatCounter", url: "https://gs.statcounter.com/ai-chatbot-market-share" },
+          { label: "Google guide to generative AI features", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" },
+        ],
         paragraphs: ["It depends on what you count. These are the figures for May 2026."],
         table: {
           head: ["Tool", "Visits to AI websites (Similarweb)", "Clicks sent to websites (StatCounter)"],
@@ -515,6 +542,10 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "How do you optimize for AI search today?",
+        references: [
+          { label: "Google guide to generative AI features", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" },
+          { label: "GEO research paper", url: "https://arxiv.org/abs/2311.09735" },
+        ],
         paragraphs: [
           "Google's guidance from May 2026 is that optimizing for its AI features is still SEO. A research paper on generative engine optimization (GEO) found that adding statistics, quotations and cited sources improved visibility in its tests by up to 40%. Your results will differ by topic and tool.",
         ],
@@ -525,6 +556,22 @@ export const blogPosts: BlogPost[] = [
           "Use one product name and description everywhere.",
           "Keep pages indexable, fast and up to date.",
           "Every month, ask AI tools your buyers' questions and note which sources they cite.",
+        ],
+      },
+      {
+        heading: "Can you get these sites to link back to you?",
+        references: [
+          { label: "Google spam policies", url: "https://developers.google.com/search/docs/essentials/spam-policies" },
+          { label: "MarTech Series guest author guidelines", url: "https://resources.martechseries.com/mts-whitepapers/Editorial-Guidelines-for-Guest-Authors.pdf" },
+        ],
+        paragraphs: [
+          "Linking to a site does not make it link back, and a \"you link to me, I link to you\" deal is a risk. Google lists excessive link exchanges and links bought for ranking as link spam. Links you earn are different:",
+        ],
+        bullets: [
+          "Publish original data or a method that writers need to cite.",
+          "Offer a useful guest article. MarTech Series, one of the sites in the image above, publishes guidelines for guest authors.",
+          "Tell the people you cite. Some will share or mention good work, with no exchange asked.",
+          "Link your own related pages to each other, so readers and crawlers can move between them.",
         ],
       },
       {
@@ -555,7 +602,8 @@ export const blogPosts: BlogPost[] = [
       { label: "Muck Rack: What Is AI Reading? (May 2026)", url: "https://media.muckrack.com/documents/What_Is_AI_Reading__May_2026.pdf" },
       { label: "Tavus Phoenix-4 release on Business Wire", url: "https://www.businesswire.com/news/home/20260218278213/en/Tavus-Launches-Phoenix-4-the-First-Real-Time-Human-Rendering-Model-with-Emotional-Intelligence" },
       { label: "Google: optimizing for generative AI features", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" },
-      { label: "Google: spam policies on paid links", url: "https://developers.google.com/search/docs/essentials/spam-policies" },
+      { label: "Google: spam policies on paid links and link exchanges", url: "https://developers.google.com/search/docs/essentials/spam-policies" },
+      { label: "MarTech Series: guest author guidelines", url: "https://resources.martechseries.com/mts-whitepapers/Editorial-Guidelines-for-Guest-Authors.pdf" },
       { label: "OpenAI crawlers", url: "https://developers.openai.com/api/docs/bots" },
       { label: "Anthropic crawlers", url: "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" },
       { label: "Perplexity crawlers", url: "https://docs.perplexity.ai/docs/resources/perplexity-crawlers" },
@@ -565,6 +613,8 @@ export const blogPosts: BlogPost[] = [
       { label: "GEO: Generative Engine Optimization (research paper)", url: "https://arxiv.org/abs/2311.09735" },
     ],
     related: [
+      { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },
+      { label: "Building a virtual office backed by Jira and Microsoft Teams", path: "/blog/virtual-office-jira-microsoft-teams/" },
       { label: "AI-Accelerated Engineering Organizations", path: "/whitepapers/ai-accelerated-engineering-organizations/" },
       { label: "AI and blockchain engineering communities", path: "/community/" },
     ],

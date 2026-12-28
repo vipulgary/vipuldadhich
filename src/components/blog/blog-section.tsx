@@ -63,6 +63,20 @@ export function BlogSection({ section }: { section: Section }) {
           <p className="mt-2 text-base leading-8 text-ink-soft">{item.answer}</p>
         </div>
       ))}
+      {section.references ? (
+        <p className="mt-4 text-sm leading-6 text-muted">
+          Sources:{" "}
+          {section.references.map((item, index) => (
+            <span key={item.url}>
+              {index > 0 ? ", " : null}
+              <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-cyan hover:underline">
+                {item.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </span>
+          ))}
+        </p>
+      ) : null}
       {section.media ? <BlogMediaGrid media={section.media} /> : null}
     </section>
   );

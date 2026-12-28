@@ -8,10 +8,10 @@ import { formatDate, newestFirst } from "@/lib/dates";
 import { absoluteUrl, pageMetadata, sitePath } from "@/lib/seo";
 
 const description =
-  "Blog by Vipul Dadhich: practical notes on building real-time systems, team tools, integrations and AI products, written from hands-on engineering work.";
+  "Blog by Vipul Dadhich on AI search, product launch PR, coordinating Forward Deployed Engineers, team tools and real-time systems, with sources you can check.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blog: Real-Time Systems & Team Tools",
+  title: "Blog: AI, Engineering Leadership & PR",
   description,
   path: "/blog/",
 });
@@ -49,7 +49,7 @@ export default function BlogPage() {
           </Link>
           <h1 className="mt-8 font-serif text-4xl tracking-tight text-ink sm:text-5xl">Blog</h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-ink-soft">
-            Practical notes on things I have built, what worked, and what I would do differently.
+            Practical notes on engineering, leadership and marketing: what I have built, what I have learned and the sources behind it.
           </p>
           <ul className="mt-10 space-y-4">
             {posts.map((post) => (

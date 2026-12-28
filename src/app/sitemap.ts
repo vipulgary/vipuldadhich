@@ -43,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/blog/"),
-      lastModified: newestFirst(blogPosts)[0].published,
+      lastModified: latest(...blogPosts.map((post) => post.updated ?? post.published)),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...newestFirst(blogPosts).map((post) => ({
       url: absoluteUrl(`/blog/${post.slug}/`),
-      lastModified: post.published,
+      lastModified: post.updated ?? post.published,
       changeFrequency: "yearly" as const,
       priority: 0.8,
       images: blogMedia(post)

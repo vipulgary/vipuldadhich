@@ -5,7 +5,7 @@ import { formatDate, newestFirst } from "@/lib/dates";
 import { sitePath } from "@/lib/seo";
 
 export function LatestPosts() {
-  const [post] = newestFirst(blogPosts);
+  const [post, ...older] = newestFirst(blogPosts);
 
   return (
     <section id="blog" className="scroll-mt-28 border-b border-line">
@@ -34,6 +34,15 @@ export function LatestPosts() {
               <p className="mt-4 text-base leading-7 text-ink-soft">
                 {post.subtitle}
               </p>
+              <ul className="mt-5 space-y-2 text-sm">
+                {older.slice(0, 3).map((item) => (
+                  <li key={item.slug}>
+                    <Link href={`/blog/${item.slug}/`} className="text-cyan hover:underline">
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
               <Link
                 href="/blog/"
                 className="mt-6 inline-flex h-11 items-center rounded-full border border-line-strong px-5 text-sm font-medium text-ink hover:border-cyan hover:text-cyan"
