@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { contactTopics, formAction, formAjaxAction } from "@/lib/contact";
+import { contactTopics, formAction, formAjaxAction, type ContactTopicId } from "@/lib/contact";
 import { site } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -10,7 +10,19 @@ type Status = "idle" | "sending" | "sent" | "held" | "failed";
 const field =
   "mt-2 w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-base text-ink placeholder:text-muted focus:border-cyan focus:outline-2 focus:outline-offset-1 focus:outline-cyan";
 
-export function ContactForm() {
+type Props = {
+  subject?: string;
+  defaultTopic?: ContactTopicId;
+  /** The page the form sits on, so FormSubmit can send the reader back to it. */
+  path?: string;
+};
+
+export function ContactForm({
+  subject = "New message from your portfolio website",
+  defaultTopic = contactTopics[0].id,
+  path = "/contact/",
+}: Props) {
+  const defaultLabel = contactTopics.find((item) => item.id === defaultTopic)?.label;
   const topicRef = useRef<HTMLSelectElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -61,9 +73,9 @@ export function ContactForm() {
 
   return (
     <form action={formAction} method="POST" onSubmit={send}>
-      <input type="hidden" name="_subject" value="New message from your portfolio website" />
+      <input type="hidden" name="_subject" value={subject} />
       <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_url" value={absoluteUrl("/contact/")} />
+      <input type="hidden" name="_url" value={absoluteUrl(path)} />
       <input type="hidden" name="_next" value={absoluteUrl("/contact/sent/")} />
       <div className="hidden" aria-hidden="true">
         <input type="text" name="_honey" tabIndex={-1} autoComplete="off" />
@@ -80,7 +92,7 @@ export function ContactForm() {
         </label>
         <label className="block text-sm font-medium text-ink sm:col-span-2">
           What is it about?
-          <select ref={topicRef} className={field} name="topic" defaultValue={contactTopics[0].label}>
+          <select ref={topicRef} className={field} name="topic" defaultValue={defaultLabel}>
             {contactTopics.map((topic) => (
               <option key={topic.id}>{topic.label}</option>
             ))}

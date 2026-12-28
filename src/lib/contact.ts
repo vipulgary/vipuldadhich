@@ -7,6 +7,7 @@ export const formAjaxAction = `https://formsubmit.co/ajax/${site.email}`;
 export const contactTopics = [
   { id: "role", label: "Leadership role or mandate" },
   { id: "project", label: "Project or consulting" },
+  { id: "agent", label: "An AI agent like Ema" },
   { id: "speaking", label: "Speaking or panel" },
   { id: "community", label: "Community suggestion or project" },
   { id: "other", label: "Something else" },

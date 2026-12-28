@@ -48,6 +48,8 @@ export type BlogPost = {
   shareImage: { src: string; alt: string };
   sections: BlogSection[];
   sources: { label: string; url: string }[];
+  /** Ends the article with a form that emails the reader's question to Vipul. */
+  query?: { subject: string };
   related: { label: string; path: string }[];
 };
 
@@ -309,8 +311,17 @@ export const blogPosts: BlogPost[] = [
           },
         ],
       },
+      {
+        heading: "There are way too many possibilities with this",
+        paragraphs: [
+          "The Ema you see today was built in 2 hours: from her first talking photo at about 8:55 PM to the finished agent at 10:50 PM. The earlier part of the evening went on looks I tried first.",
+          "There are way too many possibilities with this.",
+          "If you want this kind of agent for yourself, leave a query below and I will contact you.",
+        ],
+      },
     ],
     sources: [],
+    query: { subject: "Agent query from the Ema article" },
     related: [
       { label: "Building a virtual office backed by Jira and Microsoft Teams", path: "/blog/virtual-office-jira-microsoft-teams/" },
       { label: "How I coordinate Forward Deployed Engineers", path: "/blog/coordinating-forward-deployed-engineers/" },

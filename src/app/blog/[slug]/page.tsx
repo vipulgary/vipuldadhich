@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogMediaGrid } from "@/components/blog/blog-figure";
 import { BlogSection } from "@/components/blog/blog-section";
+import { ContactForm } from "@/components/contact-form";
 import { article, breadcrumbs, StructuredData } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -133,6 +134,15 @@ export default async function BlogPostPage({ params }: Props) {
             <BlogSection key={section.heading} section={section} />
           ))}
 
+          {post.query ? (
+            <section id="query" aria-labelledby="query-heading" className="mt-10 scroll-mt-28 rounded-3xl border border-line bg-card p-6 sm:p-8">
+              <h2 id="query-heading" className="mb-6 font-serif text-2xl text-ink">
+                Leave a query
+              </h2>
+              <ContactForm subject={post.query.subject} defaultTopic="agent" path={path} />
+            </section>
+          ) : null}
+
           <section className="mt-14 border-t border-line pt-8">
             {post.sources.length > 0 ? (
               <div className="mb-10">
@@ -165,12 +175,14 @@ export default async function BlogPostPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <Link
-              href="/contact/"
-              className="mt-10 inline-flex h-11 items-center justify-center rounded-full bg-ink px-5 text-sm font-medium text-bg"
-            >
-              Discuss this topic with Vipul
-            </Link>
+            {post.query ? null : (
+              <Link
+                  href="/contact/"
+                  className="mt-10 inline-flex h-11 items-center justify-center rounded-full bg-ink px-5 text-sm font-medium text-bg"
+                >
+                  Discuss this topic with Vipul
+                </Link>
+            )}
           </section>
         </article>
       </main>
